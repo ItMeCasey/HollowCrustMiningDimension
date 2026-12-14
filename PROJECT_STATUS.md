@@ -30,6 +30,7 @@ Spend: none
 - [ ] KubeJS (w:2)
 
 ## Release
-- [ ] GitHub repository and CI (w:2)
+- [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)
+- [ ] CI build and release workflows (w:2)
 - [ ] Branding and CurseForge page (w:2)
 - [ ] Wiki (w:3)
