@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hollowcrust:block/cracked_thermal_gneiss_bricks"
+  }
+}

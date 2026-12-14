@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hollowcrust:cobbled_fractured_limestone",
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:cobbled_fractured_limestone_stairs"
+  }
+}

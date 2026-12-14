@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "hollowcrust:thermal_gneiss_bricks"
+  },
+  "result": {
+    "count": 6,
+    "id": "hollowcrust:thermal_gneiss_brick_slab"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hollowcrust:block/cobbled_fractured_limestone_slab"
+    },
+    "type=top": {
+      "model": "hollowcrust:block/cobbled_fractured_limestone_slab_top"
+    },
+    "type=double": {
+      "model": "hollowcrust:block/cobbled_fractured_limestone"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "hollowcrust:block/thermal_gneiss_pillar_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "hollowcrust:block/thermal_gneiss_pillar"
+    },
+    "axis=z": {
+      "model": "hollowcrust:block/thermal_gneiss_pillar_horizontal",
+      "x": 90
+    }
+  }
+}

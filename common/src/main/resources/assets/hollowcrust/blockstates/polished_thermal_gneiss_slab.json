@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hollowcrust:block/polished_thermal_gneiss_slab"
+    },
+    "type=top": {
+      "model": "hollowcrust:block/polished_thermal_gneiss_slab_top"
+    },
+    "type=double": {
+      "model": "hollowcrust:block/polished_thermal_gneiss"
+    }
+  }
+}

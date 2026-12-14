@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "hollowcrust:block/fractured_limestone_pressure_plate"
+    },
+    "powered=true": {
+      "model": "hollowcrust:block/fractured_limestone_pressure_plate_down"
+    }
+  }
+}

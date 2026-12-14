@@ -1,0 +1,11 @@
+{
+  "type": "hollowcrust:hollow_crust",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "hollowcrust:hollow_crust",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "hollowcrust:hollow_crust"
+    }
+  }
+}

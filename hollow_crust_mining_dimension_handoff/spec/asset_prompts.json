@@ -1,0 +1,6 @@
+{
+  "stone_variants_16x16_transparent": "Clean flat front-facing pixel art sprite sheet grid of 16x16 seamless Minecraft stone block textures and variants on a transparent background with no borders, shadows, or text.",
+  "ore_masks_16x16_transparent": "Clean flat front-facing pixel art sprite sheet grid of 6 16x16 greyscale ore-vein alpha mask overlays (nuggets, streaks, crystalline, cluster, dusty, rich seam) on a transparent background.",
+  "armor_sets_32x32_transparent": "Clean flat front-facing pixel art sprite sheet grid of 16 32x32 armor item icons (Surveyor Rig, Basalt Respirator Kit, Thermal Insulated Suit, Abyssal Exoskeleton) on a transparent background.",
+  "traversal_and_tools_32x32_transparent": "Clean flat front-facing pixel art sprite sheet grid of 32x32 traversal tools, consumables, bulkhead hatch, and HUD/UI gauges on a transparent background."
+}

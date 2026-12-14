@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "hollowcrust:block/polished_fractured_limestone",
+    "side": "hollowcrust:block/polished_fractured_limestone",
+    "top": "hollowcrust:block/polished_fractured_limestone"
+  }
+}

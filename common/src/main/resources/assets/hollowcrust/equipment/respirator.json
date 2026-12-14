@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hollowcrust:respirator"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hollowcrust:respirator"
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "default_block": "hollowcrust:compressed_slag",
+  "default_fluid": "minecraft:air",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": {
+    "type": "minecraft:sequence",
+    "sequence": [
+      "minecraft:bedrock_floor",
+      "minecraft:bedrock_roof",
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:y_above",
+          "add_stone_depth": false,
+          "anchor": {
+            "absolute": 256
+          },
+          "surface_depth_multiplier": 0
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "hollowcrust:fractured_limestone"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:y_above",
+          "add_stone_depth": false,
+          "anchor": {
+            "absolute": 0
+          },
+          "surface_depth_multiplier": 0
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "hollowcrust:columnar_basalt"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:y_above",
+          "add_stone_depth": false,
+          "anchor": {
+            "absolute": -256
+          },
+          "surface_depth_multiplier": 0
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "hollowcrust:thermal_gneiss"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:y_above",
+          "add_stone_depth": false,
+          "anchor": {
+            "absolute": -400
+          },
+          "surface_depth_multiplier": 0
+        },
+        "then_run": {
+          "type": "minecraft:condition",
+          "if_true": {
+            "type": "minecraft:noise_threshold",
+            "noise": "hollowcrust:strata",
+            "min_threshold": 0.45,
+            "max_threshold": 1000.0
+          },
+          "then_run": {
+            "type": "minecraft:block",
+            "result_state": "hollowcrust:core_obsidian"
+          }
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:y_above",
+          "add_stone_depth": false,
+          "anchor": {
+            "absolute": -400
+          },
+          "surface_depth_multiplier": 0
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "hollowcrust:compressed_slag"
+        }
+      },
+      {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:noise_threshold",
+          "noise": "hollowcrust:strata",
+          "min_threshold": 0.35,
+          "max_threshold": 1000.0
+        },
+        "then_run": {
+          "type": "minecraft:block",
+          "result_state": "hollowcrust:compressed_slag"
+        }
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": "hollowcrust:core_obsidian"
+      }
+    ]
+  },
+  "noise": {
+    "height": 1024,
+    "min_y": -512
+  },
+  "noise_router": {
+    "chunk_surface_level": 0.0,
+    "continents": 0.0,
+    "depth": 0.0,
+    "erosion": 0.0,
+    "ridges": 0.0,
+    "temperature": 0.0,
+    "vegetation": 0.0,
+    "final_density": {
+      "type": "minecraft:interpolated",
+      "cell_size_xz": 4,
+      "cell_size_y": 4,
+      "input": {
+        "type": "minecraft:max",
+        "left": {
+          "type": "minecraft:max",
+          "left": {
+            "type": "minecraft:min",
+            "left": {
+              "type": "minecraft:mul",
+              "left": 1.0,
+              "right": {
+                "type": "minecraft:add",
+                "left": 0.38,
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": -1.0,
+                  "right": {
+                    "type": "minecraft:noise",
+                    "noise": "hollowcrust:caves",
+                    "xz_scale": 1.0,
+                    "y_scale": 1.6
+                  }
+                }
+              }
+            },
+            "right": {
+              "type": "minecraft:min",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:abs",
+                  "input": {
+                    "type": "minecraft:noise",
+                    "noise": "hollowcrust:tunnels",
+                    "xz_scale": 1.0,
+                    "y_scale": 1.0
+                  }
+                },
+                "right": -0.04
+              },
+              "right": {
+                "type": "minecraft:mul",
+                "left": 1.0,
+                "right": {
+                  "type": "minecraft:add",
+                  "left": 0.55,
+                  "right": {
+                    "type": "minecraft:mul",
+                    "left": -1.0,
+                    "right": {
+                      "type": "minecraft:noise",
+                      "noise": "hollowcrust:shafts",
+                      "xz_scale": 1.6,
+                      "y_scale": 0.04
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "type": "minecraft:gradient",
+            "axis": "y",
+            "from_coordinate": -512,
+            "from_value": 1.5,
+            "to_coordinate": -488,
+            "to_value": -1.5
+          }
+        },
+        "right": {
+          "type": "minecraft:gradient",
+          "axis": "y",
+          "from_coordinate": 488,
+          "from_value": -1.5,
+          "to_coordinate": 511,
+          "to_value": 1.5
+        }
+      }
+    }
+  },
+  "sea_level": -512,
+  "spawn_target": []
+}

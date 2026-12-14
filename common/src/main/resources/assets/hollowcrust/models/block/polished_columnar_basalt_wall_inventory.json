@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "hollowcrust:block/polished_columnar_basalt"
+  }
+}

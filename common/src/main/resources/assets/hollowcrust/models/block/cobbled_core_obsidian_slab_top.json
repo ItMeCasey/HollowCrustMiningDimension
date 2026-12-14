@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "hollowcrust:block/cobbled_core_obsidian",
+    "side": "hollowcrust:block/cobbled_core_obsidian",
+    "top": "hollowcrust:block/cobbled_core_obsidian"
+  }
+}

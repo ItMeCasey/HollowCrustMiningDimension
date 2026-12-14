@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "hollowcrust:thermal_gneiss"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:thermal_gneiss_pressure_plate"
+  }
+}

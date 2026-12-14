@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "hollowcrust:block/compressed_slag_bricks"
+  }
+}

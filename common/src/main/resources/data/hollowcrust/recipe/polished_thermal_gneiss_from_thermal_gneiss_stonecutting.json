@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hollowcrust:thermal_gneiss",
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:polished_thermal_gneiss"
+  }
+}

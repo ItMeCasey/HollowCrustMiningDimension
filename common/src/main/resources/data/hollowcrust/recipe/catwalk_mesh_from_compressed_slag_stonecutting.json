@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hollowcrust:compressed_slag",
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:catwalk_mesh"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hollowcrust:surveyor"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hollowcrust:surveyor"
+      }
+    ]
+  }
+}

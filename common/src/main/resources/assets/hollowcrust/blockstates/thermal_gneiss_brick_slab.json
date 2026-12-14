@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hollowcrust:block/thermal_gneiss_brick_slab"
+    },
+    "type=top": {
+      "model": "hollowcrust:block/thermal_gneiss_brick_slab_top"
+    },
+    "type=double": {
+      "model": "hollowcrust:block/thermal_gneiss_bricks"
+    }
+  }
+}

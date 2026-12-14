@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "hollowcrust:block/cobbled_compressed_slag",
+    "side": "hollowcrust:block/cobbled_compressed_slag",
+    "top": "hollowcrust:block/cobbled_compressed_slag"
+  }
+}

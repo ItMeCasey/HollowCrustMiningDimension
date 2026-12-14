@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": "hollowcrust:core_obsidian"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:core_obsidian_pressure_plate"
+  }
+}

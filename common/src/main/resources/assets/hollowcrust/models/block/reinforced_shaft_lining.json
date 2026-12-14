@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hollowcrust:block/reinforced_shaft_lining"
+  }
+}

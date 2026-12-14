@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "hollowcrust:block/thermal_gneiss_bricks",
+    "side": "hollowcrust:block/thermal_gneiss_bricks",
+    "top": "hollowcrust:block/thermal_gneiss_bricks"
+  }
+}

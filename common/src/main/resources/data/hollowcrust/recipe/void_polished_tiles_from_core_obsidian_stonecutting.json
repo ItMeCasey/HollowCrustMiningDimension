@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "hollowcrust:core_obsidian",
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:void_polished_tiles"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "hollowcrust:block/compressed_slag_pillar_top",
+    "side": "hollowcrust:block/compressed_slag_pillar"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "hollowcrust:block/polished_columnar_basalt_slab"
+    },
+    "type=top": {
+      "model": "hollowcrust:block/polished_columnar_basalt_slab_top"
+    },
+    "type=double": {
+      "model": "hollowcrust:block/polished_columnar_basalt"
+    }
+  }
+}

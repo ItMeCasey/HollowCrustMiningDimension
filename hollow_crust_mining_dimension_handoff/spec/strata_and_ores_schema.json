@@ -1,0 +1,174 @@
+{
+  "dimension": {
+    "recommended_height": 1024,
+    "min_y": -512,
+    "max_y": 512,
+    "logical_height": 1024
+  },
+  "strata": [
+    {
+      "id": "fractured_limestone",
+      "y_range": [
+        256,
+        512
+      ],
+      "hazard": "darkness_and_drops",
+      "required_gear_tier": 1,
+      "base_family": [
+        "cobbled",
+        "cracked",
+        "polished",
+        "bricks",
+        "chiseled",
+        "pillar",
+        "button",
+        "pressure_plate"
+      ],
+      "shape_variants": [
+        "stairs",
+        "slab",
+        "wall"
+      ],
+      "signature_blocks": [
+        "shingles",
+        "carved_fossil",
+        "mortar_trim"
+      ]
+    },
+    {
+      "id": "columnar_basalt",
+      "y_range": [
+        0,
+        256
+      ],
+      "hazard": "thin_air_dust",
+      "required_gear_tier": 2,
+      "base_family": [
+        "cobbled",
+        "cracked",
+        "polished",
+        "bricks",
+        "chiseled",
+        "pillar",
+        "button",
+        "pressure_plate"
+      ],
+      "shape_variants": [
+        "stairs",
+        "slab",
+        "wall"
+      ],
+      "signature_blocks": [
+        "hex_tile",
+        "grating",
+        "reinforced_shaft_lining"
+      ]
+    },
+    {
+      "id": "thermal_gneiss",
+      "y_range": [
+        -256,
+        0
+      ],
+      "hazard": "heat_stroke",
+      "required_gear_tier": 3,
+      "base_family": [
+        "cobbled",
+        "cracked",
+        "polished",
+        "bricks",
+        "chiseled",
+        "pillar",
+        "button",
+        "pressure_plate"
+      ],
+      "shape_variants": [
+        "stairs",
+        "slab",
+        "wall"
+      ],
+      "signature_blocks": [
+        "vent_block",
+        "copper_inlaid",
+        "heat_shielded_bricks"
+      ]
+    },
+    {
+      "id": "compressed_slag",
+      "y_range": [
+        -512,
+        -256
+      ],
+      "hazard": "crushing_pressure",
+      "required_gear_tier": 4,
+      "base_family": [
+        "cobbled",
+        "cracked",
+        "polished",
+        "bricks",
+        "chiseled",
+        "pillar",
+        "button",
+        "pressure_plate"
+      ],
+      "shape_variants": [
+        "stairs",
+        "slab",
+        "wall"
+      ],
+      "signature_blocks": [
+        "riveted_plating",
+        "caution_trim",
+        "catwalk_mesh"
+      ]
+    },
+    {
+      "id": "core_obsidian",
+      "y_range": [
+        -512,
+        -256
+      ],
+      "hazard": "crushing_pressure",
+      "required_gear_tier": 4,
+      "base_family": [
+        "cobbled",
+        "cracked",
+        "polished",
+        "bricks",
+        "chiseled",
+        "pillar",
+        "button",
+        "pressure_plate"
+      ],
+      "shape_variants": [
+        "stairs",
+        "slab",
+        "wall"
+      ],
+      "signature_blocks": [
+        "fissured_glass",
+        "reinforced_core_pillar",
+        "void_polished_tiles"
+      ]
+    }
+  ],
+  "example_datapack_ore": {
+    "ore_id": "mekanism:osmium",
+    "target_drop": "mekanism:raw_osmium",
+    "target_drop_tag_fallback": "#c:raw_materials/osmium",
+    "tint_hex": "#A9C8D9",
+    "vein_mask": "hollow_crust:block/ore_mask/metallic_streaks",
+    "hardness_bonus": 1.5,
+    "required_tool_tier": 2,
+    "spawns": [
+      {
+        "stratum": "columnar_basalt",
+        "min_y": 0,
+        "max_y": 256,
+        "weight": 18,
+        "vein_size": 9,
+        "yield_multiplier": 1.5
+      }
+    ]
+  }
+}

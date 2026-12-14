@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "hollowcrust:block/thermal_gneiss_pillar_top",
+    "side": "hollowcrust:block/thermal_gneiss_pillar"
+  }
+}

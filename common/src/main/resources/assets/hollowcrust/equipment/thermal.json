@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "hollowcrust:thermal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hollowcrust:thermal"
+      }
+    ]
+  }
+}

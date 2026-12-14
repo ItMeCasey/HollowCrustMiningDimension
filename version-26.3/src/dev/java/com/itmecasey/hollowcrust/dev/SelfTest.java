@@ -1,0 +1,113 @@
+package com.itmecasey.hollowcrust.dev;
+
+import com.itmecasey.hollowcrust.Content;
+import com.itmecasey.hollowcrust.ModContent;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+/** Headless checks, run when a dev server has started. Prints SELFTEST PASS/FAIL lines and a final count. */
+public final class SelfTest {
+    private static int failures;
+
+    public static void run(MinecraftServer server) {
+        try {
+            content(server);
+            dimension(server);
+        } catch (Exception e) {
+            check("no exception", false, e.toString());
+            e.printStackTrace();
+        }
+        System.out.println("SELFTEST DONE failures=" + failures);
+    }
+
+    private static void check(String name, boolean ok, String detail) {
+        if (!ok) {
+            failures++;
+        }
+        System.out.println("SELFTEST " + (ok ? "PASS " : "FAIL ") + name + " " + detail);
+    }
+
+    private static boolean has(String path) {
+        return SelfTest.class.getResource("/" + path) != null;
+    }
+
+    private static void content(MinecraftServer server) {
+        int family = Content.STRATA.stream().mapToInt(s -> Content.family(s).size()).sum();
+        check("blocks registered", ModContent.blocks().keySet().stream().allMatch(n -> BuiltInRegistries.BLOCK
+                .containsKey(ModContent.id(n))), ModContent.blocks().size() + " blocks, " + family + " in families");
+        StringBuilder missing = new StringBuilder();
+        for (String n : ModContent.blocks().keySet()) {
+            if (!has("assets/hollowcrust/blockstates/" + n + ".json")) {
+                missing.append(" blockstate:").append(n);
+            }
+            var loot = ResourceKey.create(Registries.LOOT_TABLE, ModContent.id("blocks/" + n));
+            if (server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
+                missing.append(" loot:").append(n);
+            }
+        }
+        for (String n : ModContent.items().keySet()) {
+            if (!has("assets/hollowcrust/items/" + n + ".json")) {
+                missing.append(" item:").append(n);
+            }
+        }
+        check("every block and item has its files", missing.length() == 0, missing.toString());
+        long recipes = server.getRecipeManager().getRecipes().stream()
+                .filter(r -> r.id().identifier().getNamespace().equals(Content.MODID)).count();
+        check("recipes loaded", recipes >= 100, recipes + " recipes");
+    }
+
+    private static void dimension(MinecraftServer server) {
+        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, ModContent.id("hollow_crust")));
+        check("dimension exists", level != null, "");
+        if (level == null) {
+            return;
+        }
+        check("height", level.getMinY() == -512 && level.getHeight() == 1024, level.getMinY() + " + " + level.getHeight());
+        int[][] bands = {{256, 508}, {0, 256}, {-256, 0}, {-508, -256}};
+        String[] expected = {"fractured_limestone", "columnar_basalt", "thermal_gneiss", "compressed_slag"};
+        long[] air = new long[4];
+        long[] total = new long[4];
+        Map<String, Long> seen = new LinkedHashMap<>();
+        boolean[] right = new boolean[4];
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int cx = 0; cx < 6; cx++) {
+            for (int cz = 0; cz < 6; cz++) {
+                LevelChunk chunk = level.getChunk(cx * 5, cz * 5);
+                for (int band = 0; band < 4; band++) {
+                    for (int y = bands[band][0]; y < bands[band][1]; y += 2) {
+                        for (int x = 0; x < 16; x += 3) {
+                            for (int z = 0; z < 16; z += 3) {
+                                pos.set(chunk.getPos().getMinBlockX() + x, y, chunk.getPos().getMinBlockZ() + z);
+                                var state = chunk.getBlockState(pos);
+                                total[band]++;
+                                if (state.isAir()) {
+                                    air[band]++;
+                                    continue;
+                                }
+                                String name = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
+                                seen.merge(name, 1L, Long::sum);
+                                right[band] |= name.equals(expected[band]);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        for (int band = 0; band < 4; band++) {
+            long percent = air[band] * 100 / total[band];
+            check("band " + expected[band], right[band] && percent >= 5 && percent <= 45, percent + "% air");
+        }
+        check("core obsidian generates", seen.containsKey("core_obsidian"), seen.toString());
+        check("bedrock floor", level.getBlockState(new BlockPos(0, -512, 0)).is(net.minecraft.world.level.block.Blocks.BEDROCK), "");
+        check("bedrock roof", level.getBlockState(new BlockPos(0, 511, 0)).is(net.minecraft.world.level.block.Blocks.BEDROCK), "");
+        check("not the overworld", level.dimension() != Level.OVERWORLD, "");
+    }
+}

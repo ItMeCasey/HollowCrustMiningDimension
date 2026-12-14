@@ -1,0 +1,35 @@
+# Project Status
+<!-- status-format: 1 -->
+Updated: 2026-12-14
+Summary: Assets, blocks and the Hollow Crust dimension are built for NeoForge and Forge 26.3; gameplay waits for Barely Core v2.
+Spend: none
+
+## Foundation
+- [x] NeoForge and Forge 26.3 builds (w:2)
+- [x] Headless self test on both loaders (w:2)
+
+## Assets
+- [x] Stone family textures, models, blockstates, loot, recipes, tags (w:4)
+- [~] Traversal blocks, items and worn armor art; not seen in a world (w:3)
+- [x] Ore mask and HUD textures (w:1)
+
+## Dimension
+- [~] Dimension, strata, caverns and shafts; generation tested headless, not seen in a client (w:4)
+
+## Gameplay (waits for Barely Core v2)
+- [ ] Barely Core dependency and HUD (w:3)
+- [ ] Hazards, gear sets, consumables (w:5)
+- [ ] Anchor rope, scaffolding tool, winch lift (w:5)
+- [ ] Bulkhead portal (w:3)
+- [ ] Datapack ores with tinted masks (w:5)
+
+## Compatibility
+- [ ] BEI, JEI, REI, EMI (w:3)
+- [ ] SMWTI or Jade (w:2)
+- [ ] ModJS (w:4)
+- [ ] KubeJS (w:2)
+
+## Release
+- [ ] GitHub repository and CI (w:2)
+- [ ] Branding and CurseForge page (w:2)
+- [ ] Wiki (w:3)

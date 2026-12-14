@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_post",
+  "textures": {
+    "wall": "hollowcrust:block/cobbled_compressed_slag"
+  }
+}

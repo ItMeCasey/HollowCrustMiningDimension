@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "hollowcrust:block/thermal_gneiss"
+  }
+}

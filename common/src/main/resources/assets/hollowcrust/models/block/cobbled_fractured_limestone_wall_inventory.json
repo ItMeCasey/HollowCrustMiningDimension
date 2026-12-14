@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "hollowcrust:block/cobbled_fractured_limestone"
+  }
+}

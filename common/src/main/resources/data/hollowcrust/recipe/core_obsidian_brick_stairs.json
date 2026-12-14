@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "hollowcrust:core_obsidian_bricks"
+  },
+  "result": {
+    "count": 4,
+    "id": "hollowcrust:core_obsidian_brick_stairs"
+  }
+}
