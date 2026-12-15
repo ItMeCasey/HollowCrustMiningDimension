@@ -1,0 +1,18 @@
+{
+  "ore_id": "c:zinc",
+  "tint_hex": "#BFCFB4",
+  "vein_mask": "hollowcrust:block/ore_mask/dusty_flecks",
+  "hardness_bonus": 1.0,
+  "required_tool_tier": 1,
+  "spawns": [
+    {
+      "stratum": "fractured_limestone",
+      "min_y": 256,
+      "max_y": 400,
+      "weight": 8,
+      "vein_size": 7,
+      "yield_multiplier": 1.0
+    }
+  ],
+  "target_drop_tag_fallback": "#c:raw_materials/zinc"
+}

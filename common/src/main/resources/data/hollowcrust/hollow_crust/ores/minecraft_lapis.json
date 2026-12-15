@@ -1,0 +1,26 @@
+{
+  "ore_id": "minecraft:lapis",
+  "tint_hex": "#2A55C8",
+  "vein_mask": "hollowcrust:block/ore_mask/central_cluster",
+  "hardness_bonus": 1.0,
+  "required_tool_tier": 1,
+  "spawns": [
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 0,
+      "max_y": 160,
+      "weight": 4,
+      "vein_size": 7,
+      "yield_multiplier": 4.0
+    },
+    {
+      "stratum": "thermal_gneiss",
+      "min_y": -200,
+      "max_y": 0,
+      "weight": 5,
+      "vein_size": 7,
+      "yield_multiplier": 6.0
+    }
+  ],
+  "target_drop": "minecraft:lapis_lazuli"
+}

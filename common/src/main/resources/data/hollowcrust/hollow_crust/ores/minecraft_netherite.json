@@ -1,0 +1,18 @@
+{
+  "ore_id": "minecraft:netherite",
+  "tint_hex": "#8A5A4A",
+  "vein_mask": "hollowcrust:block/ore_mask/central_cluster",
+  "hardness_bonus": 4.0,
+  "required_tool_tier": 3,
+  "spawns": [
+    {
+      "stratum": "core_obsidian",
+      "min_y": -512,
+      "max_y": -440,
+      "weight": 1,
+      "vein_size": 3,
+      "yield_multiplier": 1.0
+    }
+  ],
+  "target_drop": "minecraft:ancient_debris"
+}

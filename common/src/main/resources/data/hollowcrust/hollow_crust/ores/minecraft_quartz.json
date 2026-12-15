@@ -1,0 +1,18 @@
+{
+  "ore_id": "minecraft:quartz",
+  "tint_hex": "#EDE6DD",
+  "vein_mask": "hollowcrust:block/ore_mask/central_cluster",
+  "hardness_bonus": 0.5,
+  "required_tool_tier": 0,
+  "spawns": [
+    {
+      "stratum": "thermal_gneiss",
+      "min_y": -256,
+      "max_y": 0,
+      "weight": 8,
+      "vein_size": 10,
+      "yield_multiplier": 2.0
+    }
+  ],
+  "target_drop": "minecraft:quartz"
+}

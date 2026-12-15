@@ -1,0 +1,26 @@
+{
+  "ore_id": "minecraft:emerald",
+  "tint_hex": "#2FD86B",
+  "vein_mask": "hollowcrust:block/ore_mask/crystalline_shards",
+  "hardness_bonus": 1.5,
+  "required_tool_tier": 2,
+  "spawns": [
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 0,
+      "max_y": 256,
+      "weight": 3,
+      "vein_size": 3,
+      "yield_multiplier": 1.0
+    },
+    {
+      "stratum": "core_obsidian",
+      "min_y": -512,
+      "max_y": -256,
+      "weight": 2,
+      "vein_size": 4,
+      "yield_multiplier": 1.5
+    }
+  ],
+  "target_drop": "minecraft:emerald"
+}

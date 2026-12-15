@@ -1,5 +1,10 @@
 {
   "values": [
+    "hollowcrust:fractured_limestone_ore",
+    "hollowcrust:columnar_basalt_ore",
+    "hollowcrust:thermal_gneiss_ore",
+    "hollowcrust:compressed_slag_ore",
+    "hollowcrust:core_obsidian_ore",
     "hollowcrust:fractured_limestone",
     "hollowcrust:cobbled_fractured_limestone",
     "hollowcrust:cobbled_fractured_limestone_stairs",

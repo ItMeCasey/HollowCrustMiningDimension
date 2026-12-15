@@ -1,0 +1,26 @@
+{
+  "ore_id": "c:tin",
+  "tint_hex": "#D5E6EC",
+  "vein_mask": "hollowcrust:block/ore_mask/nuggets",
+  "hardness_bonus": 1.0,
+  "required_tool_tier": 1,
+  "spawns": [
+    {
+      "stratum": "fractured_limestone",
+      "min_y": 256,
+      "max_y": 420,
+      "weight": 10,
+      "vein_size": 8,
+      "yield_multiplier": 1.0
+    },
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 0,
+      "max_y": 256,
+      "weight": 8,
+      "vein_size": 8,
+      "yield_multiplier": 1.5
+    }
+  ],
+  "target_drop_tag_fallback": "#c:raw_materials/tin"
+}

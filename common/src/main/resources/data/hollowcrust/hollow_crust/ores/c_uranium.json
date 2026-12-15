@@ -1,0 +1,18 @@
+{
+  "ore_id": "c:uranium",
+  "tint_hex": "#86E04A",
+  "vein_mask": "hollowcrust:block/ore_mask/central_cluster",
+  "hardness_bonus": 2.0,
+  "required_tool_tier": 2,
+  "spawns": [
+    {
+      "stratum": "compressed_slag",
+      "min_y": -400,
+      "max_y": -256,
+      "weight": 4,
+      "vein_size": 5,
+      "yield_multiplier": 1.0
+    }
+  ],
+  "target_drop_tag_fallback": "#c:raw_materials/uranium"
+}

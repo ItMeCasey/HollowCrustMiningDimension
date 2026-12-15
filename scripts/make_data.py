@@ -323,7 +323,7 @@ def models():
 # ---- language -------------------------------------------------------------------------------------------------------
 
 def blocks():
-    out = []
+    out = [f"{s}_ore" for s in STRATA]
     for s in STRATA:
         out.append(s)
         for base in bases(s):
@@ -341,6 +341,70 @@ def light_tag():
     values = [{"id": v if v.startswith("#") else f"minecraft:{v}", "required": False} for v in lights]
     values.append(f"{MOD}:work_lamp")
     write(DATA / "tags" / "block" / "dims_with_depth.json", {"values": values})
+
+
+# id, drop, tag, color, mask, hardness, tier, [(stratum, min, max, veins per chunk, size, yield)]
+ORES = [
+    ("minecraft:coal", "minecraft:coal", "", "#2E2B29", "rich_seam", 0.5, 0,
+     [("fractured_limestone", 256, 500, 16, 12, 1.0), ("columnar_basalt", 64, 256, 6, 10, 1.25)]),
+    ("minecraft:copper", "minecraft:raw_copper", "#c:raw_materials/copper", "#E0734D", "metallic_streaks", 1.0, 1,
+     [("fractured_limestone", 256, 420, 10, 8, 2.0), ("columnar_basalt", 0, 256, 8, 8, 3.0)]),
+    ("minecraft:iron", "minecraft:raw_iron", "#c:raw_materials/iron", "#D8AF93", "nuggets", 1.0, 1,
+     [("fractured_limestone", 256, 460, 12, 8, 1.0), ("columnar_basalt", 0, 256, 16, 9, 1.25), ("thermal_gneiss", -256, 0, 8, 7, 1.5)]),
+    ("minecraft:gold", "minecraft:raw_gold", "#c:raw_materials/gold", "#FFD84A", "nuggets", 1.5, 2,
+     [("columnar_basalt", 0, 200, 4, 7, 1.0), ("thermal_gneiss", -256, 0, 10, 8, 1.5)]),
+    ("minecraft:redstone", "minecraft:redstone", "", "#E01E1E", "dusty_flecks", 1.0, 2,
+     [("thermal_gneiss", -256, 0, 10, 8, 4.0), ("compressed_slag", -400, -256, 8, 8, 5.0)]),
+    ("minecraft:lapis", "minecraft:lapis_lazuli", "", "#2A55C8", "central_cluster", 1.0, 1,
+     [("columnar_basalt", 0, 160, 4, 7, 4.0), ("thermal_gneiss", -200, 0, 5, 7, 6.0)]),
+    ("minecraft:diamond", "minecraft:diamond", "", "#5CE6DA", "crystalline_shards", 2.0, 2,
+     [("thermal_gneiss", -256, -128, 2, 5, 1.0), ("compressed_slag", -400, -256, 4, 7, 1.0), ("core_obsidian", -512, -256, 6, 8, 1.25)]),
+    ("minecraft:emerald", "minecraft:emerald", "", "#2FD86B", "crystalline_shards", 1.5, 2,
+     [("columnar_basalt", 0, 256, 3, 3, 1.0), ("core_obsidian", -512, -256, 2, 4, 1.5)]),
+    ("minecraft:quartz", "minecraft:quartz", "", "#EDE6DD", "central_cluster", 0.5, 0,
+     [("thermal_gneiss", -256, 0, 8, 10, 2.0)]),
+    ("minecraft:netherite", "minecraft:ancient_debris", "", "#8A5A4A", "central_cluster", 4.0, 3,
+     [("core_obsidian", -512, -440, 1, 3, 1.0)]),
+    ("mekanism:osmium", "mekanism:raw_osmium", "#c:raw_materials/osmium", "#A9C8D9", "metallic_streaks", 1.5, 2,
+     [("columnar_basalt", 0, 256, 18, 9, 1.5)]),
+    ("c:tin", "", "#c:raw_materials/tin", "#D5E6EC", "nuggets", 1.0, 1, [("fractured_limestone", 256, 420, 10, 8, 1.0), ("columnar_basalt", 0, 256, 8, 8, 1.5)]),
+    ("c:lead", "", "#c:raw_materials/lead", "#6C7590", "metallic_streaks", 1.5, 2, [("thermal_gneiss", -256, 0, 8, 8, 1.25)]),
+    ("c:silver", "", "#c:raw_materials/silver", "#E3F1F6", "nuggets", 1.5, 2, [("thermal_gneiss", -256, 0, 6, 7, 1.25)]),
+    ("c:nickel", "", "#c:raw_materials/nickel", "#C9C79B", "dusty_flecks", 1.5, 2, [("columnar_basalt", 0, 192, 6, 7, 1.25)]),
+    ("c:zinc", "", "#c:raw_materials/zinc", "#BFCFB4", "dusty_flecks", 1.0, 1, [("fractured_limestone", 256, 400, 8, 7, 1.0)]),
+    ("c:aluminum", "", "#c:raw_materials/aluminum", "#E8D9C8", "rich_seam", 1.0, 1, [("columnar_basalt", 0, 256, 8, 8, 1.25)]),
+    ("c:uranium", "", "#c:raw_materials/uranium", "#86E04A", "central_cluster", 2.0, 2, [("compressed_slag", -400, -256, 4, 5, 1.0)]),
+]
+
+
+def ores():
+    out = DATA / "hollow_crust" / "ores"
+    shutil.rmtree(out, ignore_errors=True)
+    for ore_id, drop, tag, tint, mask, hardness, tier, spawns in ORES:
+        data = {"ore_id": ore_id, "tint_hex": tint, "vein_mask": f"{MOD}:block/ore_mask/{mask}", "hardness_bonus": hardness,
+                "required_tool_tier": tier,
+                "spawns": [{"stratum": s, "min_y": a, "max_y": b, "weight": w, "vein_size": v, "yield_multiplier": y}
+                           for s, a, b, w, v, y in spawns]}
+        if drop:
+            data["target_drop"] = drop
+        if tag:
+            data["target_drop_tag_fallback"] = tag
+        write(out / f"{ore_id.replace(':', '_')}.json", data)
+    masks = ["nuggets", "metallic_streaks", "crystalline_shards", "central_cluster", "dusty_flecks", "rich_seam"]
+    for stratum in STRATA:
+        name = f"{stratum}_ore"
+        for i, mask in enumerate(masks):
+            cube_from = {"from": [0, 0, 0], "to": [16, 16, 16]}
+            sides = ["north", "south", "east", "west", "up", "down"]
+            model(f"{name}_{i}", {"parent": "minecraft:block/block",
+                                  "textures": {"rock": tex(stratum), "vein": tex(f"ore_mask/{mask}"), "particle": tex(stratum)},
+                                  "elements": [dict(cube_from, faces={f: {"texture": "#rock", "cullface": f} for f in sides}),
+                                               dict(cube_from, faces={f: {"texture": "#vein", "cullface": f, "tintindex": 0}
+                                                                      for f in sides})]})
+        state(name, {"variants": {f"mask={i}": {"model": ref(f"{name}_{i}")} for i in range(len(masks))}})
+        item(name, ref(f"{name}_0"))
+    write(DATA / "worldgen" / "feature" / "ores.json", {"type": f"{MOD}:datapack_ores"})
+    write(DATA / "worldgen" / "placed_feature" / "ores.json", {"feature": f"{MOD}:ores", "placement": []})
 
 
 def language():
@@ -372,7 +436,7 @@ def language():
 def loot():
     cobbled = {s: f"{MOD}:cobbled_{s}" for s in STRATA}
     for name in blocks():
-        if name in ("camp_hatch", "flare", "planted_charge"):
+        if name in ("camp_hatch", "flare", "planted_charge") or name.endswith("_ore"):
             continue
         entry = {"type": "minecraft:item", "name": f"{MOD}:{name}"}
         if name == "winch_cable":
@@ -576,7 +640,7 @@ def dimension():
                                                         "sound": "minecraft:ambient.cave", "tick_delay": 4000}},
         },
         "carvers": [], "downfall": 0.0, "effects": {"water_color": "#3f76e4"},
-        "features": [[] for _ in range(11)], "has_precipitation": False, "temperature": 0.5,
+        "features": [[f"{MOD}:ores"] if step == 6 else [] for step in range(11)], "has_precipitation": False, "temperature": 0.5,
     })
     for name, octave, count in (("caves", -6, 3), ("tunnels", -5, 2), ("shafts", -5, 2), ("strata", -5, 2)):
         write(DATA / "worldgen" / "noise" / f"{name}.json", {"base_amplitude": 1.0, "base_octave": octave, "octave_count": count})
@@ -632,6 +696,7 @@ def main():
         jar = found[-1] if found else sys.exit("pass a Minecraft 26.3 jar, or build neoforge-26.3 first")
     VANILLA = zipfile.ZipFile(jar)
     models()
+    ores()
     light_tag()
     write(RES / "data" / "minecraft" / "tags" / "block" / "climbable.json", {"values": [f"{MOD}:anchor_rope"]})
     language()

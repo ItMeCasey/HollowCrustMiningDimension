@@ -1,0 +1,19 @@
+{
+  "ore_id": "mekanism:osmium",
+  "tint_hex": "#A9C8D9",
+  "vein_mask": "hollowcrust:block/ore_mask/metallic_streaks",
+  "hardness_bonus": 1.5,
+  "required_tool_tier": 2,
+  "spawns": [
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 0,
+      "max_y": 256,
+      "weight": 18,
+      "vein_size": 9,
+      "yield_multiplier": 1.5
+    }
+  ],
+  "target_drop": "mekanism:raw_osmium",
+  "target_drop_tag_fallback": "#c:raw_materials/osmium"
+}

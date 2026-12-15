@@ -3,6 +3,8 @@ package com.itmecasey.hollowcrust.dev;
 import com.itmecasey.hollowcrust.Cage;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
+import com.itmecasey.hollowcrust.OreBlock;
+import com.itmecasey.hollowcrust.OreTable;
 import com.itmecasey.hollowcrust.TopCamp;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -25,6 +27,7 @@ public final class SelfTest {
             dimension(server);
             camp(server);
             sounds();
+            ores(server);
             traversal(server.overworld());
             hazards(server);
         } catch (Exception e) {
@@ -55,7 +58,7 @@ public final class SelfTest {
                 missing.append(" blockstate:").append(n);
             }
             var loot = ResourceKey.create(Registries.LOOT_TABLE, ModContent.id("blocks/" + n));
-            if (!n.equals("camp_hatch") && !n.equals("flare") && !n.equals("planted_charge") && server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
+            if (!n.equals("camp_hatch") && !n.equals("flare") && !n.equals("planted_charge") && !n.endsWith("_ore") && server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
                 missing.append(" loot:").append(n);
             }
         }
@@ -115,6 +118,40 @@ public final class SelfTest {
                 && level.getBlockState(winch).getValue(com.itmecasey.hollowcrust.WinchBlock.MOTION) == 1, "");
         level.removeBlock(winch, false);
         level.removeBlock(winch.below(), false);
+    }
+
+    private static void ores(MinecraftServer server) {
+        var entries = OreTable.entries();
+        var names = entries.values().stream().map(e -> e.row().id()).sorted().toList();
+        check("vanilla ores resolved", names.contains("minecraft:iron") && names.contains("minecraft:diamond"), names.toString());
+        check("ores without their item are skipped", !names.contains("mekanism:osmium"), "");
+        ServerLevel level = server.getLevel(Cage.DIMENSION);
+        var found = new java.util.TreeMap<String, Integer>();
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        for (int x = 160; x < 192; x++) {
+            for (int z = 160; z < 192; z++) {
+                for (int y = -511; y < 500; y++) {
+                    var state = level.getBlockState(pos.set(x, y, z));
+                    if (state.getBlock() instanceof OreBlock) {
+                        var entry = OreTable.entry(state.getValue(OreBlock.SLOT));
+                        found.merge(entry.row().id(), 1, Integer::sum);
+                    }
+                }
+            }
+        }
+        check("ores generate", found.size() >= 8, found.toString());
+        var iron = entries.values().stream().filter(e -> e.row().id().equals("minecraft:iron")).findFirst().orElseThrow();
+        var ore = (OreBlock) ModContent.blocks().get("columnar_basalt_ore");
+        var state = ore.ore(iron.row().slot(), iron.def().mask());
+        BlockPos at = new BlockPos(80, 100, 80);
+        var wood = net.minecraft.world.level.block.Block.getDrops(state, level, at, null, null,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WOODEN_PICKAXE));
+        var stone = net.minecraft.world.level.block.Block.getDrops(state, level, at, null, null,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE_PICKAXE));
+        check("ore needs its tool tier", wood.isEmpty() && !stone.isEmpty()
+                && stone.get(0).getItem() == net.minecraft.world.item.Items.RAW_IRON, wood + " " + stone);
+        var item = OreBlock.stack(ore, iron.row().slot(), 0);
+        check("ore items are named after their ore", item.getHoverName().getString().equals("Iron Ore"), item.getHoverName().getString());
     }
 
     private static void sounds() {

@@ -1,0 +1,18 @@
+{
+  "ore_id": "c:silver",
+  "tint_hex": "#E3F1F6",
+  "vein_mask": "hollowcrust:block/ore_mask/nuggets",
+  "hardness_bonus": 1.5,
+  "required_tool_tier": 2,
+  "spawns": [
+    {
+      "stratum": "thermal_gneiss",
+      "min_y": -256,
+      "max_y": 0,
+      "weight": 6,
+      "vein_size": 7,
+      "yield_multiplier": 1.25
+    }
+  ],
+  "target_drop_tag_fallback": "#c:raw_materials/silver"
+}

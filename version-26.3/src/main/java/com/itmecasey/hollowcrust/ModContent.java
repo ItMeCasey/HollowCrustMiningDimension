@@ -3,6 +3,8 @@ package com.itmecasey.hollowcrust;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -39,6 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * rope, lift, ores) waits for Barely Core 2; these blocks and items only look right and behave like plain blocks.
  */
 public final class ModContent {
+    public static final Logger LOGGER = LoggerFactory.getLogger("HollowCrust");
     private static final Map<String, Block> BLOCKS = new LinkedHashMap<>();
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
     private static final Map<String, SoundEvent> SOUNDS = new LinkedHashMap<>();
@@ -56,6 +59,12 @@ public final class ModContent {
             cube(name, new Block(stone(name, MapColor.STONE, 2.5F)));
         }
         cube(Content.CORE_PILLAR, new RotatedPillarBlock(stone(Content.CORE_PILLAR, MapColor.COLOR_BLACK, 5.0F)));
+        for (int i = 0; i < Content.STRATA.size(); i++) {
+            String name = Content.STRATA.get(i) + "_ore";
+            Block ore = new OreBlock(hardness[i], stone(name, colors[i], hardness[i]));
+            BLOCKS.put(name, ore);
+            ITEMS.put(name, new OreItem(ore, itemProps(name).useBlockDescriptionPrefix()));
+        }
         traversal();
         armor();
         for (String name : Content.TOOL_ITEMS) {
@@ -211,6 +220,6 @@ public final class ModContent {
     public static CreativeModeTab creativeTab() {
         return CreativeModeTab.builder().title(Component.translatable("itemGroup." + Content.MODID))
                 .icon(() -> new ItemStack(ITEMS.get("surveyor_helmet")))
-                .displayItems((params, output) -> ITEMS.values().forEach(output::accept)).build();
+                .displayItems((params, output) -> ITEMS.values().stream().filter(i -> !(i instanceof OreItem)).forEach(output::accept)).build();
     }
 }

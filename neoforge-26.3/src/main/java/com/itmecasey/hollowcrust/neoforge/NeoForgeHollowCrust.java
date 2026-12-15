@@ -1,5 +1,17 @@
 package com.itmecasey.hollowcrust.neoforge;
 
+import com.itmecasey.hollowcrust.OreFeature;
+import com.itmecasey.hollowcrust.OreReload;
+import com.itmecasey.hollowcrust.OreTable;
+import com.itmecasey.hollowcrust.OreTablePayload;
+import com.itmecasey.hollowcrust.client.OreTint;
+import java.util.List;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.HudPayload;
 import com.itmecasey.hollowcrust.ModContent;
@@ -33,15 +45,28 @@ public final class NeoForgeHollowCrust {
             }
         });
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").optional()
-                .playToClient(HudPayload.TYPE, HudPayload.CODEC, (payload, context) -> HudPayload.receive(payload)));
+                .playToClient(HudPayload.TYPE, HudPayload.CODEC, (payload, context) -> HudPayload.receive(payload))
+                .playToClient(OreTablePayload.TYPE, OreTablePayload.CODEC,
+                        (payload, context) -> context.enqueueWork(() -> OreTable.receive(payload.rows()))));
+        NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> event.addListener(ModContent.id("ores"), new OreReload()));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> OreTable.resolve(event.getServer()));
+        NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> {
+            if (event.getPlayer() == null) {
+                OreTable.resolve(event.getPlayerList().getServer());
+            }
+            event.getRelevantPlayers().forEach(player -> player.connection.send(new ClientboundCustomPayloadPacket(OreTablePayload.current())));
+        });
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(ModContent.id("vitals"), HudRender::extract));
+            modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(List.of(new OreTint()),
+                    Content.STRATA.stream().map(s -> ModContent.blocks().get(s + "_ore")).toArray(Block[]::new)));
         }
         startDevTools();
     }
 
     private static void register(RegisterEvent event) {
         event.register(Registries.SOUND_EVENT, helper -> ModContent.registerSounds((name, v) -> helper.register(ModContent.id(name), v)));
+        event.register(Registries.FEATURE_TYPE, helper -> helper.register(ModContent.id("datapack_ores"), OreFeature.CODEC));
         event.register(Registries.BLOCK, helper -> ModContent.registerBlocks((name, v) -> helper.register(ModContent.id(name), v)));
         event.register(Registries.ITEM, helper -> ModContent.registerItems((name, v) -> helper.register(ModContent.id(name), v)));
         event.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(ModContent.id("main"), ModContent.creativeTab()));

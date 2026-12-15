@@ -1,0 +1,26 @@
+{
+  "ore_id": "minecraft:coal",
+  "tint_hex": "#2E2B29",
+  "vein_mask": "hollowcrust:block/ore_mask/rich_seam",
+  "hardness_bonus": 0.5,
+  "required_tool_tier": 0,
+  "spawns": [
+    {
+      "stratum": "fractured_limestone",
+      "min_y": 256,
+      "max_y": 500,
+      "weight": 16,
+      "vein_size": 12,
+      "yield_multiplier": 1.0
+    },
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 64,
+      "max_y": 256,
+      "weight": 6,
+      "vein_size": 10,
+      "yield_multiplier": 1.25
+    }
+  ],
+  "target_drop": "minecraft:coal"
+}

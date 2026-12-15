@@ -1,0 +1,27 @@
+{
+  "ore_id": "minecraft:gold",
+  "tint_hex": "#FFD84A",
+  "vein_mask": "hollowcrust:block/ore_mask/nuggets",
+  "hardness_bonus": 1.5,
+  "required_tool_tier": 2,
+  "spawns": [
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 0,
+      "max_y": 200,
+      "weight": 4,
+      "vein_size": 7,
+      "yield_multiplier": 1.0
+    },
+    {
+      "stratum": "thermal_gneiss",
+      "min_y": -256,
+      "max_y": 0,
+      "weight": 10,
+      "vein_size": 8,
+      "yield_multiplier": 1.5
+    }
+  ],
+  "target_drop": "minecraft:raw_gold",
+  "target_drop_tag_fallback": "#c:raw_materials/gold"
+}

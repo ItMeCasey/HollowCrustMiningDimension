@@ -1,0 +1,26 @@
+{
+  "ore_id": "minecraft:redstone",
+  "tint_hex": "#E01E1E",
+  "vein_mask": "hollowcrust:block/ore_mask/dusty_flecks",
+  "hardness_bonus": 1.0,
+  "required_tool_tier": 2,
+  "spawns": [
+    {
+      "stratum": "thermal_gneiss",
+      "min_y": -256,
+      "max_y": 0,
+      "weight": 10,
+      "vein_size": 8,
+      "yield_multiplier": 4.0
+    },
+    {
+      "stratum": "compressed_slag",
+      "min_y": -400,
+      "max_y": -256,
+      "weight": 8,
+      "vein_size": 8,
+      "yield_multiplier": 5.0
+    }
+  ],
+  "target_drop": "minecraft:redstone"
+}

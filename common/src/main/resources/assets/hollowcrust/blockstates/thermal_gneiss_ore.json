@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "mask=0": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_0"
+    },
+    "mask=1": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_1"
+    },
+    "mask=2": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_2"
+    },
+    "mask=3": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_3"
+    },
+    "mask=4": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_4"
+    },
+    "mask=5": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_5"
+    }
+  }
+}

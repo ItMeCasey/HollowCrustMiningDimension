@@ -1,0 +1,27 @@
+{
+  "ore_id": "minecraft:copper",
+  "tint_hex": "#E0734D",
+  "vein_mask": "hollowcrust:block/ore_mask/metallic_streaks",
+  "hardness_bonus": 1.0,
+  "required_tool_tier": 1,
+  "spawns": [
+    {
+      "stratum": "fractured_limestone",
+      "min_y": 256,
+      "max_y": 420,
+      "weight": 10,
+      "vein_size": 8,
+      "yield_multiplier": 2.0
+    },
+    {
+      "stratum": "columnar_basalt",
+      "min_y": 0,
+      "max_y": 256,
+      "weight": 8,
+      "vein_size": 8,
+      "yield_multiplier": 3.0
+    }
+  ],
+  "target_drop": "minecraft:raw_copper",
+  "target_drop_tag_fallback": "#c:raw_materials/copper"
+}
