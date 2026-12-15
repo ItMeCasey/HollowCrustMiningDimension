@@ -121,12 +121,18 @@ configurations {
 def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
 dependencies {
     compileOnly 'com.itmecasey:bei-api:1.21.1-neoforge-2026.11.7'
+    compileOnly 'com.itmecasey:smwti-api:1.21.1-neoforge-2026.11.2'
+    compileOnly 'curse.maven:jade-324717:8591319'
     compileOnly 'curse.maven:jei-238222:9393327'
     compileOnly 'curse.maven:roughly-enough-items-310111:6199140'
     compileOnly 'me.shedaniel.cloth:basic-math:0.6.1'
     compileOnly 'curse.maven:architectury-api-419699:8492726'
     if (devMods.contains('bei')) {
         localRuntime fileTree('devlibs').matching { include 'bei-*.jar' }
+    }
+    if (devMods.contains('jade')) localRuntime 'curse.maven:jade-324717:8591319'
+    if (devMods.contains('smwti')) {
+        localRuntime fileTree('devlibs').matching { include 'smwti-*.jar' }
     }
     if (devMods.contains('jei')) localRuntime 'curse.maven:jei-238222:9393327'
     if (devMods.contains('rei')) {
@@ -135,6 +141,7 @@ dependencies {
         localRuntime 'me.shedaniel.cloth:cloth-config-neoforge:15.0.140'
     }
 }
+sourceSets.main.java.srcDir '../version-1.21.1/src/jade/java'
 sourceSets.main.java.srcDir '../version-1.21.1/src/jei/java'
 sourceSets.main.java.srcDir '../version-1.21.1/src/rei/java'
 

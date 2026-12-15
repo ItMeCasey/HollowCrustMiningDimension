@@ -138,7 +138,11 @@ configurations {
 def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
 dependencies {
     compileOnly 'com.itmecasey:bei-api:1.21.1-forge-2026.11.7'
+    compileOnly 'com.itmecasey:smwti-api:1.21.1-forge-2026.11.2'
     compileOnly 'mezz.jei:jei-1.21.1-common-api:19.76.1.484'
+    if (devMods.contains('smwti')) {
+        localRuntime fileTree('devlibs').matching { include 'smwti-*forge*.jar' }
+    }
     if (devMods.contains('bei')) {
         localRuntime fileTree('devlibs').matching { include 'bei-*forge*.jar' }
     }
