@@ -1,10 +1,10 @@
 package com.itmecasey.hollowcrust.script;
 
-import com.itmecasey.hollowcrust.ModContent;
 import com.itmecasey.hollowcrust.OreTable;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
+import java.util.logging.Logger;
 
 /**
  * Gives ModJS startup and server scripts a global HollowCrust. ModJS is optional, so everything goes through reflection:
@@ -12,6 +12,9 @@ import java.lang.reflect.Proxy;
  * script scope. Without ModJS nothing is loaded and nothing fails.
  */
 public final class ModJsBridge {
+    // Its own logger: this runs while mods are being built, before any block may be.
+    private static final Logger LOG = Logger.getLogger("hollowcrust");
+
     private ModJsBridge() {
     }
 
@@ -46,12 +49,12 @@ public final class ModJsBridge {
             };
             Object binding = Proxy.newProxyInstance(provider.getClassLoader(), new Class<?>[] {provider}, handler);
             extra.getMethod("register", provider).invoke(null, binding);
-            ModContent.LOGGER.info("ModJS scripts can use the HollowCrust global");
+            LOG.info("ModJS scripts can use the HollowCrust global");
             return true;
         } catch (ClassNotFoundException e) {
             return false;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
-            ModContent.LOGGER.warn("Could not add the HollowCrust global to ModJS: {}", e.toString());
+            LOG.warning("Could not add the HollowCrust global to ModJS: " + e);
             return false;
         }
     }

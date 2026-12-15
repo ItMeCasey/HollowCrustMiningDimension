@@ -37,7 +37,8 @@ def check(layer):
     log = []
     env = dict(os.environ, HOLLOWCRUST_SELFTEST="1")
     slot = str(Path.home() / ".claude" / "tools" / "gradle-slot.sh").replace("\\", "/")
-    proc = subprocess.Popen([BASH, slot, "./gradlew", "runServer", "--no-daemon", "-q", "-PdevTools"], cwd=folder, env=env,
+    proc = subprocess.Popen([BASH, slot, "./gradlew", "runServer", "--no-daemon", "-q", "-PdevTools",
+                             *os.environ.get("HOLLOWCRUST_GRADLE_ARGS", "").split()], cwd=folder, env=env,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
 
     def pump():
