@@ -10,7 +10,7 @@ Spend: none
 
 ## Assets
 - [x] Stone family textures, models, blockstates, loot, recipes, tags (w:4)
-- [~] Traversal blocks, items and worn armor art; not seen in a world (w:3)
+- [x] Traversal blocks, items and worn armor art, seen in a world on NeoForge 26.3 (w:3)
 - [x] Ore mask and HUD textures (w:1)
 
 ## Dimension
