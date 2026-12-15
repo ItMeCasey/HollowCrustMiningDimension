@@ -37,8 +37,7 @@ public final class HudRender {
         boolean gauge = player.getMainHandItem().getItem() == ModContent.items().get("depth_gauge")
                 || player.getOffhandItem().getItem() == ModContent.items().get("depth_gauge");
         HudPayload v = HudPayload.latest();
-        boolean hurt = v.air() < 100 || v.heat() > 0 || v.pressure() > 0;
-        if (!below && !gauge && !hurt) {
+        if (!below && !gauge) {
             return;
         }
         Font font = game.font;
@@ -66,46 +65,44 @@ public final class HudRender {
         g.text(font, name, textX, top + 3, TEXT, true);
         g.text(font, height, textX, top + 13, TEXT, true);
 
-        int row = top + 30;
-        if (v.air() < 100 || below && Depth.thinAir(y)) {
-            row = bar(g, font, x, row, Glyph.named("air"), "Air", v.air(), v.air() < 35, 0xFF9FD8FF, "Filter", v.filter());
+        int column = x;
+        int meterTop = top + 30;
+        if (!below) {
+            return;
         }
-        if (v.heat() > 0 || below && Depth.hot(y)) {
-            row = bar(g, font, x, row, Glyph.named("heat"), "Heat", v.heat(), v.heat() > 80, 0xFFFF8A3C, "Coolant", v.coolant());
+        if (v.air() < 100 || Depth.thinAir(y)) {
+            column += meter(g, font, column, meterTop, Glyph.named("air"), v.air(), v.air() < 35, 0xFF9FD8FF, v.filter());
         }
-        if (v.pressure() > 0 || below && Depth.crushing(y)) {
-            bar(g, font, x, row, Glyph.named("pressure"), "Pressure", v.pressure(), v.pressure() > 80, 0xFFC08CFF, "Cell", v.cell());
+        if (v.heat() > 0 || Depth.hot(y)) {
+            column += meter(g, font, column, meterTop, Glyph.named("heat"), v.heat(), v.heat() > 80, 0xFFFF8A3C, v.coolant());
+        }
+        if (v.pressure() > 0 || Depth.crushing(y)) {
+            meter(g, font, column, meterTop, Glyph.named("pressure"), v.pressure(), v.pressure() > 80, 0xFFC08CFF, v.cell());
         }
     }
 
-    private static int bar(GuiGraphicsExtractor g, Font font, int x, int y, Glyph icon, String name, int value, boolean danger,
-            int color, String supply, int seconds) {
-        String label = name + " " + value + "%";
-        String extra = seconds > 0 ? String.format("%s %d:%02d", supply, seconds / 60, seconds % 60) : "";
-        int width = Math.max(90, font.width(label) + (extra.isEmpty() ? 0 : font.width(extra) + 20));
-        g.fill(x, y, x + 24 + width, y + 22, PANEL);
-        glyph(g, icon, x + 3, y + 3, color);
-        g.text(font, label, x + 22, y + 3, danger ? 0xFFFF6A5A : TEXT, true);
-        if (!extra.isEmpty()) {
-            Canvas.of(g).glyph(Glyph.named("supply"), x + 22 + width - font.width(extra) - 10, y + 3, 0xFFB8B0A0);
-            g.text(font, extra, x + 22 + width - font.width(extra), y + 3, 0xFFB8B0A0, true);
+    /** One thin vertical meter: the glyph on top, the level filling from the bottom, the supply time underneath. Returns its width. */
+    private static int meter(GuiGraphicsExtractor g, Font font, int x, int y, Glyph icon, int value, boolean danger, int color,
+            int seconds) {
+        int width = 32;
+        int height = seconds > 0 ? 86 : 74;
+        int track = 56;
+        boolean blink = danger && System.currentTimeMillis() / 400 % 2 == 0;
+        g.fill(x, y, x + width, y + height, PANEL);
+        Canvas canvas = Canvas.of(g);
+        canvas.glyph(icon, x + (width - Glyph.SIZE) / 2, y + 4, blink ? 0xFFFF6A5A : danger ? 0xFFE04838 : color);
+        int meterLeft = x + (width - 8) / 2;
+        int meterTop = y + 16;
+        g.fill(meterLeft, meterTop, meterLeft + 8, meterTop + track, 0xFF2A2430);
+        int filled = (int) (track * Math.max(0, Math.min(Vitals.FULL, value)) / Vitals.FULL);
+        g.fill(meterLeft, meterTop + track - filled, meterLeft + 8, meterTop + track, danger ? 0xFFE04838 : color);
+        if (seconds > 0) {
+            String time = String.format("%d:%02d", seconds / 60, seconds % 60);
+            int rowX = x + (width - (Glyph.SIZE + 2 + font.width(time))) / 2;
+            canvas.glyph(Glyph.named("supply"), rowX, y + height - 12, 0xFFB8B0A0);
+            g.text(font, time, rowX + Glyph.SIZE + 2, y + height - 12, 0xFFB8B0A0, true);
         }
-        g.fill(x + 22, y + 14, x + 22 + width, y + 18, 0xFF2A2430);
-        g.fill(x + 22, y + 14, x + 22 + (int) (width * Math.max(0, Math.min(Vitals.FULL, value)) / Vitals.FULL), y + 18,
-                danger ? 0xFFE04838 : color);
-        if (danger && System.currentTimeMillis() / 400 % 2 == 0) {
-            glyph(g, Glyph.WARNING, x + 26 + width, y + 3, 0xFFFF6A5A);
-        }
-        return y + 26;
-    }
-
-    /** A Barely Core glyph drawn at twice its size, so it fills the 16 pixel icon slot. */
-    private static void glyph(GuiGraphicsExtractor g, Glyph glyph, int x, int y, int color) {
-        g.pose().pushMatrix();
-        g.pose().translate(x, y);
-        g.pose().scale(2.0F, 2.0F);
-        Canvas.of(g).glyph(glyph, 0, 0, color);
-        g.pose().popMatrix();
+        return width + 4;
     }
 
     private static void blit(GuiGraphicsExtractor g, String name, int x, int y, int width, int height) {
