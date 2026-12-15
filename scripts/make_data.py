@@ -18,6 +18,7 @@ RES = ROOT / "common" / "src" / "main" / "resources"
 ASSETS = RES / "assets" / MOD
 DATA = RES / "data" / MOD
 
+CLASSIC = ["26.2", "26.1.2"]  # versions whose worldgen data is in the older format
 STRATA = ["fractured_limestone", "columnar_basalt", "thermal_gneiss", "compressed_slag", "core_obsidian"]
 SIGNATURE = {  # block -> (stratum it is cut from, name)
     "carved_fossil": 0, "limestone_shingles": 0, "mortar_trim": 0,
@@ -403,7 +404,7 @@ def ores():
                                                                       for f in sides})]})
         state(name, {"variants": {f"mask={i}": {"model": ref(f"{name}_{i}")} for i in range(len(masks))}})
         item(name, ref(f"{name}_0"))
-    write(DATA / "worldgen" / "feature" / "ores.json", {"type": f"{MOD}:datapack_ores"})
+    write(DATA / "worldgen" / "feature" / "ores.json", {"type": f"{MOD}:datapack_ores", "config": {}})
     write(DATA / "worldgen" / "placed_feature" / "ores.json", {"feature": f"{MOD}:ores", "placement": []})
 
 
@@ -700,6 +701,101 @@ def dimension():
     })
 
 
+# ---- the dimension in the older data format (26.2 and the versions before it) --------------------------------------------
+
+def classic_dimension(mc):
+    """The same dimension in the data format of Minecraft before 26.3: argument1 and argument2 density functions, noise
+    parameters with amplitudes, a surface rule instead of a material rule, and no coordinate gradients, so the Maw is carved by
+    the hollowcrust:maw feature instead of a density function. Written into version-<mc>, which overrides common."""
+    root = ROOT / f"version-{mc}" / "src" / "main" / "resources" / "data" / MOD
+
+    def w(path, data):
+        write(root / path, data)
+
+    def cadd(a, b):
+        return {"type": "minecraft:add", "argument1": a, "argument2": b}
+
+    def cmul(a, b):
+        return {"type": "minecraft:mul", "argument1": a, "argument2": b}
+
+    def cmin(a, b):
+        return {"type": "minecraft:min", "argument1": a, "argument2": b}
+
+    def cmax(a, b):
+        return {"type": "minecraft:max", "argument1": a, "argument2": b}
+
+    def copening(threshold, source):
+        return cmul(1.0, cadd(threshold, cmul(-1.0, source)))
+
+    def ygrad(low, high, low_value, high_value):
+        return {"type": "minecraft:y_clamped_gradient", "from_y": low, "to_y": high, "from_value": low_value, "to_value": high_value}
+
+    def block(name):
+        return {"type": "minecraft:block", "result_state": {"Name": f"{MOD}:{name}"}}
+
+    dim = json.loads((DATA / "dimension_type" / "hollow_crust.json").read_text(encoding="utf-8"))
+    for key in list(dim["attributes"]):
+        if key in ("minecraft:gameplay/straw_bed_rule",):
+            del dim["attributes"][key]
+    w("dimension_type/hollow_crust.json", dim)
+    spawners = {k: [] for k in ("ambient", "axolotls", "creature", "misc", "monster", "underground_water_creature",
+                                "water_ambient", "water_creature")}
+    biome = json.loads((DATA / "worldgen" / "biome" / "hollow_crust.json").read_text(encoding="utf-8"))
+    biome["spawners"] = spawners
+    biome["spawn_costs"] = {}
+    biome["features"] = [[f"{MOD}:maw"] if step == 0 else [f"{MOD}:ores"] if step == 6 else [] for step in range(11)]
+    w("worldgen/biome/hollow_crust.json", biome)
+    w("worldgen/configured_feature/maw.json", {"type": f"{MOD}:maw", "config": {}})
+    w("worldgen/configured_feature/ores.json", {"type": f"{MOD}:datapack_ores", "config": {}})
+    w("worldgen/placed_feature/maw.json", {"feature": f"{MOD}:maw", "placement": []})
+    for name, octave, count in (("caves", -6, 3), ("tunnels", -5, 2), ("shafts", -5, 2), ("strata", -5, 2)):
+        w(f"worldgen/noise/{name}.json", {"firstOctave": octave, "amplitudes": [1.0] * count})
+
+    caverns = copening(0.38, noise("caves", 1.0, 1.6))
+    tunnels = cadd({"type": "minecraft:abs", "argument": noise("tunnels", 1.0, 1.0)}, -0.04)
+    shafts = copening(0.55, noise("shafts", 1.6, 0.04))
+    solid = cmin(caverns, cmin(tunnels, shafts))
+    for low, high, low_value, high_value in ((-512, -488, 1.5, -1.5), (488, 511, -1.5, 1.5)):
+        solid = cmax(solid, ygrad(low, high, low_value, high_value))
+    final = {"type": "minecraft:interpolated", "argument": solid}
+
+    lime, basalt, gneiss, slag, core = STRATA
+    floor = {"type": "minecraft:condition", "if_true": {"type": "minecraft:vertical_gradient", "random_name": "minecraft:bedrock_floor",
+             "true_at_and_below": {"above_bottom": 0}, "false_at_and_above": {"above_bottom": 5}}, "then_run": block_name("bedrock")}
+    roof = {"type": "minecraft:condition", "if_true": {"type": "minecraft:not", "invert": {
+            "type": "minecraft:vertical_gradient", "random_name": "minecraft:bedrock_roof",
+            "true_at_and_below": {"below_top": 5}, "false_at_and_above": {"below_top": 0}}}, "then_run": block_name("bedrock")}
+
+    def band(name):
+        return {"type": "minecraft:block", "result_state": {"Name": f"{MOD}:{name}"}}
+
+    rule = {"type": "minecraft:sequence", "sequence": [
+        floor, roof,
+        when(above(256), band(lime)),
+        when(above(0), band(basalt)),
+        when(above(-256), band(gneiss)),
+        when(above(-400), when(patches(0.45), band(core))),
+        when(above(-400), band(slag)),
+        when(patches(0.35), band(slag)),
+        band(core),
+    ]}
+    router = {k: 0.0 for k in ("barrier", "continents", "depth", "erosion", "fluid_level_floodedness", "fluid_level_spread", "lava",
+                               "ridges", "temperature", "vegetation", "vein_gap", "vein_ridged", "vein_toggle")}
+    router["final_density"] = final
+    router["preliminary_surface_level"] = 0.0
+    w("worldgen/noise_settings/hollow_crust.json", {
+        "aquifers_enabled": False, "ore_veins_enabled": False,
+        "default_block": {"Name": f"{MOD}:{slag}"}, "default_fluid": {"Name": "minecraft:air"},
+        "disable_mob_generation": False, "legacy_random_source": False, "surface_rule": rule,
+        "noise": {"height": 1024, "min_y": -512, "size_horizontal": 1, "size_vertical": 1}, "noise_router": router,
+        "sea_level": -512, "spawn_target": [],
+    })
+
+
+def block_name(name):
+    return {"type": "minecraft:block", "result_state": {"Name": f"minecraft:{name}"}}
+
+
 def main():
     global VANILLA
     jar = (sys.argv[1] if len(sys.argv) > 1 else os.environ.get("MC_JAR"))
@@ -716,6 +812,9 @@ def main():
     recipes()
     tags()
     dimension()
+    for mc in CLASSIC:
+        if (ROOT / f"version-{mc}").exists():
+            classic_dimension(mc)
     print("blocks:", len(blocks()))
 
 
