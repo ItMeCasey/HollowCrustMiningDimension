@@ -61,6 +61,8 @@ public final class NeoForgeHollowCrust {
         });
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(ModContent.id("vitals"), HudRender::extract));
+            modBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) -> event.register(com.itmecasey.hollowcrust.client.HudKeys.editKey()));
+            NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> com.itmecasey.hollowcrust.client.HudKeys.tick());
             modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(List.of(new OreTint()),
                     Content.STRATA.stream().map(s -> ModContent.blocks().get(s + "_ore")).toArray(Block[]::new)));
         }

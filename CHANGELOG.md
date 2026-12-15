@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Requires Barely Core 2026.12.3. The screen gauges now use Core's glyphs for air, heat, pressure, depth, supplies and warnings.
+Requires Barely Core 2026.12.3. The screen gauges are one window with no background that shows only inside the dimension; H (rebindable) lets you drag it, turn it between vertical and horizontal, and reset it. They use Core's glyphs and a crisp depth scale and layer block icon.
 
 ## 2026.12.1
 

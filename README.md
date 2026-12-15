@@ -10,7 +10,7 @@ For Minecraft 26.3 on NeoForge. MIT licensed.
 - A dimension 1,024 blocks tall, with caverns, sheer shafts and one great shaft under the arrival camp.
 - Light sources burn weaker the deeper they are.
 - Thin air, heat and crushing pressure, with four gear sets and their filters, coolant packs and pressure cells.
-- Screen gauges for depth, layer, air, heat and pressure.
+- Screen gauges for depth, layer, air, heat and pressure, in one window with no background that shows only inside the dimension. Press H to move it by dragging, turn it between vertical and horizontal, or put it back.
 - Anchor ropes, a scaffolding tool, a winch lift, flares, explosive charges and a mining hammer.
 - Datapack ores that grow in every layer's rock.
 - Optional: BEI, JEI and REI ore pages, SMWTI and Jade info, ModJS and KubeJS scripting.

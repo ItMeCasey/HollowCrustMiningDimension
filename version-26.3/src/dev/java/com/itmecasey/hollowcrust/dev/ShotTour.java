@@ -249,6 +249,20 @@ public final class ShotTour {
                 "give @a hollowcrust:clean_filter 2"));
         then(100, () -> airReport("with mask and filters"));
         shoot("air_mask", 2);
+        then(2, () -> {
+            var layout = com.itmecasey.hollowcrust.client.HudRender.layout();
+            layout.vertical = false;
+            layout.x = 200;
+            layout.y = 60;
+        });
+        shoot("hud_horizontal", 10);
+        then(2, () -> Minecraft.getInstance().gui.setScreen(new com.itmecasey.hollowcrust.client.HudEditScreen()));
+        shoot("hud_edit", 10);
+        then(2, () -> {
+            Minecraft.getInstance().gui.setScreen(null);
+            com.itmecasey.hollowcrust.client.HudRender.layout().reset();
+            com.itmecasey.hollowcrust.client.HudRender.saveLayout();
+        });
         then(2, () -> server().execute(() -> {
             var inventory = serverPlayer().getInventory();
             int clean = 0;
