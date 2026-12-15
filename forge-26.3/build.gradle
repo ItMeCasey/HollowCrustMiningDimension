@@ -109,3 +109,21 @@ if (project.hasProperty('devTools')) {
     sourceSets.main.resources.srcDir '../version-26.3/src/dev/resources'
 }
 
+// --- Optional recipe viewers: compiled against, loaded by the viewer when it is installed. -PdevMods=bei puts BEI's jar
+// from devlibs/ in the dev client. ---
+repositories {
+    maven { name = 'BlameJared (JEI API)'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
+dependencies {
+    compileOnly 'com.itmecasey:bei-api:26.3-forge-2026.11.7'
+    compileOnly 'mezz.jei:jei-26.3-common-api:31.17.0.109'
+    if (devMods.contains('bei')) {
+        localRuntime fileTree('devlibs').matching { include 'bei-*forge*.jar' }
+    }
+}
+sourceSets.main.java.srcDir '../version-26.3/src/jei/java'

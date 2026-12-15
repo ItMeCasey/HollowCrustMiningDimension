@@ -140,3 +140,4 @@ if (project.hasProperty('viewers')) {
         project.property('viewers').split(',').each { name -> runtimeOnly "curse.maven:${viewerFiles[name.trim()]}" }
     }
 }
+sourceSets.main.java.srcDir '../version-26.3/src/jei/java'

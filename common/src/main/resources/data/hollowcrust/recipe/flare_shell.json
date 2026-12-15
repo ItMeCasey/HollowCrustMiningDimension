@@ -9,7 +9,7 @@
   "key": {
     "P": "minecraft:paper",
     "G": "minecraft:gunpowder",
-    "C": "minecraft:copper_nugget"
+    "C": "minecraft:iron_nugget"
   },
   "result": {
     "count": 4,

@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: Nine builds (26.3, 26.2, 26.1.2 and 1.21.1 on NeoForge and Forge, 1.20.1 on Forge) are tested on a server and in a client and require Barely Core 2026.12.3; viewer, SMWTI and Jade plugins exist only on NeoForge 26.3, and release setup remains.
+Summary: Nine builds (26.3, 26.2, 26.1.2 and 1.21.1 on NeoForge and Forge, 1.20.1 on Forge) are tested on a server and in a client and require Barely Core 2026.12.3; the Ore Layers viewer plugins (BEI and JEI on every build, REI on NeoForge) load without errors, SMWTI and Jade plugins exist only on NeoForge 26.3, and release setup remains.
 Spend: none
 
 ## Foundation
@@ -41,7 +41,8 @@ Spend: none
 
 ## Other loaders
 - [x] Hook the gameplay into Forge 26.3 and check it: 40-check server self test and 25-check client play test pass (w:4)
-- [ ] Viewer, SMWTI and Jade plugins on Forge 26.3 (w:3)
+- [~] Ore Layers viewer plugins on the other builds: BEI and JEI on all nine, REI on the four NeoForge builds; compiled, in the jars and loaded in a client on the NeoForge builds, no Ore Layers page opened, no viewer client run on Forge (w:3)
+- [ ] SMWTI and Jade plugins on the other eight builds (w:3)
 
 ## Release
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)

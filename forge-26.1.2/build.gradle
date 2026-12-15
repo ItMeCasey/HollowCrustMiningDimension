@@ -112,3 +112,22 @@ if (project.hasProperty('devTools')) {
 
 // A version's own data files win over common's.
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+
+// --- Optional recipe viewers: compiled against, loaded by the viewer when it is installed. BEI's jar goes in devlibs/
+// for a dev client (-PdevMods=bei). Forge 26.1.2 has JEI's common API only; REI has no Forge 26.x build. ---
+repositories {
+    maven { name = 'BlameJared (JEI API)'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
+dependencies {
+    compileOnly 'com.itmecasey:bei-api:26.1.2-forge-2026.11.7'
+    compileOnly 'mezz.jei:jei-26.1.2-common-api:29.53.0.115'
+    if (devMods.contains('bei')) {
+        localRuntime fileTree('devlibs').matching { include 'bei-*forge*.jar' }
+    }
+}
+sourceSets.main.java.srcDir '../version-26.1.2/src/jei/java'

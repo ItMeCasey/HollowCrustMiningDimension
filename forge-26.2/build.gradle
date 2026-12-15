@@ -112,3 +112,22 @@ if (project.hasProperty('devTools')) {
 
 // A version's own data files win over common's.
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+
+// --- Optional recipe viewers: compiled against, loaded by the viewer when it is installed. -PdevMods=bei puts BEI's jar
+// from devlibs/ in the dev client. ---
+repositories {
+    maven { name = 'BlameJared (JEI API)'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
+dependencies {
+    compileOnly 'com.itmecasey:bei-api:26.2-forge-2026.11.7'
+    compileOnly 'mezz.jei:jei-26.2-common-api:30.48.0.244'
+    if (devMods.contains('bei')) {
+        localRuntime fileTree('devlibs').matching { include 'bei-*forge*.jar' }
+    }
+}
+sourceSets.main.java.srcDir '../version-26.2/src/jei/java'

@@ -567,7 +567,7 @@ def recipes():
     craft("scaffold_grate", ["III", "I I", "III"], {"I": "iron_nugget"}, 8)
     craft("scaffolding_tool", [" II", "RSI", "S  "], {"I": "iron_ingot", "R": "redstone", "S": "stick"})
     craft("flare_gun", ["III", " RI", " S "], {"I": "iron_ingot", "R": "red_dye", "S": "stick"})
-    craft("flare_shell", ["P", "G", "C"], {"P": "paper", "G": "gunpowder", "C": "copper_nugget"}, 4)
+    craft("flare_shell", ["P", "G", "C"], {"P": "paper", "G": "gunpowder", "C": "iron_nugget"}, 4)
     craft("mining_hammer", ["IBI", " S ", " S "], {"I": "iron_ingot", "B": "iron_block", "S": "stick"})
     craft("depth_gauge", [" C ", "CRC", " C "], {"C": "copper_ingot", "R": "redstone"})
     craft("explosive_charge", ["PGP", "GSG", "PGP"], {"P": "paper", "G": "gunpowder", "S": "sand"})

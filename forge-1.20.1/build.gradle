@@ -125,5 +125,25 @@ if (project.hasProperty('devTools')) {
     sourceSets.main.resources.srcDir '../version-1.20.1/src/dev/resources'
 }
 
+// --- Optional recipe viewers: compiled against, loaded by the viewer when it is installed. -PdevMods=bei puts BEI in the
+// dev client (its jar goes in devlibs/). Forge 1.20.1 gets BEI and the JEI common API; there is no REI build for it. ---
+repositories {
+    maven { name = 'BlameJared (JEI API)'; url = 'https://maven.blamejared.com'; content { includeGroup 'mezz.jei' } }
+}
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
+dependencies {
+    compileOnly fg.deobf('com.itmecasey:bei-api:1.20.1-forge-2026.11.7')
+    compileOnly fg.deobf('mezz.jei:jei-1.20.1-common-api:15.75.0.244')
+    compileOnly fg.deobf('mezz.jei:jei-1.20.1-forge-api:15.75.0.244')
+    if (devMods.contains('bei')) {
+        localRuntime fileTree('devlibs').matching { include 'bei-*.jar' }
+    }
+}
+sourceSets.main.java.srcDir '../version-1.20.1/src/jei/java'
+
 // A version's own data files win over common's.
 tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

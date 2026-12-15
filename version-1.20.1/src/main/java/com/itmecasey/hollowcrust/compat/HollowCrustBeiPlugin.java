@@ -1,6 +1,5 @@
 package com.itmecasey.hollowcrust.compat;
 
-import com.itmecasey.hollowcrust.Ids;
 import com.itmecasey.bei.api.BeiPlugin;
 import com.itmecasey.bei.api.CardPainter;
 import com.itmecasey.bei.api.CustomRecipe;
@@ -8,10 +7,10 @@ import com.itmecasey.bei.api.IBeiPlugin;
 import com.itmecasey.bei.api.ICategoryRegistration;
 import com.itmecasey.bei.api.IRecipeRegistration;
 import com.itmecasey.bei.api.RecipeCategory;
-import com.itmecasey.hollowcrust.ModContent;
+import com.itmecasey.hollowcrust.Ids;
 import java.util.List;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
 /** BEI: the Ore Layers category. Crafting recipes show in BEI's own category. Loaded only when BEI is installed. */
@@ -33,13 +32,14 @@ public class HollowCrustBeiPlugin implements IBeiPlugin {
         return category;
     }
 
+    /** Coordinates are local to the card: (0, 0) is its top left. */
     private static final class Painter implements CardPainter {
         @Override
-        public void paint(GuiGraphicsExtractor graphics, CustomRecipe recipe, int x, int y) {
+        public void paint(GuiGraphics graphics, CustomRecipe recipe, int mouseX, int mouseY) {
             if (recipe.data() instanceof OreLayers.Page page) {
-                int row = y + 26;
+                int row = 26;
                 for (Component line : page.lines()) {
-                    graphics.text(Minecraft.getInstance().font, line, x + 4, row, 0xFF404040, false);
+                    graphics.drawString(Minecraft.getInstance().font, line, 4, row, 0xFF404040, false);
                     row += 10;
                 }
             }
