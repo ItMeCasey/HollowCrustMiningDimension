@@ -24,6 +24,7 @@ public final class SelfTest {
             content(server);
             dimension(server);
             camp(server);
+            sounds();
         } catch (Exception e) {
             check("no exception", false, e.toString());
             e.printStackTrace();
@@ -65,6 +66,17 @@ public final class SelfTest {
         long recipes = server.getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().identifier().getNamespace().equals(Content.MODID)).count();
         check("recipes loaded", recipes >= 100, recipes + " recipes");
+    }
+
+    private static void sounds() {
+        int good = 0;
+        for (String name : Content.SOUNDS) {
+            String file = "/assets/hollowcrust/sounds/" + name.replace('.', '/') + ".ogg";
+            if (BuiltInRegistries.SOUND_EVENT.containsKey(ModContent.id(name)) && SelfTest.class.getResource(file) != null) {
+                good++;
+            }
+        }
+        check("sounds registered with files", good == Content.SOUNDS.size(), good + " of " + Content.SOUNDS.size());
     }
 
     private static void camp(MinecraftServer server) {

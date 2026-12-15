@@ -1,0 +1,62 @@
+{
+  "breathing.light": {
+    "subtitle": "subtitles.hollowcrust.breathing.light",
+    "sounds": [
+      "hollowcrust:breathing/light"
+    ]
+  },
+  "breathing.heavy": {
+    "subtitle": "subtitles.hollowcrust.breathing.heavy",
+    "sounds": [
+      "hollowcrust:breathing/heavy"
+    ]
+  },
+  "breathing.ragged": {
+    "subtitle": "subtitles.hollowcrust.breathing.ragged",
+    "sounds": [
+      "hollowcrust:breathing/ragged"
+    ]
+  },
+  "breathing.choking": {
+    "subtitle": "subtitles.hollowcrust.breathing.choking",
+    "sounds": [
+      "hollowcrust:breathing/choking"
+    ]
+  },
+  "breathing.refill": {
+    "subtitle": "subtitles.hollowcrust.breathing.refill",
+    "sounds": [
+      "hollowcrust:breathing/refill"
+    ]
+  },
+  "cage.gate": {
+    "subtitle": "subtitles.hollowcrust.cage.gate",
+    "sounds": [
+      "hollowcrust:cage/gate"
+    ]
+  },
+  "cage.winch": {
+    "subtitle": "subtitles.hollowcrust.cage.winch",
+    "sounds": [
+      "hollowcrust:cage/winch"
+    ]
+  },
+  "cage.rattle": {
+    "subtitle": "subtitles.hollowcrust.cage.rattle",
+    "sounds": [
+      "hollowcrust:cage/rattle"
+    ]
+  },
+  "cage.creak": {
+    "subtitle": "subtitles.hollowcrust.cage.creak",
+    "sounds": [
+      "hollowcrust:cage/creak"
+    ]
+  },
+  "cage.arrive": {
+    "subtitle": "subtitles.hollowcrust.cage.arrive",
+    "sounds": [
+      "hollowcrust:cage/arrive"
+    ]
+  }
+}

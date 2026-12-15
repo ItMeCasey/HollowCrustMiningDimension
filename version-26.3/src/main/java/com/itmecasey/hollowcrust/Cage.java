@@ -80,7 +80,7 @@ public final class Cage {
         RIDES.put(player.getUUID(), new Ride(hatch.immutable(), down));
         player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, RIDE + 40, 0, false, false, false));
         player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, RIDE + 40, 0, false, false, false));
-        sound(level, hatch, SoundEvents.IRON_TRAPDOOR_CLOSE, 0.7F);
+        sound(level, hatch, ModContent.sound("cage.gate"), 1.0F);
         level.scheduleTick(hatch, level.getBlockState(hatch).getBlock(), 2);
     }
 
@@ -107,11 +107,13 @@ public final class Cage {
                 // The first trip builds the camp; by now the screen is dark, so the pause is not seen.
                 TopCamp.ensure(level.getServer().getLevel(DIMENSION));
             }
-            if (ride.ticks % 8 == 0) {
-                sound(level, hatch, SoundEvents.CHAIN_STEP, 0.5F + level.getRandom().nextFloat() * 0.4F);
+            // Once the gate has shut the winch takes the load, and the cable complains half way.
+            if (ride.ticks == 10) {
+                sound(level, hatch, ModContent.sound("cage.winch"), 1.0F);
+                sound(level, hatch, ModContent.sound("cage.rattle"), 1.0F);
             }
-            if (ride.ticks % 20 == 0) {
-                sound(level, hatch, SoundEvents.MINECART_RIDING, 0.5F);
+            if (ride.ticks == 40) {
+                sound(level, hatch, ModContent.sound("cage.creak"), 1.0F);
             }
             int depth = (ride.down ? ride.ticks : RIDE - ride.ticks) * 4;
             player.sendOverlayMessage(Component.literal((ride.down ? "▼ " : "▲ ") + depth + " m"));
@@ -152,8 +154,7 @@ public final class Cage {
         player.teleportTo(to, feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, Set.of(), 180.0F, 0.0F, true);
         player.fallDistance = 0;
         player.removeEffect(MobEffects.BLINDNESS);
-        sound(to, feet, SoundEvents.IRON_DOOR_OPEN, 0.6F);
-        sound(to, feet, SoundEvents.ANVIL_LAND, 0.5F);
+        sound(to, feet, ModContent.sound("cage.arrive"), 1.0F);
     }
 
     private static void sound(ServerLevel level, BlockPos pos, SoundEvent sound, float pitch) {

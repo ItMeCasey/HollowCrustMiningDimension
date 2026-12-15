@@ -3,6 +3,7 @@ package com.itmecasey.hollowcrust;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -36,8 +37,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class ModContent {
     private static final Map<String, Block> BLOCKS = new LinkedHashMap<>();
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
+    private static final Map<String, SoundEvent> SOUNDS = new LinkedHashMap<>();
 
     static {
+        for (String name : Content.SOUNDS) {
+            SOUNDS.put(name, SoundEvent.createVariableRangeEvent(id(name)));
+        }
         MapColor[] colors = {MapColor.SAND, MapColor.COLOR_GRAY, MapColor.TERRACOTTA_BROWN, MapColor.DEEPSLATE, MapColor.COLOR_BLACK};
         float[] hardness = {1.5F, 2.0F, 2.5F, 3.0F, 4.0F};
         for (int i = 0; i < Content.STRATA.size(); i++) {
@@ -154,6 +159,14 @@ public final class ModContent {
 
     public static Map<String, Item> items() {
         return ITEMS;
+    }
+
+    public static SoundEvent sound(String name) {
+        return SOUNDS.get(name);
+    }
+
+    public static void registerSounds(BiConsumer<String, SoundEvent> out) {
+        SOUNDS.forEach(out);
     }
 
     public static void registerBlocks(BiConsumer<String, Block> out) {

@@ -28,6 +28,10 @@ public final class Content {
             "clean_filter", "clogged_filter", "coolant_pack", "pressure_tank", "mining_hammer", "bulkhead_key", "depth_gauge",
             "explosive_charge");
 
+    /** Sound events, matching assets/hollowcrust/sounds.json. The breathing waits for the air supply to be built. */
+    public static final List<String> SOUNDS = List.of("breathing.light", "breathing.heavy", "breathing.ragged", "breathing.choking",
+            "breathing.refill", "cage.gate", "cage.winch", "cage.rattle", "cage.creak", "cage.arrive");
+
     /** Top Camp: feet height, the half width of the central shaft (the Maw) and of the cavern, and where the cage stands. */
     public static final int CAMP_Y = 440;
     public static final int MAW = 12;

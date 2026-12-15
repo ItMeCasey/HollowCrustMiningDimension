@@ -34,6 +34,8 @@ Spend: none
 - [x] Top Camp arrival cavern with clutter and atmosphere, NeoForge 26.3 (w:3)
 - [ ] Cage ride and Top Camp checked on Forge 26.3 (w:1)
 - [x] Art polish: repainted built blocks and worn armor, new machine models and mod logo (w:2)
+- [x] Cage ride sounds, NeoForge 26.3; not yet listened to in-game (w:2)
+- [~] Breathing sounds in the mod, waiting on the oxygen system to play them (w:2)
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)
 - [ ] CI build and release workflows (w:2)
 - [ ] Branding and CurseForge page (w:2)

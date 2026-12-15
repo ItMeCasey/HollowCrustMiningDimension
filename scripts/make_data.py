@@ -322,6 +322,11 @@ def blocks():
 
 def language():
     lang = {f"itemGroup.{MOD}": "Hollow Crust", f"biome.{MOD}.hollow_crust": "Hollow Crust"}
+    for sound, text in {"breathing.light": "Breathing", "breathing.heavy": "Heavy breathing", "breathing.ragged": "Gasping",
+                        "breathing.choking": "Choking", "breathing.refill": "Filter clicks in", "cage.gate": "Cage gate bangs",
+                        "cage.winch": "Winch runs", "cage.rattle": "Cage rattles", "cage.creak": "Cable creaks",
+                        "cage.arrive": "Cage lands"}.items():
+        lang[f"subtitles.{MOD}.{sound}"] = text
     for name in blocks():
         lang[f"block.{MOD}.{name}"] = title(name)
     lang[f"item.{MOD}.anchor_rope"] = "Anchor Rope"

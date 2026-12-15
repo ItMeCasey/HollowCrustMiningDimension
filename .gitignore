@@ -22,3 +22,6 @@ dist/
 # Python bytecode from the CI planner and tools
 __pycache__/
 *.pyc
+sound-review/takes/
+sound-review/index.html
+sound-review/choices.json
