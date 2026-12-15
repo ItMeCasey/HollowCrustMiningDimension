@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "L L",
+    "I I"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:surveyor_trousers"
+  }
+}

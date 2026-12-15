@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OIO",
+    "IGI"
+  ],
+  "key": {
+    "O": "minecraft:obsidian",
+    "I": "minecraft:iron_block",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:abyssal_helm"
+  }
+}

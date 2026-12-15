@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "WCW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:thermal_jacket"
+  }
+}

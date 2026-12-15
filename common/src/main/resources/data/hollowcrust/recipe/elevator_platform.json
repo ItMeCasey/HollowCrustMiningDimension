@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "YYY",
+    "III"
+  ],
+  "key": {
+    "Y": "minecraft:yellow_dye",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:elevator_platform"
+  }
+}

@@ -12,6 +12,13 @@
   "subtitles.hollowcrust.cage.creak": "Cable creaks",
   "subtitles.hollowcrust.cage.arrive": "Cage lands",
   "death.attack.hollowcrust.suffocation": "%1$s ran out of air",
+  "death.attack.hollowcrust.heatstroke": "%1$s cooked in the deep",
+  "death.attack.hollowcrust.crushed": "%1$s was crushed by the depths",
+  "layer.hollowcrust.fractured_limestone": "Fractured Limestone",
+  "layer.hollowcrust.columnar_basalt": "Columnar Basalt",
+  "layer.hollowcrust.thermal_gneiss": "Thermal Gneiss",
+  "layer.hollowcrust.compressed_slag": "Compressed Slag",
+  "layer.hollowcrust.core_obsidian": "Core Obsidian",
   "block.hollowcrust.fractured_limestone": "Fractured Limestone",
   "block.hollowcrust.cobbled_fractured_limestone": "Cobbled Fractured Limestone",
   "block.hollowcrust.cobbled_fractured_limestone_stairs": "Cobbled Fractured Limestone Stairs",
@@ -127,6 +134,8 @@
   "block.hollowcrust.steel_beam": "Steel Beam",
   "block.hollowcrust.warning_sign": "Warning Sign",
   "block.hollowcrust.camp_hatch": "Camp Hatch",
+  "block.hollowcrust.flare": "Flare",
+  "block.hollowcrust.planted_charge": "Planted Charge",
   "block.hollowcrust.loose_rubble": "Loose Rubble",
   "block.hollowcrust.pebbles": "Pebbles",
   "block.hollowcrust.broken_planks": "Broken Planks",
@@ -163,5 +172,6 @@
   "item.hollowcrust.mining_hammer": "Mining Hammer",
   "item.hollowcrust.bulkhead_key": "Bulkhead Key",
   "item.hollowcrust.depth_gauge": "Depth Gauge",
-  "item.hollowcrust.explosive_charge": "Explosive Charge"
+  "item.hollowcrust.explosive_charge": "Explosive Charge",
+  "item.hollowcrust.pressure_cell": "Pressure Cell"
 }

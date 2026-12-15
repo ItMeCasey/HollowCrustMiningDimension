@@ -225,6 +225,23 @@ def blocks(tex, save):
     save(grain(img, rng, 4), "block", "warning_sign")
 
 
+def pressure_cell(save):
+    """The abyssal suit's power cell: a ribbed steel canister with a violet window."""
+    steel = rgb(118, 122, 134)
+    img = blank(size=(32, 32))
+    d = ImageDraw.Draw(img)
+    d.rectangle((10, 4, 21, 28), fill=rgb(20, 18, 24))
+    bevel(d, (12, 2, 19, 5), rgb(196, 156, 78))
+    bevel(d, (11, 6, 20, 27), steel)
+    for y in (8, 24):
+        bevel(d, (10, y, 21, y + 2), rgb(140, 100, 62))
+    bevel(d, (13, 12, 18, 21), rgb(56, 34, 88), 0.6, 1.6)
+    for y, k in ((14, 1.7), (17, 1.35), (19, 1.1)):
+        d.line((14, y, 17, y), fill=tone((150, 100, 230), k / 1.2))
+    d.point((14, 13), fill=rgb(240, 230, 255))
+    save(img, "item", "pressure_cell")
+
+
 # ---- worn armor -----------------------------------------------------------------------------------------------------
 # Painted at twice the vanilla 64x32 layout, so a face has the same pixel size as the 32x32 item icons.
 

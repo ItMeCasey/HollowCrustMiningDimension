@@ -1,6 +1,6 @@
 package com.itmecasey.hollowcrust.dev;
 
-import com.itmecasey.hollowcrust.Air;
+import com.itmecasey.hollowcrust.Survival;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
 import com.itmecasey.hollowcrust.TopCamp;
@@ -177,8 +177,8 @@ public final class ShotTour {
 
     private static void airReport(String when) {
         server().execute(() -> {
-            Air.Supply supply = Air.supply(serverPlayer());
-            LOGGER.info("HOLLOWCRUST-SHOTS air {}: {} stage {} filter {}", when, supply.air, supply.stage(), supply.filter);
+            var supply = Survival.vitals(serverPlayer());
+            LOGGER.info("HOLLOWCRUST-SHOTS air {}: {} stage {} filter {}", when, supply.air, supply.breathStage(), supply.filter);
         });
     }
 
@@ -239,7 +239,7 @@ public final class ShotTour {
                 "execute in " + crust + " run fill 2 100 2 6 102 6 minecraft:air",
                 "execute in " + crust + " run tp @a 4.5 100 4.5", "gamemode survival @a", "clear @a",
                 "item replace entity @a weapon.mainhand with hollowcrust:pressure_tank"));
-        then(20, () -> server().execute(() -> Air.supply(serverPlayer()).air = 30));
+        then(20, () -> server().execute(() -> Survival.vitals(serverPlayer()).air = 30));
         then(2, () -> hud(true));
         shoot("air_low", 50);
         then(2, () -> airReport("low air"));

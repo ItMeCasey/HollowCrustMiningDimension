@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P",
+    "G",
+    "C"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "G": "minecraft:gunpowder",
+    "C": "minecraft:copper_nugget"
+  },
+  "result": {
+    "count": 4,
+    "id": "hollowcrust:flare_shell"
+  }
+}

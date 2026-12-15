@@ -1,12 +1,19 @@
 package com.itmecasey.hollowcrust.neoforge;
 
-import com.itmecasey.hollowcrust.Air;
 import com.itmecasey.hollowcrust.Content;
+import com.itmecasey.hollowcrust.HudPayload;
 import com.itmecasey.hollowcrust.ModContent;
+import com.itmecasey.hollowcrust.Survival;
+import com.itmecasey.hollowcrust.client.HudRender;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -17,9 +24,19 @@ public final class NeoForgeHollowCrust {
         modBus.addListener(NeoForgeHollowCrust::register);
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
             if (event.getEntity() instanceof ServerPlayer player) {
-                Air.tick(player);
+                Survival.tick(player);
             }
         });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Survival.leave(player);
+            }
+        });
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1").optional()
+                .playToClient(HudPayload.TYPE, HudPayload.CODEC, (payload, context) -> HudPayload.receive(payload)));
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(ModContent.id("vitals"), HudRender::extract));
+        }
         startDevTools();
     }
 

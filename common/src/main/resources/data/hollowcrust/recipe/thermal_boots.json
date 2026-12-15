@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "C C"
+  ],
+  "key": {
+    "W": "minecraft:white_wool",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:thermal_boots"
+  }
+}

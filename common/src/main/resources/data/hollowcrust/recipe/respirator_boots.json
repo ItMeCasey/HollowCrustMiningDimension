@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L L",
+    "W W"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "minecraft:black_wool"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:respirator_boots"
+  }
+}

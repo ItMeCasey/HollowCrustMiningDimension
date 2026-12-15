@@ -26,7 +26,7 @@ public final class Content {
 
     public static final List<String> TOOL_ITEMS = List.of("flare_gun", "flare_shell", "cable_spool", "scaffolding_tool",
             "clean_filter", "clogged_filter", "coolant_pack", "pressure_tank", "mining_hammer", "bulkhead_key", "depth_gauge",
-            "explosive_charge");
+            "explosive_charge", "pressure_cell");
 
     /** Sound events, matching assets/hollowcrust/sounds.json. The breathing waits for the air supply to be built. */
     public static final List<String> SOUNDS = List.of("breathing.light", "breathing.heavy", "breathing.ragged", "breathing.choking",

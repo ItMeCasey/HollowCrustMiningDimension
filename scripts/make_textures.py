@@ -365,6 +365,7 @@ if __name__ == "__main__":
     item_textures()
     machine_textures()
     paint_textures.blocks(TEX, save)
+    paint_textures.pressure_cell(save)
     for s in ARMOR_SETS:
         paint_textures.worn(s, save)
     paint_textures.logo(TEX.parents[2] / "hollowcrust_logo.png")

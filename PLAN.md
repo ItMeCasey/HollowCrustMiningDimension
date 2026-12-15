@@ -16,12 +16,22 @@ Mod id `hollowcrust`. Source design: `hollow_crust_mining_dimension_handoff/AGEN
 ## Checks
 `python scripts/server_check.py all` (ports 8776, 8777).
 
-## Waiting for Barely Core v2
-- Barely Core dependency; HUD (depth gauge, hazard meters; art is in `textures/gui/hud`).
-- Hazards and the four gear sets, consumables, gear recipes and armor stats.
-- Anchor rope and piton, scaffolding tool, winch lift, bulkhead portal into the dimension.
-- Datapack ores with tinted masks (art is in `textures/block/ore_mask`).
-- BEI, JEI, REI, EMI, SMWTI or Jade, ModJS, KubeJS.
+## Finishing NeoForge 26.3 (Casey, 2026-12-14, overnight: "complete this one loader and version completely with full tests")
+Gameplay is wired now. Barely Core v2 is not published, so there is no Core dependency yet; the HUD is drawn with NeoForge.
+Commit after each phase. Do not push, release or build other loaders without Casey.
+
+1. Light dims with depth: mixin on the block light engine, block tag `hollowcrust:dims_with_depth`.
+2. Screen HUD (art in `textures/gui/hud`): depth, layer badge, air, filter, heat, pressure, warnings; synced payload; replaces
+   the air boss bar.
+3. Hazards and gear: heat (gneiss; thermal suit and coolant packs), crushing pressure (below -256; abyssal suit and pressure
+   cells), surveyor headlamp and fall protection, armor stats, recipes for every item and gear piece.
+4. Tools: anchor rope (climbable, reels back), scaffolding tool, winch lift with cable and platform, flare gun and flares,
+   mining hammer, explosive charge.
+5. Datapack ores (`data/<ns>/hollow_crust/ores/*.json`): tinted mask per stratum, tool tier, hardness, yield, worldgen,
+   silently skipped when the drop is absent.
+6. Compatibility: recipe viewers (BEI, then JEI, REI, EMI where 26.3 has them), in-world info (SMWTI, Jade), ModJS first, then
+   KubeJS.
+7. Tests: unit tests, headless self test, client tour; wiki-free docs (README), PROJECT_STATUS.
 
 Stratum ranges: limestone 256 to 512, basalt 0 to 256, gneiss -256 to 0, slag and core obsidian -512 to -256 (mixed, obsidian
 dominant below -400).

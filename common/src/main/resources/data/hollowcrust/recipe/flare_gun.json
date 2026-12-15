@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    " RI",
+    " S "
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:flare_gun"
+  }
+}

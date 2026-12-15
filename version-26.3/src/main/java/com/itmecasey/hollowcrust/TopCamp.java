@@ -549,7 +549,7 @@ public final class TopCamp {
         barrel(west + 1, Y, 3, "surveyor_helmet", "surveyor_harness", "surveyor_trousers", "surveyor_boots");
         barrel(west + 2, Y, 3, "mining_hammer", "depth_gauge", "anchor_rope", "flare_gun", "flare_shell");
         // Air for the trip down.
-        barrel(west + 3, Y, 3, "respirator_mask", "clean_filter", "clean_filter", "clean_filter", "clean_filter", "pressure_tank");
+        barrel(west + 3, Y, 3, "respirator_mask", "clean_filter", "clean_filter", "clean_filter", "clean_filter", "pressure_tank", "coolant_pack", "pressure_cell");
         set(west + 1, Y, 0, "rope_coil");
         set(west + 4, Y, -3, "supply_crate");
         set(west + 3, Y, 2, "loose_tools");

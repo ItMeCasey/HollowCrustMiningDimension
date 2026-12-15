@@ -3,6 +3,10 @@ package com.itmecasey.hollowcrust;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -55,7 +59,14 @@ public final class ModContent {
         traversal();
         armor();
         for (String name : Content.TOOL_ITEMS) {
-            ITEMS.put(name, name.equals("pressure_tank") ? new AirTankItem(itemProps(name)) : new Item(itemProps(name)));
+            ITEMS.put(name, switch (name) {
+                case "pressure_tank" -> new AirTankItem(itemProps(name));
+                case "explosive_charge" -> new ChargeItem(itemProps(name));
+                case "flare_gun" -> new FlareGunItem(itemProps(name).stacksTo(1));
+                case "scaffolding_tool" -> new ScaffoldingItem(itemProps(name).stacksTo(1));
+                case "mining_hammer" -> new HammerItem(itemProps(name));
+                default -> new Item(itemProps(name));
+            });
         }
     }
 
@@ -107,15 +118,18 @@ public final class ModContent {
     }
 
     private static void traversal() {
-        Block rope = new ShapeBlock(Block.box(6, 0, 6, 10, 16, 10), BlockBehaviour.Properties.of()
-                .setId(ResourceKey.create(Registries.BLOCK, id("anchor_rope"))).mapColor(MapColor.WOOD).strength(0.4F)
-                .sound(SoundType.WOOL).noCollision().noOcclusion());
+        Block rope = new RopeBlock(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id("anchor_rope")))
+                .mapColor(MapColor.WOOD).strength(0.4F).sound(SoundType.WOOL).noCollision().noOcclusion());
         BLOCKS.put("anchor_rope", rope);
         ITEMS.put("anchor_rope", new BlockItem(rope, itemProps("anchor_rope")));
         BLOCKS.put("winch_cable", new ShapeBlock(Block.box(7, 0, 7, 9, 16, 9), metal("winch_cable").noCollision().noOcclusion()));
         cube("scaffold_grate", new ShapeBlock(Block.box(0, 0, 0, 16, 16, 16), metal("scaffold_grate").noOcclusion()));
-        cube("pulley_winch", new ShapeBlock(Block.box(1, 0, 2, 15, 13, 14), metal("pulley_winch").noOcclusion()));
-        cube("elevator_platform", new ShapeBlock(Block.box(0, 0, 0, 16, 4, 16), metal("elevator_platform").noOcclusion()));
+        cube("pulley_winch", new WinchBlock(metal("pulley_winch").noOcclusion()));
+        cube("elevator_platform", new PlatformBlock(metal("elevator_platform").noOcclusion()));
+        // No items: a flare comes from the flare gun, a planted charge from the charge.
+        BLOCKS.put("flare", new FlareBlock(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id("flare")))
+                .mapColor(MapColor.FIRE).strength(0.0F).sound(SoundType.WOOD).noCollision().noOcclusion().lightLevel(st -> 15)));
+        BLOCKS.put("planted_charge", new ChargeBlock(metal("planted_charge").strength(0.5F).noOcclusion()));
         cube("bulkhead_hatch", new HatchBlock(metal("bulkhead_hatch")));
         // The hatch of Top Camp's cage. It cannot be broken: it is the way home, and it marks the camp as built.
         BLOCKS.put("camp_hatch", new HatchBlock(metal("camp_hatch").strength(-1.0F, 3600000.0F).noLootTable()));
@@ -140,9 +154,26 @@ public final class ModContent {
             for (int part = 0; part < slots.length; part++) {
                 String name = set + "_" + Content.ARMOR_PARTS.get(i).get(part);
                 ITEMS.put(name, new Item(itemProps(name).stacksTo(1)
-                        .component(DataComponents.EQUIPPABLE, Equippable.builder(slots[part]).setAsset(asset).build())));
+                        .component(DataComponents.EQUIPPABLE, Equippable.builder(slots[part]).setAsset(asset).build())
+                        .attributes(protection(name, i, part, slots[part]))));
             }
         }
+    }
+
+    private static ItemAttributeModifiers protection(String name, int set, int part, EquipmentSlot slot) {
+        int[][] armor = {{1, 3, 2, 1}, {2, 4, 3, 1}, {2, 5, 4, 2}, {3, 8, 6, 3}};
+        ItemAttributeModifiers.Builder out = ItemAttributeModifiers.builder();
+        var group = EquipmentSlotGroup.bySlot(slot);
+        out.add(Attributes.ARMOR, new AttributeModifier(id(name + "_armor"), armor[set][part], AttributeModifier.Operation.ADD_VALUE), group);
+        if (set == 3) {
+            out.add(Attributes.ARMOR_TOUGHNESS, new AttributeModifier(id(name + "_toughness"), 2, AttributeModifier.Operation.ADD_VALUE),
+                    group);
+        }
+        if (name.equals("surveyor_harness")) {
+            out.add(Attributes.SAFE_FALL_DISTANCE, new AttributeModifier(id(name + "_fall"), 4, AttributeModifier.Operation.ADD_VALUE),
+                    group);
+        }
+        return out.build();
     }
 
     private static Item.Properties itemProps(String name) {

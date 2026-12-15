@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ODO",
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "O": "minecraft:obsidian",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:abyssal_greaves"
+  }
+}

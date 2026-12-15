@@ -31,9 +31,9 @@ ARMOR = {"surveyor": ["helmet", "harness", "trousers", "boots"], "respirator": [
          "thermal": ["hood", "jacket", "trousers", "boots"], "abyssal": ["helm", "frame", "greaves", "boots"]}
 ARMOR_NAMES = {"surveyor": "Surveyor's", "respirator": "Basalt Respirator", "thermal": "Thermal Insulated", "abyssal": "Abyssal Exoskeleton"}
 TOOLS = ["flare_gun", "flare_shell", "cable_spool", "scaffolding_tool", "clean_filter", "clogged_filter", "coolant_pack",
-         "pressure_tank", "mining_hammer", "bulkhead_key", "depth_gauge", "explosive_charge"]
+         "pressure_tank", "mining_hammer", "bulkhead_key", "depth_gauge", "explosive_charge", "pressure_cell"]
 TRAVERSAL = ["anchor_rope", "winch_cable", "scaffold_grate", "pulley_winch", "elevator_platform", "bulkhead_hatch",
-             "work_lamp", "steel_beam", "warning_sign", "camp_hatch",
+             "work_lamp", "steel_beam", "warning_sign", "camp_hatch", "flare", "planted_charge",
              "loose_rubble", "pebbles", "broken_planks", "loose_tools", "rope_coil", "supply_crate", "cable_drum", "ore_crate"]
 
 
@@ -277,6 +277,18 @@ def clutter_models():
     turned("ore_crate", "ore_crate")
 
 
+def tool_block_models():
+    custom("flare", {"red": "minecraft:block/red_terracotta", "brass": "minecraft:block/copper_block",
+                     "hot": "minecraft:block/shroomlight"},
+           [box(4, 0, 7, 12, 2, 9, "red"), box(3, 0, 7, 4, 2, 9, "brass"), box(12, 0, 7, 13, 2, 9, "hot")],
+           "minecraft:block/red_terracotta")
+    state("flare", {"variants": {"": {"model": ref("flare")}}})
+    custom("planted_charge", {"pack": "minecraft:block/red_terracotta", "iron": tex("winch_iron"), "fuse": "minecraft:block/shroomlight"},
+           [box(3, 0, 3, 13, 8, 13, "pack"), box(2, 2, 2, 14, 3, 14, "iron"), box(2, 5, 2, 14, 6, 14, "iron"),
+            box(7, 8, 7, 9, 10, 9, "iron"), box(7, 10, 7, 9, 11, 9, "fuse")], "minecraft:block/red_terracotta")
+    state("planted_charge", {"variants": {"": {"model": ref("planted_charge")}}})
+
+
 def item_models():
     names = [f"{s}_{p}" for s, parts in ARMOR.items() for p in parts] + TOOLS + ["anchor_rope"]
     for name in names:
@@ -304,6 +316,7 @@ def models():
     traversal_models()
     camp_models()
     clutter_models()
+    tool_block_models()
     item_models()
 
 
@@ -320,6 +333,16 @@ def blocks():
     return out + list(SIGNATURE) + [CORE_PILLAR] + TRAVERSAL
 
 
+def light_tag():
+    lights = ["torch", "wall_torch", "soul_torch", "soul_wall_torch", "redstone_torch", "redstone_wall_torch", "copper_torch",
+              "copper_wall_torch", "lantern", "soul_lantern", "#minecraft:lanterns", "campfire", "soul_campfire", "jack_o_lantern",
+              "glowstone", "sea_lantern", "shroomlight", "end_rod", "ochre_froglight", "verdant_froglight",
+              "pearlescent_froglight", "redstone_lamp", "#minecraft:candles"]
+    values = [{"id": v if v.startswith("#") else f"minecraft:{v}", "required": False} for v in lights]
+    values.append(f"{MOD}:work_lamp")
+    write(DATA / "tags" / "block" / "dims_with_depth.json", {"values": values})
+
+
 def language():
     lang = {f"itemGroup.{MOD}": "Hollow Crust", f"biome.{MOD}.hollow_crust": "Hollow Crust"}
     for sound, text in {"breathing.light": "Breathing", "breathing.heavy": "Heavy breathing", "breathing.ragged": "Gasping",
@@ -328,6 +351,10 @@ def language():
                         "cage.arrive": "Cage lands"}.items():
         lang[f"subtitles.{MOD}.{sound}"] = text
     lang[f"death.attack.{MOD}.suffocation"] = "%1$s ran out of air"
+    lang[f"death.attack.{MOD}.heatstroke"] = "%1$s cooked in the deep"
+    lang[f"death.attack.{MOD}.crushed"] = "%1$s was crushed by the depths"
+    for layer in ("fractured_limestone", "columnar_basalt", "thermal_gneiss", "compressed_slag", "core_obsidian"):
+        lang[f"layer.{MOD}.{layer}"] = title(layer)
     for name in blocks():
         lang[f"block.{MOD}.{name}"] = title(name)
     lang[f"item.{MOD}.anchor_rope"] = "Anchor Rope"
@@ -345,7 +372,7 @@ def language():
 def loot():
     cobbled = {s: f"{MOD}:cobbled_{s}" for s in STRATA}
     for name in blocks():
-        if name == "camp_hatch":
+        if name in ("camp_hatch", "flare", "planted_charge"):
             continue
         entry = {"type": "minecraft:item", "name": f"{MOD}:{name}"}
         if name == "winch_cable":
@@ -431,8 +458,42 @@ def recipes():
     craft("pressure_tank", [" N ", "I I", "III"], {"N": "iron_nugget", "I": "iron_ingot"})
     shapeless("clean_filter", "clean_filter", ["minecraft:iron_nugget", "minecraft:charcoal", "minecraft:paper"], 2)
     shapeless("clean_filter_from_clogged", "clean_filter", [f"{MOD}:clogged_filter", "minecraft:charcoal", "minecraft:paper"])
-    write(DATA / "damage_type" / "suffocation.json", {"message_id": f"{MOD}.suffocation", "scaling": "never", "exhaustion": 0.0})
-    write(RES / "data" / "minecraft" / "tags" / "damage_type" / "bypasses_armor.json", {"values": [f"{MOD}:suffocation"]})
+    causes = ["suffocation", "heatstroke", "crushed"]
+    for cause in causes:
+        write(DATA / "damage_type" / f"{cause}.json", {"message_id": f"{MOD}.{cause}", "scaling": "never", "exhaustion": 0.0})
+    write(RES / "data" / "minecraft" / "tags" / "damage_type" / "bypasses_armor.json", {"values": [f"{MOD}:{c}" for c in causes]})
+
+    # Every piece of gear and every tool.
+    def mc(*names):
+        return {n[0].upper(): f"minecraft:{n}" for n in names}
+
+    craft("surveyor_helmet", ["CTC", "C C"], {"C": "copper_ingot", "T": "torch"})
+    craft("surveyor_harness", ["L L", "LIL", "LLL"], {"L": "leather", "I": "iron_ingot"})
+    craft("surveyor_trousers", ["LLL", "L L", "I I"], {"L": "leather", "I": "iron_nugget"})
+    craft("surveyor_boots", ["L L", "I I"], {"L": "leather", "I": "iron_ingot"})
+    craft("respirator_coat", ["L L", "LWL", "LLL"], {"L": "leather", "W": "black_wool"})
+    craft("respirator_trousers", ["LWL", "L L", "L L"], {"L": "leather", "W": "black_wool"})
+    craft("respirator_boots", ["L L", "W W"], {"L": "leather", "W": "black_wool"})
+    craft("thermal_hood", ["WCW", "CGC"], {"W": "white_wool", "C": "copper_ingot", "G": "glass_pane"})
+    craft("thermal_jacket", ["C C", "WCW", "WWW"], {"W": "white_wool", "C": "copper_ingot"})
+    craft("thermal_trousers", ["CWC", "W W", "W W"], {"W": "white_wool", "C": "copper_ingot"})
+    craft("thermal_boots", ["W W", "C C"], {"W": "white_wool", "C": "copper_ingot"})
+    craft("abyssal_helm", ["OIO", "IGI"], {"O": "obsidian", "I": "iron_block", "G": "glass"})
+    craft("abyssal_frame", ["I I", "ODO", "III"], {"I": "iron_block", "O": "obsidian", "D": "diamond"})
+    craft("abyssal_greaves", ["ODO", "I I", "I I"], {"I": "iron_block", "O": "obsidian", "D": "diamond"})
+    craft("abyssal_boots", ["O O", "I I"], {"I": "iron_block", "O": "obsidian"})
+    craft("coolant_pack", [" I ", "ISI", " I "], {"I": "iron_nugget", "S": "snowball"}, 2)
+    craft("pressure_cell", ["IRI", "IGI", "IRI"], {"I": "iron_ingot", "R": "redstone", "G": "glass"}, 2)
+    craft("anchor_rope", ["S", "S", "I"], {"S": "string", "I": "iron_ingot"}, 2)
+    craft("cable_spool", ["III", "ISI", "III"], {"I": "iron_nugget", "S": "stick"}, 4)
+    craft("scaffold_grate", ["III", "I I", "III"], {"I": "iron_nugget"}, 8)
+    craft("scaffolding_tool", [" II", "RSI", "S  "], {"I": "iron_ingot", "R": "redstone", "S": "stick"})
+    craft("flare_gun", ["III", " RI", " S "], {"I": "iron_ingot", "R": "red_dye", "S": "stick"})
+    craft("flare_shell", ["P", "G", "C"], {"P": "paper", "G": "gunpowder", "C": "copper_nugget"}, 4)
+    craft("mining_hammer", ["IBI", " S ", " S "], {"I": "iron_ingot", "B": "iron_block", "S": "stick"})
+    craft("depth_gauge", [" C ", "CRC", " C "], {"C": "copper_ingot", "R": "redstone"})
+    craft("explosive_charge", ["PGP", "GSG", "PGP"], {"P": "paper", "G": "gunpowder", "S": "sand"})
+    craft("elevator_platform", ["YYY", "III"], {"Y": "yellow_dye", "I": "iron_ingot"})
 
 
 def tags():
@@ -571,6 +632,8 @@ def main():
         jar = found[-1] if found else sys.exit("pass a Minecraft 26.3 jar, or build neoforge-26.3 first")
     VANILLA = zipfile.ZipFile(jar)
     models()
+    light_tag()
+    write(RES / "data" / "minecraft" / "tags" / "block" / "climbable.json", {"values": [f"{MOD}:anchor_rope"]})
     language()
     loot()
     recipes()

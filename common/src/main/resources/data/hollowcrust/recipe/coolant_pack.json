@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " I ",
+    "ISI",
+    " I "
+  ],
+  "key": {
+    "I": "minecraft:iron_nugget",
+    "S": "minecraft:snowball"
+  },
+  "result": {
+    "count": 2,
+    "id": "hollowcrust:coolant_pack"
+  }
+}

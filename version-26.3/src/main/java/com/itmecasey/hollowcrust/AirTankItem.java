@@ -18,7 +18,7 @@ public final class AirTankItem extends Item {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (player instanceof ServerPlayer serverPlayer) {
-            if (!Air.refill(serverPlayer)) {
+            if (!Survival.breatheFromTank(serverPlayer)) {
                 return InteractionResult.FAIL;
             }
             player.getCooldowns().addCooldown(player.getItemInHand(hand), 40);

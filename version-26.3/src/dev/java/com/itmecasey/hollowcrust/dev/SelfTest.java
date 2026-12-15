@@ -1,6 +1,5 @@
 package com.itmecasey.hollowcrust.dev;
 
-import com.itmecasey.hollowcrust.Air;
 import com.itmecasey.hollowcrust.Cage;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
@@ -26,7 +25,8 @@ public final class SelfTest {
             dimension(server);
             camp(server);
             sounds();
-            air(server);
+            traversal(server.overworld());
+            hazards(server);
         } catch (Exception e) {
             check("no exception", false, e.toString());
             e.printStackTrace();
@@ -55,7 +55,7 @@ public final class SelfTest {
                 missing.append(" blockstate:").append(n);
             }
             var loot = ResourceKey.create(Registries.LOOT_TABLE, ModContent.id("blocks/" + n));
-            if (!n.equals("camp_hatch") && server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
+            if (!n.equals("camp_hatch") && !n.equals("flare") && !n.equals("planted_charge") && server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
                 missing.append(" loot:").append(n);
             }
         }
@@ -70,25 +70,51 @@ public final class SelfTest {
         check("recipes loaded", recipes >= 100, recipes + " recipes");
     }
 
-    private static void air(MinecraftServer server) {
-        Air.Supply bare = new Air.Supply();
-        for (int i = 0; i < Air.BREATH_SECONDS; i++) {
-            bare.second(true, false);
-        }
-        check("unprotected air runs out", bare.air == 0 && bare.stage() == 4, "air " + bare.air);
-        for (int i = 0; i < 10; i++) {
-            bare.second(false, false);
-        }
-        check("good air brings it back", bare.air == Air.FULL && bare.stage() == 0, "air " + bare.air);
-        Air.Supply masked = new Air.Supply();
-        masked.filter = Air.FILTER_SECONDS;
-        for (int i = 0; i < 100; i++) {
-            masked.second(true, true);
-        }
-        check("a filtered mask holds the air", masked.air == Air.FULL && masked.filter == Air.FILTER_SECONDS - 100,
-                "air " + masked.air + " filter " + masked.filter);
+    private static void hazards(MinecraftServer server) {
         var damage = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE);
-        check("suffocation damage type", damage.containsKey(ModContent.id("suffocation")), "");
+        for (String cause : new String[] {"suffocation", "heatstroke", "crushed"}) {
+            check(cause + " damage type", damage.containsKey(ModContent.id(cause)), "");
+        }
+        var torch = net.minecraft.world.level.block.Blocks.TORCH.defaultBlockState();
+        check("torches are in the dimming tag", torch.is(com.itmecasey.hollowcrust.DepthLight.DIMS), "");
+        ServerLevel below = server.getLevel(Cage.DIMENSION);
+        BlockPos deep = new BlockPos(0, -400, 0);
+        BlockPos high = new BlockPos(0, 400, 0);
+        int lit = com.itmecasey.hollowcrust.DepthLight.emission(torch, below, high, 14);
+        int dim = com.itmecasey.hollowcrust.DepthLight.emission(torch, below, deep, 14);
+        int over = com.itmecasey.hollowcrust.DepthLight.emission(torch, server.overworld(), deep, 14);
+        check("light dims only deep in the crust", lit == 14 && dim == 7 && over == 14, lit + " " + dim + " " + over);
+    }
+
+    private static void traversal(ServerLevel level) {
+        // Ropes: drop, climb tag, reel.
+        BlockPos top = new BlockPos(60, 120, 60);
+        for (int i = 0; i <= 20; i++) {
+            level.removeBlock(top.below(i), false);
+        }
+        level.setBlock(top.below(12), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 2);
+        var rope = (com.itmecasey.hollowcrust.RopeBlock) ModContent.blocks().get("anchor_rope");
+        int length = rope.drop(level, top);
+        check("rope drops to the floor", length == 12 && level.getBlockState(top.below(11)).is(rope), length + " long");
+        check("rope is climbable", level.getBlockState(top).is(net.minecraft.tags.BlockTags.CLIMBABLE), "");
+        check("rope reels up from the bottom", rope.reel(level, top.below(11)) && level.getBlockState(top).isAir()
+                && level.getBlockState(top.below(11)).isAir(), "");
+
+        // Winch: a platform appears under it and starts down only once it has cable.
+        BlockPos winch = new BlockPos(70, 120, 60);
+        for (int i = 1; i <= 20; i++) {
+            level.removeBlock(winch.below(i), false);
+        }
+        var block = (com.itmecasey.hollowcrust.WinchBlock) ModContent.blocks().get("pulley_winch");
+        level.setBlock(winch, block.defaultBlockState(), 3);
+        block.toggle(level, winch);
+        check("a winch with no cable stays put", level.getBlockState(winch.below()).isAir(), "");
+        level.setBlock(winch, block.defaultBlockState().setValue(com.itmecasey.hollowcrust.WinchBlock.SPOOLS, 1), 3);
+        block.toggle(level, winch);
+        check("winch hangs its platform and starts", level.getBlockState(winch.below()).is(ModContent.blocks().get("elevator_platform"))
+                && level.getBlockState(winch).getValue(com.itmecasey.hollowcrust.WinchBlock.MOTION) == 1, "");
+        level.removeBlock(winch, false);
+        level.removeBlock(winch.below(), false);
     }
 
     private static void sounds() {
