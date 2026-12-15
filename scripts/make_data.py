@@ -18,7 +18,7 @@ RES = ROOT / "common" / "src" / "main" / "resources"
 ASSETS = RES / "assets" / MOD
 DATA = RES / "data" / MOD
 
-CLASSIC = ["26.2", "26.1.2"]  # versions whose worldgen data is in the older format
+CLASSIC = ["26.2", "26.1.2", "1.21.1"]  # versions whose worldgen data is in the older format
 STRATA = ["fractured_limestone", "columnar_basalt", "thermal_gneiss", "compressed_slag", "core_obsidian"]
 SIGNATURE = {  # block -> (stratum it is cut from, name)
     "carved_fossil": 0, "limestone_shingles": 0, "mortar_trim": 0,
@@ -422,6 +422,7 @@ def language():
         lang[f"layer.{MOD}.{layer}"] = title(layer)
     lang[f"key.{MOD}.hud"] = "Move the gauges"
     lang[f"key.category.{MOD}.keys"] = "Hollow Crust"
+    lang[f"key.categories.{MOD}"] = "Hollow Crust"
     lang[f"gui.{MOD}.hud"] = "Gauges"
     lang[f"gui.{MOD}.hud.turn"] = "Turn"
     lang[f"gui.{MOD}.hud.reset"] = "Reset"
@@ -703,7 +704,7 @@ def dimension():
 
 # ---- the dimension in the older data format (26.2 and the versions before it) --------------------------------------------
 
-def classic_dimension(mc):
+def classic_dimension(mc, legacy=False):
     """The same dimension in the data format of Minecraft before 26.3: argument1 and argument2 density functions, noise
     parameters with amplitudes, a surface rule instead of a material rule, and no coordinate gradients, so the Maw is carved by
     the hollowcrust:maw feature instead of a density function. Written into version-<mc>, which overrides common."""
@@ -737,12 +738,24 @@ def classic_dimension(mc):
     for key in list(dim["attributes"]):
         if key in ("minecraft:gameplay/straw_bed_rule",):
             del dim["attributes"][key]
+    if legacy:
+        dim = {"ultrawarm": False, "natural": False, "coordinate_scale": 1.0, "has_skylight": False, "has_ceiling": True,
+               "ambient_light": 0.0, "fixed_time": 6000, "monster_spawn_light_level": 7, "monster_spawn_block_light_limit": 0,
+               "piglin_safe": False, "bed_works": False, "respawn_anchor_works": False, "has_raids": False,
+               "logical_height": 1024, "min_y": -512, "height": 1024, "infiniburn": "#minecraft:infiniburn_overworld",
+               "effects": "minecraft:the_nether"}
     w("dimension_type/hollow_crust.json", dim)
     spawners = {k: [] for k in ("ambient", "axolotls", "creature", "misc", "monster", "underground_water_creature",
                                 "water_ambient", "water_creature")}
     biome = json.loads((DATA / "worldgen" / "biome" / "hollow_crust.json").read_text(encoding="utf-8"))
     biome["spawners"] = spawners
     biome["spawn_costs"] = {}
+    if legacy:
+        del biome["attributes"]
+        biome["carvers"] = {}
+        biome["effects"] = {"sky_color": 0x141210, "fog_color": 0x141210, "water_color": 0x3f76e4, "water_fog_color": 0x050533,
+                            "particle": {"probability": 0.004, "options": {"type": "minecraft:white_ash"}},
+                            "mood_sound": {"block_search_extent": 8, "offset": 2.0, "sound": "minecraft:ambient.cave", "tick_delay": 4000}}
     biome["features"] = [[f"{MOD}:maw"] if step == 0 else [f"{MOD}:ores"] if step == 6 else [] for step in range(11)]
     w("worldgen/biome/hollow_crust.json", biome)
     w("worldgen/configured_feature/maw.json", {"type": f"{MOD}:maw", "config": {}})
@@ -782,7 +795,10 @@ def classic_dimension(mc):
     router = {k: 0.0 for k in ("barrier", "continents", "depth", "erosion", "fluid_level_floodedness", "fluid_level_spread", "lava",
                                "ridges", "temperature", "vegetation", "vein_gap", "vein_ridged", "vein_toggle")}
     router["final_density"] = final
-    router["preliminary_surface_level"] = 0.0
+    if legacy:
+        router["initial_density_without_jaggedness"] = 0.0
+    else:
+        router["preliminary_surface_level"] = 0.0
     w("worldgen/noise_settings/hollow_crust.json", {
         "aquifers_enabled": False, "ore_veins_enabled": False,
         "default_block": {"Name": f"{MOD}:{slag}"}, "default_fluid": {"Name": "minecraft:air"},
@@ -790,6 +806,38 @@ def classic_dimension(mc):
         "noise": {"height": 1024, "min_y": -512, "size_horizontal": 1, "size_vertical": 1}, "noise_router": router,
         "sea_level": -512, "spawn_target": [],
     })
+
+
+def legacy_assets(mc):
+    """Assets and recipes in the format of Minecraft 1.21.1: ingredients as objects, a model file for every item, armor
+    textures in textures/models/armor. Written into version-<mc>, which overrides common."""
+    base = ROOT / f"version-{mc}" / "src" / "main" / "resources"
+
+    def ingredient(value):
+        if isinstance(value, str):
+            return {"tag": value[1:]} if value.startswith("#") else {"item": value}
+        return value
+
+    for path in sorted((DATA / "recipe").glob("*.json")):
+        recipe = json.loads(path.read_text(encoding="utf-8"))
+        if "key" in recipe:
+            recipe["key"] = {k: ingredient(v) for k, v in recipe["key"].items()}
+        if "ingredients" in recipe:
+            recipe["ingredients"] = [ingredient(v) for v in recipe["ingredients"]]
+        if "ingredient" in recipe:
+            recipe["ingredient"] = ingredient(recipe["ingredient"])
+        write(base / "data" / MOD / "recipe" / path.name, recipe)
+    for path in sorted((ASSETS / "items").glob("*.json")):
+        name = path.stem
+        if (ASSETS / "models" / "item" / f"{name}.json").exists():
+            continue
+        model = json.loads(path.read_text(encoding="utf-8"))["model"]["model"]
+        write(base / "assets" / MOD / "models" / "item" / f"{name}.json", {"parent": model})
+    armor = base / "assets" / MOD / "textures" / "models" / "armor"
+    armor.mkdir(parents=True, exist_ok=True)
+    for setname in ARMOR:
+        shutil.copy(ASSETS / "textures" / "entity" / "equipment" / "humanoid" / f"{setname}.png", armor / f"{setname}_layer_1.png")
+        shutil.copy(ASSETS / "textures" / "entity" / "equipment" / "humanoid_leggings" / f"{setname}.png", armor / f"{setname}_layer_2.png")
 
 
 def block_name(name):
@@ -814,7 +862,9 @@ def main():
     dimension()
     for mc in CLASSIC:
         if (ROOT / f"version-{mc}").exists():
-            classic_dimension(mc)
+            classic_dimension(mc, mc.startswith("1."))
+            if mc.startswith("1."):
+                legacy_assets(mc)
     print("blocks:", len(blocks()))
 
 

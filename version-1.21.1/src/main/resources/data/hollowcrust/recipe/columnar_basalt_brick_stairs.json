@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:columnar_basalt_bricks"
+    }
+  },
+  "result": {
+    "count": 4,
+    "id": "hollowcrust:columnar_basalt_brick_stairs"
+  }
+}

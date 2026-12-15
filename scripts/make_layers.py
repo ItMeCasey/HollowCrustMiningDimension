@@ -43,12 +43,15 @@ def main(mc, neo, forge, mc_range, neo_start):
                  (r"^forge_version=.*$", f"forge_version={forge}"), (r"^minecraft_version_range=.*$", f"minecraft_version_range={mc_range}")])
         rewrite(folder / "settings.gradle", [("26.3", mc)])
         gradle = folder / "build.gradle"
+        java = "21" if mc.startswith("1.21") else "17" if mc.startswith("1.20") else "25"
+        rewrite(gradle, [("JavaLanguageVersion.of(25)", f"JavaLanguageVersion.of({java})")])
         rewrite(gradle, [("version-26.3", f"version-{mc}"), (f"barelycore:26.3-{loader}", f"barelycore:{mc}-{loader}")],
                 [(r"^.*libs/bei-.*$\n", "")])
         text = gradle.read_text(encoding="utf-8")
         cut = text.find("// --- Optional integrations ---")
         if cut >= 0:  # viewer, SMWTI and Jade builds differ per version: they are added one version at a time
             gradle.write_text(text[:cut].rstrip() + "\n", encoding="utf-8", newline="\n")
+        gradle.write_text(gradle.read_text(encoding="utf-8").rstrip() + "\n\n// A version's own data files win over common's.\ntasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }\n", encoding="utf-8", newline="\n")
         toml = folder / "src/main/templates/META-INF" / ("neoforge.mods.toml" if loader == "neoforge" else "mods.toml")
         if loader == "forge":
             rewrite(toml, [('versionRange = "[26.3,26.4)"', f'versionRange = "{mc_range}"')])

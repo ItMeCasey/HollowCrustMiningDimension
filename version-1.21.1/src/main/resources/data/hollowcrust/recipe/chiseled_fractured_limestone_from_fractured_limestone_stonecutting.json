@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:fractured_limestone"
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:chiseled_fractured_limestone"
+  }
+}

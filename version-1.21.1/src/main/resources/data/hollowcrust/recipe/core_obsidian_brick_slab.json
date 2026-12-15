@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:core_obsidian_bricks"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "hollowcrust:core_obsidian_brick_slab"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "hollowcrust:columnar_basalt_bricks"
+  },
+  "result": {
+    "id": "hollowcrust:cracked_columnar_basalt_bricks"
+  }
+}

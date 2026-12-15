@@ -1,0 +1,112 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+version = mod_version
+group = mod_group
+
+base {
+    archivesName = "${mod_id}-neoforge-mc${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Shared code lives in ../common and is compiled into this loader layer and the combined jar.
+sourceSets {
+    test {
+        java.srcDir '../common/src/test/java'
+    }
+    main {
+        java.srcDir '../version-1.21.1/src/main/java'
+        java.srcDir "../common/src/main/java"
+        resources.srcDir '../version-1.21.1/src/main/resources'
+        resources.srcDir "../common/src/main/resources"
+    }
+}
+
+neoForge {
+    version = neo_version
+
+    runs {
+        configureEach {
+            gameDirectory = layout.projectDirectory.dir('run')
+            if (project.hasProperty('devTools')) { systemProperty 'hollowcrust.dev', 'true' }
+        }
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '2000']
+}
+
+// neoforge.mods.toml is a template: this fills in its ${} values from gradle.properties.
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+        minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+        neo_version_range: neo_version_range, loader_version_range: loader_version_range,
+        mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
+        mod_authors: mod_authors, mod_description: mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+
+// Unit tests for the shared code; they need no running game.
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testImplementation "com.google.code.gson:gson:2.11.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Development tools (generator self test, test energy sink, screenshot tour) live in src/dev folders and only build with
+// -PdevTools, so a normal build and the release jars never contain them.
+if (project.hasProperty('devTools')) {
+    sourceSets.main.java.srcDir '../version-1.21.1/src/dev/java'
+    sourceSets.main.java.srcDir 'src/dev/java'
+    sourceSets.main.resources.srcDir '../version-1.21.1/src/dev/resources'
+}
+
+// --- Barely Core: the shared glyphs, theme and canvas. Required. Comes from the private Maven (IMC_MAVEN_USER and
+// IMC_MAVEN_PASSWORD, or imcMavenUser and imcMavenPassword). ---
+repositories {
+    def coreUser = System.getenv('IMC_MAVEN_USER') ?: project.findProperty('imcMavenUser')
+    def corePass = System.getenv('IMC_MAVEN_PASSWORD') ?: project.findProperty('imcMavenPassword')
+    if (coreUser && corePass) {
+        maven {
+            name = 'ItMeCasey Maven'
+            url = 'https://itmecasey.com/maven'
+            credentials { username = coreUser; password = corePass }
+            content { includeGroup 'com.itmecasey' }
+        }
+    }
+}
+dependencies {
+    implementation 'com.itmecasey:barelycore:1.21.1-neoforge-2026.12.3'
+}
+
+// A version's own data files win over common's.
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

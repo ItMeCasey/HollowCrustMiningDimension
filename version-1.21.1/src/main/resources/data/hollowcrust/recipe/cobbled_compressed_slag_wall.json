@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:cobbled_compressed_slag"
+    }
+  },
+  "result": {
+    "count": 6,
+    "id": "hollowcrust:cobbled_compressed_slag_wall"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:columnar_basalt"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:columnar_basalt_pressure_plate"
+  }
+}

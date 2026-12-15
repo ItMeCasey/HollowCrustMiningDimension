@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:fractured_limestone_brick_slab"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:chiseled_fractured_limestone"
+  }
+}

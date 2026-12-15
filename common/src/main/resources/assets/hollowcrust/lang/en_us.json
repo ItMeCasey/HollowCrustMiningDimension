@@ -21,6 +21,7 @@
   "layer.hollowcrust.core_obsidian": "Core Obsidian",
   "key.hollowcrust.hud": "Move the gauges",
   "key.category.hollowcrust.keys": "Hollow Crust",
+  "key.categories.hollowcrust": "Hollow Crust",
   "gui.hollowcrust.hud": "Gauges",
   "gui.hollowcrust.hud.turn": "Turn",
   "gui.hollowcrust.hud.reset": "Reset",

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:compressed_slag"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:compressed_slag_button"
+  }
+}
