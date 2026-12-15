@@ -1,4 +1,5 @@
-"""Cuts the reference sheets of the handoff into game textures and paints the ones the sheets do not have.
+"""Cuts the reference sheets of the handoff into game textures and has paint_textures.py paint the ones
+the sheets do not have.
 
 Writes into common/src/main/resources/assets/hollowcrust/textures. Run it again after changing a sheet; it overwrites what
 it writes. Needs Pillow and numpy.
@@ -8,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
+
+import paint_textures
 
 ROOT = Path(__file__).resolve().parent.parent
 SHEETS = ROOT / "hollow_crust_mining_dimension_handoff" / "assets" / "reference_sheets"
@@ -131,65 +134,6 @@ def stone_textures():
     save(grey[4][2], "block", "gneiss_vent")
     save(grey[4][3], "block", "catwalk_mesh")
     save(grey[4][4], "block", "void_polished_tiles")
-
-    # Not on any sheet: painted from the stratum's own colors.
-    dark, mid, light = palette(grey[0][0])
-    trim = grey[0][0].copy()
-    d = ImageDraw.Draw(trim)
-    for y in (0, 12):
-        d.rectangle((0, y, 15, y + 3), fill=mid)
-        d.line((0, y, 15, y), fill=light)
-        d.line((0, y + 3, 15, y + 3), fill=dark)
-    for x in range(1, 16, 4):
-        d.rectangle((x, 6, x + 1, 9), fill=dark)
-    save(trim, "block", "mortar_trim")
-
-    dark, mid, light = palette(grey[0][1])
-    lining = grey[0][1].copy()
-    d = ImageDraw.Draw(lining)
-    for x in (2, 11):
-        d.rectangle((x, 0, x + 2, 15), fill=mid)
-        d.line((x, 0, x, 15), fill=light)
-        d.line((x + 2, 0, x + 2, 15), fill=dark)
-        for y in (2, 7, 12):
-            rivet(d, x + 1, y, dark, light)
-    d.line((0, 0, 15, 0), fill=dark)
-    d.line((0, 15, 15, 15), fill=dark)
-    save(lining, "block", "reinforced_shaft_lining")
-
-    heat = top[2][2].copy()
-    d = ImageDraw.Draw(heat)
-    iron, iron_light = (88, 88, 94, 255), (150, 150, 158, 255)
-    for x in (0, 13):
-        d.rectangle((x, 0, x + 2, 15), fill=iron)
-        d.line((x, 0, x, 15), fill=iron_light)
-        for y in (2, 7, 12):
-            rivet(d, x + 1, y, (40, 40, 44, 255), iron_light)
-    save(heat, "block", "heat_shielded_gneiss_bricks")
-
-    plate = top[3][3].copy()
-    inner = plate.crop((2, 2, 14, 14)).resize((16, 16), Image.NEAREST)
-    d = ImageDraw.Draw(inner)
-    dark, mid, light = palette(inner)
-    d.rectangle((0, 0, 15, 15), outline=dark)
-    for x in (2, 12):
-        for y in (2, 12):
-            rivet(d, x, y, dark, light)
-    save(inner, "block", "riveted_plating")
-
-    dark, mid, light = palette(grey[0][4])
-    pillar = grey[3][4].copy()
-    d = ImageDraw.Draw(pillar)
-    for y in (1, 12):
-        d.rectangle((0, y, 15, y + 2), fill=(70, 62, 86, 255))
-        d.line((0, y, 15, y), fill=(128, 116, 150, 255))
-        d.line((0, y + 2, 15, y + 2), fill=dark)
-    d.line((7, 4, 7, 11), fill=(214, 138, 38, 255))
-    save(pillar, "block", "reinforced_core_pillar")
-    cap = grey[2][4].copy()
-    ImageDraw.Draw(cap).rectangle((0, 0, 15, 15), outline=(128, 116, 150, 255))
-    save(cap, "block", "reinforced_core_pillar_top")
-
 
 # ---- ore masks ------------------------------------------------------------------------------------------------------
 
@@ -360,15 +304,6 @@ def machine_textures():
         d.line((x + 1, 0, x + 1, 15), fill=(158, 154, 144, 255))
     save(drum, "block", "winch_drum")
 
-    wood = noisy((125, 84, 48), 10)
-    d = ImageDraw.Draw(wood)
-    for y in (3, 7, 11, 15):
-        d.line((0, y, 15, y), fill=(72, 46, 26, 255))
-    for y in (1, 5, 9, 13):
-        rivet(d, 1, y, (50, 34, 20, 255), (150, 150, 150, 255))
-        rivet(d, 13, y, (50, 34, 20, 255), (150, 150, 150, 255))
-    save(wood, "block", "platform_planks")
-
     caution = Image.new("RGBA", (16, 16), (38, 34, 30, 255))
     for y in range(16):
         for x in range(16):
@@ -381,190 +316,6 @@ def machine_textures():
     for y in range(-16, 16, 4):
         d.line((0, y + 15, 15, y), fill=(66, 62, 56, 255))
     save(cable, "block", "winch_cable")
-
-
-def camp_textures():
-    lamp = Image.new("RGBA", (16, 16), (255, 206, 104, 255))
-    d = ImageDraw.Draw(lamp)
-    d.rectangle((4, 4, 11, 11), fill=(255, 236, 170, 255))
-    d.rectangle((6, 6, 9, 9), fill=(255, 252, 226, 255))
-    for x in (0, 5, 10, 15):
-        d.line((x, 0, x, 15), fill=(70, 62, 56, 255))
-    save(lamp, "block", "work_lamp")
-
-    side = Image.new("RGBA", (16, 16), (104, 108, 116, 255))
-    d = ImageDraw.Draw(side)
-    d.rectangle((4, 0, 11, 15), fill=(70, 74, 82, 255))
-    for x in (0, 12):
-        d.line((x, 0, x, 15), fill=(156, 160, 168, 255))
-        d.line((x + 3, 0, x + 3, 15), fill=(44, 46, 52, 255))
-        for y in (2, 7, 12):
-            rivet(d, x + 1, y, (40, 42, 46, 255), (190, 194, 200, 255))
-    save(side, "block", "steel_beam")
-    top = Image.new("RGBA", (16, 16), (44, 46, 52, 255))
-    d = ImageDraw.Draw(top)
-    for rect in ((1, 1, 14, 4), (6, 4, 9, 11), (1, 11, 14, 14)):
-        d.rectangle(rect, fill=(128, 132, 140, 255))
-    save(top, "block", "steel_beam_top")
-
-    # The sign plate shows columns 2..13 and rows 0..11 of this texture.
-    sign = Image.new("RGBA", (16, 16), (38, 34, 30, 255))
-    d = ImageDraw.Draw(sign)
-    d.rectangle((2, 0, 13, 11), fill=(232, 176, 40, 255))
-    d.rectangle((3, 1, 12, 10), outline=(38, 34, 30, 255))
-    d.rectangle((7, 3, 8, 6), fill=(38, 34, 30, 255))
-    d.rectangle((7, 8, 8, 9), fill=(38, 34, 30, 255))
-    save(sign, "block", "warning_sign")
-
-
-# ---- worn armor -----------------------------------------------------------------------------------------------------
-
-def faces(u, v, w, h, depth):
-    """The six face rectangles of a player model box in the vanilla 64x32 armor layout."""
-    return {"top": (u + depth, v, w, depth), "bottom": (u + depth + w, v, w, depth),
-            "right": (u, v + depth, depth, h), "front": (u + depth, v + depth, w, h),
-            "left": (u + depth + w, v + depth, depth, h), "back": (u + 2 * depth + w, v + depth, w, h)}
-
-
-HEAD = faces(0, 0, 8, 8, 8)
-BODY = faces(16, 16, 8, 12, 4)
-ARM = faces(40, 16, 4, 12, 4)
-LEG = faces(0, 16, 4, 12, 4)
-SIDES = ("right", "front", "left", "back")
-
-STYLE = {
-    # base, shade, trim, glass or accent, glow
-    "surveyor": ((168, 142, 98), (120, 98, 66), (112, 70, 40), (176, 124, 66), (255, 214, 110)),
-    "respirator": ((66, 62, 60), (44, 42, 42), (108, 82, 56), (132, 110, 88), (170, 170, 176)),
-    "thermal": ((198, 202, 208), (140, 146, 156), (190, 112, 62), (38, 46, 62), (90, 200, 255)),
-    "abyssal": ((112, 118, 128), (66, 70, 80), (110, 76, 50), (34, 52, 64), (90, 236, 232)),
-}
-
-
-def worn(set_name):
-    base, dim, trim, glass, glow = [c + (255,) for c in STYLE[set_name]]
-    rng = np.random.default_rng(ARMOR_SETS.index(set_name) + 1)
-
-    def speckle(img):
-        a = np.array(img).astype(np.int32)
-        j = rng.integers(-7, 8, a.shape[:2])
-        a[..., :3] = np.clip(a[..., :3] + j[..., None], 0, 255)
-        a[a[..., 3] == 0] = 0
-        return Image.fromarray(a.astype(np.uint8), "RGBA")
-
-    def rect(d, face, x0, y0, x1, y1, color):
-        fx, fy, _, _ = face
-        d.rectangle((fx + x0, fy + y0, fx + x1, fy + y1), fill=color)
-
-    def box(d, f, rows=None, caps=("top",)):
-        """Fills the sides of a box (optionally only some rows) with the base color and a shaded lower edge."""
-        for name in SIDES:
-            x, y, w, h = f[name]
-            y0, y1 = rows if rows else (0, h - 1)
-            d.rectangle((x, y + y0, x + w - 1, y + y1), fill=base)
-            d.line((x, y + y1, x + w - 1, y + y1), fill=dim)
-        for name in caps:
-            x, y, w, h = f[name]
-            d.rectangle((x, y, x + w - 1, y + h - 1), fill=base)
-
-    upper = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
-    d = ImageDraw.Draw(upper)
-    # helmet
-    if set_name == "surveyor":
-        box(d, HEAD, rows=(0, 2))
-        for name in SIDES:
-            rect(d, HEAD[name], 0, 2, 7, 2, trim)
-        rect(d, HEAD["front"], 3, 0, 4, 1, glow)
-        rect(d, HEAD["front"], 2, 0, 2, 1, (120, 120, 124, 255))
-        rect(d, HEAD["front"], 5, 0, 5, 1, (120, 120, 124, 255))
-        for name in ("right", "left"):
-            rect(d, HEAD[name], 3, 3, 3, 7, trim)
-    else:
-        box(d, HEAD)
-        front = HEAD["front"]
-        if set_name == "respirator":
-            rect(d, front, 1, 3, 6, 4, glass)
-            rect(d, front, 3, 3, 4, 4, dim)
-            rect(d, front, 2, 5, 5, 7, dim)
-            rect(d, front, 0, 6, 1, 7, glow)
-            rect(d, front, 6, 6, 7, 7, glow)
-        elif set_name == "thermal":
-            rect(d, front, 0, 2, 7, 6, trim)
-            rect(d, front, 1, 3, 6, 5, glass)
-            rect(d, front, 2, 3, 2, 3, (170, 200, 230, 255))
-            rect(d, front, 3, 7, 4, 7, dim)
-        else:
-            rect(d, front, 1, 2, 6, 6, dim)
-            rect(d, front, 2, 3, 5, 5, glass)
-            rect(d, front, 2, 3, 2, 3, (150, 190, 200, 255))
-            rect(d, HEAD["right"], 2, 1, 3, 2, glow)
-            for x in (0, 7):
-                for y in (1, 6):
-                    rect(d, front, x, y, x, y, (190, 194, 202, 255))
-    # chest and arms
-    box(d, BODY)
-    box(d, ARM, rows=(0, 8 if set_name == "surveyor" else 11))
-    front, back = BODY["front"], BODY["back"]
-    for name in SIDES:
-        rect(d, BODY[name], 0, 9, BODY[name][2] - 1, 9, trim)
-    rect(d, front, 3, 9, 4, 9, (190, 180, 140, 255))
-    if set_name == "surveyor":
-        for i in range(8):
-            rect(d, front, i, i, i, i + 1, trim)
-            rect(d, front, 7 - i, i, 7 - i, i + 1, trim)
-            rect(d, back, i, i, i, i + 1, trim)
-    elif set_name == "respirator":
-        for x in (1, 5):
-            rect(d, front, x, 0, x, 8, trim)
-            rect(d, front, x, 3, x + 1, 6, glow)
-        for name in SIDES:
-            rect(d, ARM[name], 0, 8, 3, 8, (150, 150, 140, 255))
-    elif set_name == "thermal":
-        for y in (2, 4, 6):
-            rect(d, front, 1, y, 6, y, trim)
-        rect(d, front, 0, 1, 0, 7, glow)
-        rect(d, front, 7, 1, 7, 7, glow)
-        rect(d, back, 2, 1, 5, 7, dim)
-        for name in SIDES:
-            rect(d, ARM[name], 0, 2, 3, 3, trim)
-    else:
-        rect(d, front, 2, 2, 5, 5, dim)
-        rect(d, front, 3, 3, 4, 4, glow)
-        rect(d, front, 1, 7, 6, 8, dim)
-        rect(d, back, 1, 1, 6, 8, dim)
-        rect(d, back, 3, 2, 4, 7, glow)
-        for name in SIDES:
-            rect(d, ARM[name], 0, 0, 3, 2, dim)
-            rect(d, ARM[name], 1, 7, 2, 8, glow)
-    # boots are the lower rows of the legs on the upper layer
-    boot = trim if set_name == "surveyor" else dim
-    for name in SIDES:
-        x, y, w, h = LEG[name]
-        d.rectangle((x, y + 7, x + w - 1, y + 11), fill=boot)
-        d.line((x, y + 7, x + w - 1, y + 7), fill=trim if set_name != "surveyor" else base)
-        d.line((x, y + 11, x + w - 1, y + 11), fill=(40, 34, 30, 255))
-        if set_name == "thermal":
-            d.line((x, y + 9, x + w - 1, y + 9), fill=glow)
-    x, y, w, h = LEG["bottom"]
-    d.rectangle((x, y, x + w - 1, y + h - 1), fill=(40, 34, 30, 255))
-
-    lower = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lower)
-    box(d, LEG, rows=(0, 9), caps=())
-    for name in SIDES:
-        x, y, w, h = BODY[name]
-        d.rectangle((x, y + 8, x + w - 1, y + 11), fill=base)
-        d.line((x, y + 8, x + w - 1, y + 8), fill=trim)
-        lx, ly, lw, _ = LEG[name]
-        d.rectangle((lx, ly + 5, lx + lw - 1, ly + 6), fill=trim if set_name != "respirator" else dim)
-        if set_name == "thermal":
-            d.line((lx, ly + 2, lx + lw - 1, ly + 2), fill=glow)
-        if set_name == "abyssal":
-            d.line((lx + 1, ly, lx + 1, ly + 9), fill=dim)
-            d.point((lx + 2, ly + 3), fill=glow)
-
-    save(speckle(upper), "entity", "equipment", "humanoid", set_name)
-    save(speckle(lower), "entity", "equipment", "humanoid_leggings", set_name)
 
 
 # ---- HUD art (drawn by nothing yet; the HUD is wired after Barely Core v2) -------------------------------------------
@@ -613,8 +364,9 @@ if __name__ == "__main__":
     ore_masks()
     item_textures()
     machine_textures()
-    camp_textures()
+    paint_textures.blocks(TEX, save)
     for s in ARMOR_SETS:
-        worn(s)
+        paint_textures.worn(s, save)
+    paint_textures.logo(TEX.parents[2] / "hollowcrust_logo.png")
     hud_textures()
     print("textures:", len(list(TEX.rglob("*.png"))))

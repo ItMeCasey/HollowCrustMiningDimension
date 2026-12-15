@@ -33,6 +33,7 @@ Spend: none
 - [x] Headframe cage ride to Top Camp and back, NeoForge 26.3 (w:2)
 - [x] Top Camp arrival cavern with clutter and atmosphere, NeoForge 26.3 (w:3)
 - [ ] Cage ride and Top Camp checked on Forge 26.3 (w:1)
+- [x] Art polish: repainted built blocks and worn armor, new machine models and mod logo (w:2)
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)
 - [ ] CI build and release workflows (w:2)
 - [ ] Branding and CurseForge page (w:2)

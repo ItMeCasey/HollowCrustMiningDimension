@@ -255,6 +255,21 @@ public final class ShotTour {
         });
         then(10, () -> command("gamemode spectator @a"));
         view("armor", over, new Vec3(23.5, ground + 1.8, 9.0), new Vec3(23.5, ground + 1.0, 4.5), 60);
+        view("armor_left", over, new Vec3(21.0, ground + 1.6, 6.9), new Vec3(21.0, ground + 1.0, 4.5), 40);
+        view("armor_right", over, new Vec3(25.0, ground + 1.6, 6.9), new Vec3(25.0, ground + 1.0, 4.5), 40);
+        view("armor_back", over, new Vec3(23.5, ground + 1.8, 0.0), new Vec3(23.5, ground + 1.0, 4.5), 40);
+        then(2, () -> {
+            String[] machines = {"pulley_winch", "elevator_platform", "bulkhead_hatch", "work_lamp", "warning_sign", "steel_beam",
+                    "riveted_plating", "reinforced_shaft_lining", "heat_shielded_gneiss_bricks", "mortar_trim",
+                    "reinforced_core_pillar", "supply_crate", "ore_crate", "cable_drum"};
+            server().execute(() -> {
+                for (int i = 0; i < machines.length; i++) {
+                    server().overworld().setBlock(new BlockPos(100 + (i % 7) * 2, ground, (i / 7) * 3),
+                            ModContent.blocks().get(machines[i]).defaultBlockState(), 2);
+                }
+            });
+        });
+        view("machines", over, new Vec3(106.5, ground + 4.5, 8.5), new Vec3(106.5, ground, 1.5), 80);
         view("blocks_left", over, new Vec3(47.5, ground + 7.0, 8.0), new Vec3(47.5, ground + 7.0, -4.0), 80);
         view("blocks_right", over, new Vec3(63.5, ground + 7.0, 8.0), new Vec3(63.5, ground + 7.0, -4.0), 60);
         then(20, ShotTour::finish);

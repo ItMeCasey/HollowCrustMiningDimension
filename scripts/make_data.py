@@ -163,21 +163,42 @@ def traversal_models():
 
     cube("scaffold_grate")
 
-    custom("pulley_winch", {"iron": tex("winch_iron"), "drum": tex("winch_drum"), "wood": tex("platform_planks")},
-           [box(1, 0, 2, 15, 2, 14, "iron"), box(2, 2, 3, 4, 13, 13, "iron"), box(12, 2, 3, 14, 13, 13, "iron"),
-            box(4, 4, 5, 12, 11, 11, "drum"), box(14, 7, 7, 15, 9, 9, "iron"), box(15, 3, 7, 16, 9, 9, "iron"),
-            box(15, 3, 9, 16, 5, 12, "wood")], tex("winch_iron"))
+    # A sheave wheel over the winding drum, carried between two cheek plates.
+    wheel = []
+    for angle in (0, 22.5, 45, -22.5):
+        for x0, y0, x1, y1 in ((7.0, 5.5, 9.0, 16.0),):
+            spoke = box(7, 6, 7, 9, 16, 9, "iron")
+            spoke["rotation"] = {"origin": [8, 11, 8], "axis": "z", "angle": angle}
+            wheel.append(spoke)
+            cross = box(3, 10, 7, 13, 12, 9, "iron")
+            cross["rotation"] = {"origin": [8, 11, 8], "axis": "z", "angle": angle}
+            wheel.append(cross)
+    custom("pulley_winch", {"iron": tex("winch_iron"), "drum": tex("winch_drum"), "beam": tex("steel_beam")},
+           [box(1, 0, 3, 15, 2, 13, "beam"), box(1, 2, 4, 3, 12, 6, "beam"), box(13, 2, 4, 15, 12, 6, "beam"),
+            box(1, 2, 10, 3, 12, 12, "beam"), box(13, 2, 10, 15, 12, 12, "beam"),
+            box(3, 3, 5, 13, 8, 11, "drum"), box(2, 2, 4, 3, 9, 12, "iron"), box(13, 2, 4, 14, 9, 12, "iron"),
+            box(3, 10, 7, 13, 12, 9, "iron"), box(6, 9, 6, 10, 13, 10, "iron")] + wheel, tex("winch_iron"))
     state("pulley_winch", {"variants": {"": {"model": ref("pulley_winch")}}})
     item("pulley_winch", ref("pulley_winch"))
 
-    posts = [box(x, 4, z, x + 2, 8, z + 2, "caution") for x in (0, 14) for z in (0, 14)]
-    custom("elevator_platform", {"planks": tex("platform_planks"), "caution": tex("caution_stripes"), "iron": tex("winch_iron")},
-           [box(0, 0, 0, 16, 4, 16, "caution", {"up": "planks", "down": "iron"})] + posts, tex("platform_planks"))
+    corners = [(x, z) for x in (0, 14) for z in (0, 14)]
+    rails = [box(x, 4, z, x + 2, 16, z + 2, "beam") for x, z in corners]
+    rails += [box(0, 13, 2, 1, 15, 14, "iron"), box(15, 13, 2, 16, 15, 14, "iron"),
+              box(0, 8, 2, 1, 9, 14, "iron"), box(15, 8, 2, 16, 9, 14, "iron")]
+    custom("elevator_platform", {"planks": tex("platform_planks"), "caution": tex("caution_stripes"), "iron": tex("winch_iron"),
+                                 "beam": tex("steel_beam")},
+           [box(0, 0, 0, 16, 4, 16, "caution", {"up": "planks", "down": "iron"})] + rails, tex("platform_planks"))
     state("elevator_platform", {"variants": {"": {"model": ref("elevator_platform")}}})
     item("elevator_platform", ref("elevator_platform"))
 
-    model("bulkhead_hatch", {"parent": "minecraft:block/cube_bottom_top", "textures": {
-        "top": tex("bulkhead_hatch"), "side": tex("winch_iron"), "bottom": tex("winch_iron")}})
+    # A full block, flush with the ground, with a raised rim, two hinges and a hand wheel on top.
+    body = box(0, 0, 0, 16, 16, 16, "iron", {"up": "lid"})
+    top = [box(0, 16, 0, 16, 17, 2, "trim"), box(0, 16, 14, 16, 17, 16, "trim"), box(0, 16, 2, 2, 17, 14, "trim"),
+           box(14, 16, 2, 16, 17, 14, "trim"), box(3, 16, 1, 6, 18, 3, "iron"), box(10, 16, 1, 13, 18, 3, "iron"),
+           box(7, 16, 7, 9, 18, 9, "iron"), box(4, 18, 4, 12, 19, 5, "wheel"), box(4, 18, 11, 12, 19, 12, "wheel"),
+           box(4, 18, 5, 5, 19, 11, "wheel"), box(11, 18, 5, 12, 19, 11, "wheel"), box(5, 18, 7, 11, 19, 9, "wheel")]
+    custom("bulkhead_hatch", {"lid": tex("bulkhead_hatch"), "iron": tex("winch_iron"), "trim": tex("caution_stripes"),
+                              "wheel": tex("winch_drum")}, [body] + top, tex("winch_iron"))
     state("bulkhead_hatch", {"variants": {"": {"model": ref("bulkhead_hatch")}}})
     item("bulkhead_hatch", ref("bulkhead_hatch"))
 
