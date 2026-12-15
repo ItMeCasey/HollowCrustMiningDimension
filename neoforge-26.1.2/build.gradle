@@ -106,3 +106,6 @@ repositories {
 dependencies {
     implementation 'com.itmecasey:barelycore:26.1.2-neoforge-2026.12.3'
 }
+
+// A version's own data files win over common's.
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

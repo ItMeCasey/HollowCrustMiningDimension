@@ -33,6 +33,12 @@ Spend: none
 - [x] ModJS global, run from a test script (w:4)
 - [x] KubeJS helper and datapack JSON; no KubeJS build for 26.3 to try it on (w:2)
 
+## Other versions
+- [x] 26.2 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:3)
+- [x] 26.1.2 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:3)
+- [ ] 1.21.1 NeoForge and Forge (w:4)
+- [ ] 1.20.1 NeoForge and Forge (w:4)
+
 ## Other loaders
 - [x] Hook the gameplay into Forge 26.3 and check it: 40-check server self test and 25-check client play test pass (w:4)
 - [ ] Viewer, SMWTI and Jade plugins on Forge 26.3 (w:3)

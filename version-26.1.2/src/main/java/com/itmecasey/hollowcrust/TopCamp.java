@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.SpeleothemThickness;
+import net.minecraft.world.level.block.state.properties.DripstoneThickness;
 
 /**
  * Top Camp, the arrival cavern around the Maw (the shaft itself comes from world generation). Built once, block by block,
@@ -261,8 +261,8 @@ public final class TopCamp {
                 return;
             }
             int left = length - 1 - i;
-            SpeleothemThickness thickness = left == 0 ? SpeleothemThickness.TIP : left == 1 ? SpeleothemThickness.FRUSTUM
-                    : i == 0 ? SpeleothemThickness.BASE : SpeleothemThickness.MIDDLE;
+            DripstoneThickness thickness = left == 0 ? DripstoneThickness.TIP : left == 1 ? DripstoneThickness.FRUSTUM
+                    : i == 0 ? DripstoneThickness.BASE : DripstoneThickness.MIDDLE;
             set(x, at, z, Blocks.POINTED_DRIPSTONE.defaultBlockState().setValue(PointedDripstoneBlock.TIP_DIRECTION, tip)
                     .setValue(PointedDripstoneBlock.THICKNESS, thickness));
         }

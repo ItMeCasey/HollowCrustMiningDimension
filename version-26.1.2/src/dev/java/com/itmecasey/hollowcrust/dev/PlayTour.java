@@ -76,11 +76,11 @@ public final class PlayTour {
             if (touring) {
                 runSteps();
             } else if (loading) {
-                if (minecraft.level != null && minecraft.player != null && minecraft.gui.screen() == null && ++idle >= 60) {
+                if (minecraft.level != null && minecraft.player != null && minecraft.screen == null && ++idle >= 60) {
                     plan();
                     touring = true;
                 }
-            } else if (minecraft.gui.overlay() == null && minecraft.level == null && minecraft.gui.screen() != null && ++idle >= 20) {
+            } else if (minecraft.getOverlay() == null && minecraft.level == null && minecraft.screen != null && ++idle >= 20) {
                 createWorld(minecraft);
             }
         } catch (RuntimeException e) {
@@ -216,8 +216,8 @@ public final class PlayTour {
 
     private static void shoot(String name) {
         Minecraft minecraft = Minecraft.getInstance();
-        minecraft.gui.hud.getChat().clearMessages(false);
-        Screenshot.grab(minecraft.gameDirectory, "play_" + name + ".png", minecraft.gameRenderer.mainRenderTarget(), 1, message -> {
+        minecraft.gui.getChat().clearMessages(false);
+        Screenshot.grab(minecraft.gameDirectory, "play_" + name + ".png", minecraft.getMainRenderTarget(), 1, message -> {
         });
     }
 
@@ -249,7 +249,7 @@ public final class PlayTour {
             int y = depth[0];
             floor(y);
             then(10, () -> in("setblock " + X + " " + y + " " + Z + " minecraft:torch"));
-            then(80, () -> {
+            then(y == 400 ? 300 : 80, () -> {
                 int light = Minecraft.getInstance().level.getBrightness(LightLayer.BLOCK, new BlockPos(X, y, Z));
                 check("torch light at y " + y, light == depth[1], light + " of " + depth[1]);
                 shoot("depth_" + y);

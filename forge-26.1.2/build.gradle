@@ -109,3 +109,6 @@ if (project.hasProperty('devTools')) {
     sourceSets.main.resources.srcDir '../version-26.1.2/src/dev/resources'
 }
 
+
+// A version's own data files win over common's.
+tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }

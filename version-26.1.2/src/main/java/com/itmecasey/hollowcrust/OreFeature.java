@@ -1,27 +1,29 @@
 package com.itmecasey.hollowcrust;
 
 import com.itmecasey.hollowcrust.rules.OreDef;
-import com.mojang.serialization.MapCodec;
 import java.util.TreeMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /** Grows every datapack ore's veins in a chunk, each only inside the rock of its stratum. */
-public record OreFeature() implements Feature {
-    public static final MapCodec<OreFeature> CODEC = MapCodec.unit(new OreFeature());
+public final class OreFeature extends Feature<NoneFeatureConfiguration> {
+    public static final OreFeature INSTANCE = new OreFeature();
 
-    @Override
-    public MapCodec<OreFeature> codec() {
-        return CODEC;
+    private OreFeature() {
+        super(NoneFeatureConfiguration.CODEC);
     }
 
     @Override
-    public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel level = context.level();
+        RandomSource random = context.random();
+        BlockPos origin = context.origin();
         int baseX = origin.getX() & ~15;
         int baseZ = origin.getZ() & ~15;
         boolean any = false;

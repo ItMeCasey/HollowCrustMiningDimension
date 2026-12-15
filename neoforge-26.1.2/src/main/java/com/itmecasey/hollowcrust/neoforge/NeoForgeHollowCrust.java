@@ -74,7 +74,8 @@ public final class NeoForgeHollowCrust {
 
     private static void register(RegisterEvent event) {
         event.register(Registries.SOUND_EVENT, helper -> ModContent.registerSounds((name, v) -> helper.register(Ids.id(name), v)));
-        event.register(Registries.FEATURE_TYPE, helper -> helper.register(Ids.id("datapack_ores"), OreFeature.CODEC));
+        event.register(Registries.FEATURE, helper -> helper.register(Ids.id("datapack_ores"), OreFeature.INSTANCE));
+        event.register(Registries.FEATURE, helper -> helper.register(Ids.id("maw"), com.itmecasey.hollowcrust.MawFeature.INSTANCE));
         event.register(Registries.BLOCK, helper -> ModContent.registerBlocks((name, v) -> helper.register(Ids.id(name), v)));
         event.register(Registries.ITEM, helper -> ModContent.registerItems((name, v) -> helper.register(Ids.id(name), v)));
         event.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(Ids.id("main"), ModContent.creativeTab()));

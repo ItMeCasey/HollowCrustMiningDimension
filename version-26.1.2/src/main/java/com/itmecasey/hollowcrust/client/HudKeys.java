@@ -11,7 +11,7 @@ public final class HudKeys {
     /** Holds the key category so the client-only classes load only when the key is made, never on a server. */
     private static final class Holder {
         static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Ids.id("keys"));
-        static final KeyMapping EDIT = new KeyMapping("key.hollowcrust.hud", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, CATEGORY);
+        static final KeyMapping EDIT = new KeyMapping("key.hollowcrust.hud", InputConstants.Type.KEYSYM, InputConstants.KEY_H, CATEGORY);
     }
 
     private HudKeys() {
@@ -24,8 +24,8 @@ public final class HudKeys {
     public static void tick() {
         Minecraft game = Minecraft.getInstance();
         while (Holder.EDIT.consumeClick()) {
-            if (game.player != null && game.gui.screen() == null) {
-                game.gui.setScreen(new HudEditScreen());
+            if (game.player != null && game.screen == null) {
+                game.setScreen(new HudEditScreen());
             }
         }
     }

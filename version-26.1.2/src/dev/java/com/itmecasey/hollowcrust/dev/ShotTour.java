@@ -67,11 +67,11 @@ public final class ShotTour {
             if (touring) {
                 runSteps();
             } else if (loading) {
-                if (minecraft.level != null && minecraft.player != null && minecraft.gui.screen() == null && ++idle >= 60) {
+                if (minecraft.level != null && minecraft.player != null && minecraft.screen == null && ++idle >= 60) {
                     plan(minecraft.level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0));
                     touring = true;
                 }
-            } else if (minecraft.gui.overlay() == null && minecraft.level == null && minecraft.gui.screen() != null && ++idle >= 20) {
+            } else if (minecraft.getOverlay() == null && minecraft.level == null && minecraft.screen != null && ++idle >= 20) {
                 createWorld(minecraft);
             }
         } catch (RuntimeException e) {
@@ -153,8 +153,8 @@ public final class ShotTour {
     private static void shoot(String name, int settle) {
         then(settle, () -> {
             Minecraft minecraft = Minecraft.getInstance();
-            minecraft.gui.hud.getChat().clearMessages(false);
-            Screenshot.grab(minecraft.gameDirectory, "hollow_" + name + ".png", minecraft.gameRenderer.mainRenderTarget(), 1,
+            minecraft.gui.getChat().clearMessages(false);
+            Screenshot.grab(minecraft.gameDirectory, "hollow_" + name + ".png", minecraft.getMainRenderTarget(), 1,
                     message -> LOGGER.info("HOLLOWCRUST-SHOTS saved {}", name));
         });
     }
@@ -166,9 +166,7 @@ public final class ShotTour {
 
     private static void hud(boolean shown) {
         Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.gui.hud.isHidden() == shown) {
-            minecraft.gui.hud.toggle();
-        }
+        minecraft.options.hideGui = !shown;
     }
 
     private static ServerPlayer serverPlayer() {
@@ -256,10 +254,10 @@ public final class ShotTour {
             layout.y = 60;
         });
         shoot("hud_horizontal", 10);
-        then(2, () -> Minecraft.getInstance().gui.setScreen(new com.itmecasey.hollowcrust.client.HudEditScreen()));
+        then(2, () -> Minecraft.getInstance().setScreen(new com.itmecasey.hollowcrust.client.HudEditScreen()));
         shoot("hud_edit", 10);
         then(2, () -> {
-            Minecraft.getInstance().gui.setScreen(null);
+            Minecraft.getInstance().setScreen(null);
             com.itmecasey.hollowcrust.client.HudRender.layout().reset();
             com.itmecasey.hollowcrust.client.HudRender.saveLayout();
         });

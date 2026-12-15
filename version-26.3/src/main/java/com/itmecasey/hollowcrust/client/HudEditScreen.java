@@ -1,33 +1,35 @@
 package com.itmecasey.hollowcrust.client;
 
+import com.itmecasey.barelycore.api.client.Canvas;
+import com.itmecasey.barelycore.api.client.screen.CoreScreen;
 import com.itmecasey.barelycore.api.client.widget.GlyphButton;
 import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.hollowcrust.rules.HudLayout;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-/** Drag the gauges where you want them, turn them, put them back. The window shows made-up readings while you do it. */
-public final class HudEditScreen extends Screen {
+/**
+ * Drag the gauges where you want them, turn them, put them back. The window shows made-up readings while you do it. The
+ * panel with the buttons is a Barely Core screen, so it follows the player's theme and can be moved by its title.
+ */
+public final class HudEditScreen extends CoreScreen {
     private boolean dragging;
     private int grabX;
     private int grabY;
 
     public HudEditScreen() {
-        super(Component.translatable("gui.hollowcrust.hud"));
+        super(Component.translatable("gui.hollowcrust.hud"), 80, 40);
     }
 
     @Override
-    protected void init() {
-        int y = height - 28;
-        int x = width / 2 - 20;
+    protected void initWidgets() {
+        int x = panelLeft() + 8;
+        int y = panelTop() + 22;
         addRenderableWidget(GlyphButton.plain(x, y, 12, Glyph.SYNC, () -> !HudRender.layout().vertical, this::turn,
                 Component.translatable("gui.hollowcrust.hud.turn")));
-        addRenderableWidget(GlyphButton.plain(x + 14, y, 12, Glyph.ACTION_RESET, () -> false, this::reset,
+        addRenderableWidget(GlyphButton.plain(x + 16, y, 12, Glyph.ACTION_RESET, () -> false, this::reset,
                 Component.translatable("gui.hollowcrust.hud.reset")));
-        addRenderableWidget(GlyphButton.plain(x + 28, y, 12, Glyph.CHECK, () -> false, this::onClose,
-                Component.translatable("gui.hollowcrust.hud.done")));
     }
 
     private int[] size() {
@@ -53,8 +55,8 @@ public final class HudEditScreen extends Screen {
         keepOnScreen();
         HudLayout place = HudRender.layout();
         int[] size = size();
-        com.itmecasey.barelycore.api.client.Canvas.of(g).outline(place.x - 4, place.y - 4, size[0] + 8, size[1] + 8,
-                dragging ? 0xFFFFD060 : 0x80FFFFFF);
+        Canvas canvas = Canvas.of(g);
+        canvas.outline(place.x - 4, place.y - 4, size[0] + 8, size[1] + 8, dragging ? 0xFFFFD060 : 0x80FFFFFF);
         HudRender.draw(g, font, HudRender.sample(), place.x, place.y, place.vertical);
         super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
@@ -97,10 +99,5 @@ public final class HudEditScreen extends Screen {
     public void onClose() {
         HudRender.saveLayout();
         super.onClose();
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
     }
 }

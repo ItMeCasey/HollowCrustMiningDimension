@@ -28,10 +28,12 @@ public final class HudRender {
     private static final int TRACK = 6;
     private static final int HEADER = 20;
     private static final int GAP = 6;
-    private static final int TEXT = 0xFFE8E2D6;
-    private static final int MUTED = 0xFFB8B0A0;
-    private static final int TRACK_BACK = 0x90141018;
     private static final int DANGER = 0xFFE04838;
+
+    /** Light text and a dark track: the window sits over the world, not on a panel, so it does not take the panel theme. */
+    private static final int text = 0xFFE8E2D6;
+    private static final int muted = 0xFFB8B0A0;
+    private static final int trackBack = 0x90141018;
 
     private static HudLayout layout;
 
@@ -66,8 +68,8 @@ public final class HudRender {
     public static void extract(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft game = Minecraft.getInstance();
         LocalPlayer player = game.player;
-        if (player == null || game.level == null || game.gui.hud.isHidden() || player.isSpectator()
-                || game.gui.screen() instanceof HudEditScreen) {
+        if (player == null || game.level == null || game.options.hideGui || player.isSpectator()
+                || game.screen instanceof HudEditScreen) {
             return;
         }
         boolean below = game.level.dimension().equals(Cage.DIMENSION);
@@ -117,8 +119,8 @@ public final class HudRender {
             }
         }
         int textX = d.layerShown ? x + HEADER : x;
-        g.text(font, name(d), textX, y, TEXT, true);
-        g.text(font, height(d), textX, y + (d.layerShown ? 10 : 0), TEXT, true);
+        g.text(font, name(d), textX, y, text, true);
+        g.text(font, height(d), textX, y + (d.layerShown ? 10 : 0), text, true);
         if (!d.layerShown) {
             return;
         }
@@ -163,9 +165,9 @@ public final class HudRender {
     /** The depth scale: the layers as colored bands, the player's height as a gold mark. */
     private static void scale(GuiGraphicsExtractor g, int x, int y, boolean vertical, double height) {
         if (vertical) {
-            g.fill(x - 1, y - 1, x + TRACK + 1, y + SCALE + 1, TRACK_BACK);
+            g.fill(x - 1, y - 1, x + TRACK + 1, y + SCALE + 1, trackBack);
         } else {
-            g.fill(x - 1, y - 1, x + SCALE + 1, y + TRACK + 1, TRACK_BACK);
+            g.fill(x - 1, y - 1, x + SCALE + 1, y + TRACK + 1, trackBack);
         }
         for (int p = 0; p < SCALE; p++) {
             double at = Depth.TOP - (p + 0.5) / SCALE * (Depth.TOP - Depth.BOTTOM);
@@ -193,7 +195,7 @@ public final class HudRender {
         canvas.glyph(Glyph.named(glyph), mid - Glyph.SIZE / 2, y, blink ? 0xFFFF6A5A : danger ? DANGER : color);
         int track = SCALE - 10 - 14;
         int top = y + 11;
-        g.fill(mid - 4, top - 1, mid + 4, top + track + 1, TRACK_BACK);
+        g.fill(mid - 4, top - 1, mid + 4, top + track + 1, trackBack);
         int filled = (int) (track * Math.max(0, Math.min(Vitals.FULL, value)) / Vitals.FULL);
         g.fill(mid - 3, top + track - filled, mid + 3, top + track, danger ? DANGER : color);
         supply(g, font, canvas, mid, y + SCALE - 9, seconds);
@@ -205,7 +207,7 @@ public final class HudRender {
             boolean danger, int color, int seconds) {
         boolean blink = danger && System.currentTimeMillis() / 400 % 2 == 0;
         canvas.glyph(Glyph.named(glyph), x, y, blink ? 0xFFFF6A5A : danger ? DANGER : color);
-        g.fill(x + 11, y + 1, x + 11 + 58, y + 7, TRACK_BACK);
+        g.fill(x + 11, y + 1, x + 11 + 58, y + 7, trackBack);
         int filled = (int) (56 * Math.max(0, Math.min(Vitals.FULL, value)) / Vitals.FULL);
         g.fill(x + 12, y + 2, x + 12 + filled, y + 6, danger ? DANGER : color);
         if (seconds > 0) {
@@ -221,7 +223,7 @@ public final class HudRender {
         }
         String time = String.format("%d:%02d", seconds / 60, seconds % 60);
         int left = center - (Glyph.SIZE + 2 + font.width(time)) / 2;
-        canvas.glyph(Glyph.named("supply"), left, y, MUTED);
-        g.text(font, time, left + Glyph.SIZE + 2, y, MUTED, true);
+        canvas.glyph(Glyph.named("supply"), left, y, muted);
+        g.text(font, time, left + Glyph.SIZE + 2, y, muted, true);
     }
 }
