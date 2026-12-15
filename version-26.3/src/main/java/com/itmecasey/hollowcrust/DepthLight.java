@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Which lights dim with depth, and by how much. Datapacks change the list through the block tag. */
 public final class DepthLight {
-    public static final TagKey<Block> DIMS = TagKey.create(Registries.BLOCK, ModContent.id("dims_with_depth"));
+    public static final TagKey<Block> DIMS = TagKey.create(Registries.BLOCK, Ids.id("dims_with_depth"));
 
     private DepthLight() {
     }

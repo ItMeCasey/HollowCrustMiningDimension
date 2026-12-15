@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.resources.ResourceKey;
@@ -64,7 +63,7 @@ public final class Survival {
     }
 
     private static ResourceKey<DamageType> damage(String name) {
-        return ResourceKey.create(Registries.DAMAGE_TYPE, ModContent.id(name));
+        return ResourceKey.create(Registries.DAMAGE_TYPE, Ids.id(name));
     }
 
     public static void tick(ServerPlayer player) {
@@ -199,7 +198,8 @@ public final class Survival {
                 : Vitals.strain(v.heat) == 3 ? HEATSTROKE : null;
         if (cause != null) {
             ScriptEvents.post("hazard", Map.of("player", state.player, "cause", cause.identifier().getPath()));
-            state.player.hurtServer(level, level.damageSources().source(cause), 2.0F);
+            state.player.hurtServer(level, new net.minecraft.world.damagesource.DamageSource(
+                    level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getOrThrow(cause)), 2.0F);
         }
     }
 
@@ -249,7 +249,7 @@ public final class Survival {
                         gear.thermalSuit() ? v.coolant : 0, gear.abyssalSuit() ? v.cell : 0);
         if (!now.equals(state.sent)) {
             state.sent = now;
-            state.player.connection.send(new ClientboundCustomPayloadPacket(now));
+            Net.toClient(state.player, now);
         }
     }
 
@@ -258,7 +258,7 @@ public final class Survival {
     private static void breathe(State state, int stage) {
         if (stage != state.stage) {
             if (state.stage > 0) {
-                state.player.connection.send(new ClientboundStopSoundPacket(ModContent.id(BREATHS[state.stage - 1]), SoundSource.PLAYERS));
+                state.player.connection.send(new ClientboundStopSoundPacket(Ids.id(BREATHS[state.stage - 1]), SoundSource.PLAYERS));
             }
             state.stage = stage;
             state.nextBreath = state.ticks;

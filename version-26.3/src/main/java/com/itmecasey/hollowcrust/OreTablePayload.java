@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /** The server's ore rows, sent at join and after a reload. */
 public record OreTablePayload(List<OreTable.Row> rows) implements CustomPacketPayload {
-    public static final Type<OreTablePayload> TYPE = new Type<>(ModContent.id("ores"));
+    public static final Type<OreTablePayload> TYPE = new Type<>(Ids.id("ores"));
     public static final StreamCodec<FriendlyByteBuf, OreTablePayload> CODEC = StreamCodec.of((buf, p) -> {
         buf.writeVarInt(p.rows.size());
         for (OreTable.Row row : p.rows) {

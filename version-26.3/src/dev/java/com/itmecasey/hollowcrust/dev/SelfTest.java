@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust.dev;
 
+import com.itmecasey.hollowcrust.Ids;
 import com.itmecasey.hollowcrust.Cage;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
@@ -52,13 +53,13 @@ public final class SelfTest {
     private static void content(MinecraftServer server) {
         int family = Content.STRATA.stream().mapToInt(s -> Content.family(s).size()).sum();
         check("blocks registered", ModContent.blocks().keySet().stream().allMatch(n -> BuiltInRegistries.BLOCK
-                .containsKey(ModContent.id(n))), ModContent.blocks().size() + " blocks, " + family + " in families");
+                .containsKey(Ids.id(n))), ModContent.blocks().size() + " blocks, " + family + " in families");
         StringBuilder missing = new StringBuilder();
         for (String n : ModContent.blocks().keySet()) {
             if (!has("assets/hollowcrust/blockstates/" + n + ".json")) {
                 missing.append(" blockstate:").append(n);
             }
-            var loot = ResourceKey.create(Registries.LOOT_TABLE, ModContent.id("blocks/" + n));
+            var loot = ResourceKey.create(Registries.LOOT_TABLE, Ids.id("blocks/" + n));
             if (!n.equals("camp_hatch") && !n.equals("flare") && !n.equals("planted_charge") && !n.endsWith("_ore") && server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
                 missing.append(" loot:").append(n);
             }
@@ -77,7 +78,7 @@ public final class SelfTest {
     private static void hazards(MinecraftServer server) {
         var damage = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE);
         for (String cause : new String[] {"suffocation", "heatstroke", "crushed"}) {
-            check(cause + " damage type", damage.containsKey(ModContent.id(cause)), "");
+            check(cause + " damage type", damage.containsKey(Ids.id(cause)), "");
         }
         var torch = net.minecraft.world.level.block.Blocks.TORCH.defaultBlockState();
         check("torches are in the dimming tag", torch.is(com.itmecasey.hollowcrust.DepthLight.DIMS), "");
@@ -177,7 +178,7 @@ public final class SelfTest {
         int good = 0;
         for (String name : Content.SOUNDS) {
             String file = "/assets/hollowcrust/sounds/" + name.replace('.', '/') + ".ogg";
-            if (BuiltInRegistries.SOUND_EVENT.containsKey(ModContent.id(name)) && SelfTest.class.getResource(file) != null) {
+            if (BuiltInRegistries.SOUND_EVENT.containsKey(Ids.id(name)) && SelfTest.class.getResource(file) != null) {
                 good++;
             }
         }
@@ -220,7 +221,7 @@ public final class SelfTest {
     }
 
     private static void dimension(MinecraftServer server) {
-        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, ModContent.id("hollow_crust")));
+        ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, Ids.id("hollow_crust")));
         check("dimension exists", level != null, "");
         if (level == null) {
             return;

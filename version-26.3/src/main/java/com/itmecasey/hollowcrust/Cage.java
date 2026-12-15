@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.Block;
 
 /** The cage ride between a surface headframe and Top Camp: darkness, rattling chain, a depth count, then arrival. */
 public final class Cage {
-    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, ModContent.id("hollow_crust"));
+    public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, Ids.id("hollow_crust"));
     /** How long the ride lasts, in ticks. */
     public static final int RIDE = 100;
     private static final String RETURN = "hollowcrust.return|";

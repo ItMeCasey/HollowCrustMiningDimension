@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust.compat;
 
+import com.itmecasey.hollowcrust.Ids;
 import com.itmecasey.bei.api.BeiPlugin;
 import com.itmecasey.bei.api.CardPainter;
 import com.itmecasey.bei.api.CustomRecipe;
@@ -20,7 +21,7 @@ public class HollowCrustBeiPlugin implements IBeiPlugin {
 
     private static RecipeCategory category() {
         if (category == null) {
-            category = RecipeCategory.builder(ModContent.id("ore_layers"))
+            category = RecipeCategory.builder(Ids.id("ore_layers"))
                     .title(OreLayers.title())
                     .station(OreLayers.icon())
                     .size(OreLayers.WIDTH, OreLayers.HEIGHT)

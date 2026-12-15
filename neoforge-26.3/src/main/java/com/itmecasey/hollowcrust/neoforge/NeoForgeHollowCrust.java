@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust.neoforge;
 
+import com.itmecasey.hollowcrust.Ids;
 import com.itmecasey.hollowcrust.OreFeature;
 import com.itmecasey.hollowcrust.OreReload;
 import com.itmecasey.hollowcrust.OreTable;
@@ -51,7 +52,7 @@ public final class NeoForgeHollowCrust {
                 .playToClient(HudPayload.TYPE, HudPayload.CODEC, (payload, context) -> HudPayload.receive(payload))
                 .playToClient(OreTablePayload.TYPE, OreTablePayload.CODEC,
                         (payload, context) -> context.enqueueWork(() -> OreTable.receive(payload.rows()))));
-        NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> event.addListener(ModContent.id("ores"), new OreReload()));
+        NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> event.addListener(Ids.id("ores"), new OreReload()));
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> OreTable.resolve(event.getServer()));
         NeoForge.EVENT_BUS.addListener((OnDatapackSyncEvent event) -> {
             if (event.getPlayer() == null) {
@@ -60,7 +61,7 @@ public final class NeoForgeHollowCrust {
             event.getRelevantPlayers().forEach(player -> player.connection.send(new ClientboundCustomPayloadPacket(OreTablePayload.current())));
         });
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(ModContent.id("vitals"), HudRender::extract));
+            modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAboveAll(Ids.id("vitals"), HudRender::extract));
             modBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) -> event.register(com.itmecasey.hollowcrust.client.HudKeys.editKey()));
             NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> com.itmecasey.hollowcrust.client.HudKeys.tick());
             modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(List.of(new OreTint()),
@@ -72,11 +73,11 @@ public final class NeoForgeHollowCrust {
     }
 
     private static void register(RegisterEvent event) {
-        event.register(Registries.SOUND_EVENT, helper -> ModContent.registerSounds((name, v) -> helper.register(ModContent.id(name), v)));
-        event.register(Registries.FEATURE_TYPE, helper -> helper.register(ModContent.id("datapack_ores"), OreFeature.CODEC));
-        event.register(Registries.BLOCK, helper -> ModContent.registerBlocks((name, v) -> helper.register(ModContent.id(name), v)));
-        event.register(Registries.ITEM, helper -> ModContent.registerItems((name, v) -> helper.register(ModContent.id(name), v)));
-        event.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(ModContent.id("main"), ModContent.creativeTab()));
+        event.register(Registries.SOUND_EVENT, helper -> ModContent.registerSounds((name, v) -> helper.register(Ids.id(name), v)));
+        event.register(Registries.FEATURE_TYPE, helper -> helper.register(Ids.id("datapack_ores"), OreFeature.CODEC));
+        event.register(Registries.BLOCK, helper -> ModContent.registerBlocks((name, v) -> helper.register(Ids.id(name), v)));
+        event.register(Registries.ITEM, helper -> ModContent.registerItems((name, v) -> helper.register(Ids.id(name), v)));
+        event.register(Registries.CREATIVE_MODE_TAB, helper -> helper.register(Ids.id("main"), ModContent.creativeTab()));
     }
 
     /** The self test lives in src/dev and only exists in -PdevTools builds. */

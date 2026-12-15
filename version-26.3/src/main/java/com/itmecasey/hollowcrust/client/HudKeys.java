@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust.client;
 
+import com.itmecasey.hollowcrust.Ids;
 import com.itmecasey.hollowcrust.ModContent;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -9,7 +10,7 @@ import net.minecraft.client.Minecraft;
 public final class HudKeys {
     /** Holds the key category so the client-only classes load only when the key is made, never on a server. */
     private static final class Holder {
-        static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(ModContent.id("keys"));
+        static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Ids.id("keys"));
         static final KeyMapping EDIT = new KeyMapping("key.hollowcrust.hud", InputConstants.Type.KEYBOARD, InputConstants.KEY_H, CATEGORY);
     }
 

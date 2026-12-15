@@ -12,6 +12,13 @@ logoFile = "hollowcrust_logo.png"
 description = '''${mod_description}'''
 
 [[dependencies.${mod_id}]]
+modId = "barelycore"
+mandatory = true
+versionRange = "[2026.12.3,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
 modId = "forge"
 mandatory = true
 versionRange = "[64,)"

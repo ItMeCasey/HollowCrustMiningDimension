@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.TagKey;
@@ -97,8 +96,8 @@ public final class OreTable {
     private static void refresh() {
         if (running != null && running.isSameThread()) {
             resolve(running);
-            var packet = new ClientboundCustomPayloadPacket(OreTablePayload.current());
-            running.getPlayerList().getPlayers().forEach(player -> player.connection.send(packet));
+            var payload = OreTablePayload.current();
+            running.getPlayerList().getPlayers().forEach(player -> Net.toClient(player, payload));
         }
     }
 
@@ -157,8 +156,8 @@ public final class OreTable {
 
     /** Which ore has which slot in this world. */
     public static final class Slots extends SavedData {
-        static final SavedDataType<Slots> TYPE = new SavedDataType<>(ModContent.id("ore_slots"), Slots::new,
-                Codec.STRING.listOf().xmap(Slots::new, s -> s.ids));
+        static final SavedDataType<Slots> TYPE = new SavedDataType<>(Ids.id("ore_slots"), Slots::new,
+                Codec.STRING.listOf().xmap(Slots::new, s -> s.ids), null);
         private final List<String> ids;
 
         private Slots() {

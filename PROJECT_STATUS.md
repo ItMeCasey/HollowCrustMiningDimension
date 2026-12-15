@@ -6,7 +6,7 @@ Spend: none
 
 ## Foundation
 - [x] NeoForge 26.3 build, unit tests and headless self test (w:2)
-- [~] Forge 26.3 build: built and tested at the asset stage only (w:2)
+- [x] Forge 26.3 build (w:2)
 
 ## Assets
 - [x] Stone family textures, models, blockstates, loot, recipes, tags (w:4)
@@ -34,7 +34,8 @@ Spend: none
 - [x] KubeJS helper and datapack JSON; no KubeJS build for 26.3 to try it on (w:2)
 
 ## Other loaders
-- [ ] Hook the gameplay into Forge 26.3 and check it (w:4)
+- [x] Hook the gameplay into Forge 26.3 and check it: 40-check server self test and 25-check client play test pass (w:4)
+- [ ] Viewer, SMWTI and Jade plugins on Forge 26.3 (w:3)
 
 ## Release
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)

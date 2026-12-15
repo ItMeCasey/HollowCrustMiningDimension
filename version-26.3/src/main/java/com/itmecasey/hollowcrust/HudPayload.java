@@ -6,7 +6,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 /** The vitals the server sends for the screen: levels in percent, consumables in seconds. */
 public record HudPayload(int air, int heat, int pressure, int filter, int coolant, int cell) implements CustomPacketPayload {
-    public static final Type<HudPayload> TYPE = new Type<>(ModContent.id("vitals"));
+    public static final Type<HudPayload> TYPE = new Type<>(Ids.id("vitals"));
     public static final StreamCodec<FriendlyByteBuf, HudPayload> CODEC = StreamCodec.of((buf, p) -> {
         buf.writeVarInt(p.air);
         buf.writeVarInt(p.heat);
