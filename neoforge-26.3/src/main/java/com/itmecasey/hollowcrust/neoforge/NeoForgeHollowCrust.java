@@ -1,16 +1,25 @@
 package com.itmecasey.hollowcrust.neoforge;
 
+import com.itmecasey.hollowcrust.Air;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(Content.MODID)
 public final class NeoForgeHollowCrust {
     public NeoForgeHollowCrust(IEventBus modBus) {
         modBus.addListener(NeoForgeHollowCrust::register);
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                Air.tick(player);
+            }
+        });
         startDevTools();
     }
 

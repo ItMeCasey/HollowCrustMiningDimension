@@ -327,6 +327,7 @@ def language():
                         "cage.winch": "Winch runs", "cage.rattle": "Cage rattles", "cage.creak": "Cable creaks",
                         "cage.arrive": "Cage lands"}.items():
         lang[f"subtitles.{MOD}.{sound}"] = text
+    lang[f"death.attack.{MOD}.suffocation"] = "%1$s ran out of air"
     for name in blocks():
         lang[f"block.{MOD}.{name}"] = title(name)
     lang[f"item.{MOD}.anchor_rope"] = "Anchor Rope"
@@ -420,6 +421,18 @@ def recipes():
     craft("bulkhead_key", ["GG", "GI", " I"], {"G": "gold_ingot", "I": "iron_ingot"})
     craft("work_lamp", [" I ", "ITI", " I "], {"I": "iron_nugget", "T": "torch"}, 2)
     craft("warning_sign", ["IY", " I"], {"I": "iron_ingot", "Y": "yellow_dye"})
+
+    # Air: the mask, its filters and the tank.
+    def shapeless(file, result, ingredients, count=1):
+        write(out / f"{file}.json", {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": ingredients,
+                                     "result": {"count": count, "id": f"{MOD}:{result}"}})
+
+    craft("respirator_mask", ["LLL", "GIG", " L "], {"L": "leather", "G": "glass_pane", "I": "iron_ingot"})
+    craft("pressure_tank", [" N ", "I I", "III"], {"N": "iron_nugget", "I": "iron_ingot"})
+    shapeless("clean_filter", "clean_filter", ["minecraft:iron_nugget", "minecraft:charcoal", "minecraft:paper"], 2)
+    shapeless("clean_filter_from_clogged", "clean_filter", [f"{MOD}:clogged_filter", "minecraft:charcoal", "minecraft:paper"])
+    write(DATA / "damage_type" / "suffocation.json", {"message_id": f"{MOD}.suffocation", "scaling": "never", "exhaustion": 0.0})
+    write(RES / "data" / "minecraft" / "tags" / "damage_type" / "bypasses_armor.json", {"values": [f"{MOD}:suffocation"]})
 
 
 def tags():

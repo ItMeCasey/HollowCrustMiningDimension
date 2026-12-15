@@ -55,7 +55,7 @@ public final class ModContent {
         traversal();
         armor();
         for (String name : Content.TOOL_ITEMS) {
-            ITEMS.put(name, new Item(itemProps(name)));
+            ITEMS.put(name, name.equals("pressure_tank") ? new AirTankItem(itemProps(name)) : new Item(itemProps(name)));
         }
     }
 

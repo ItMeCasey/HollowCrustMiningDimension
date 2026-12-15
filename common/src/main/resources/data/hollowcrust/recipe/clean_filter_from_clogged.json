@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "hollowcrust:clogged_filter",
+    "minecraft:charcoal",
+    "minecraft:paper"
+  ],
+  "result": {
+    "count": 1,
+    "id": "hollowcrust:clean_filter"
+  }
+}

@@ -11,6 +11,7 @@
   "subtitles.hollowcrust.cage.rattle": "Cage rattles",
   "subtitles.hollowcrust.cage.creak": "Cable creaks",
   "subtitles.hollowcrust.cage.arrive": "Cage lands",
+  "death.attack.hollowcrust.suffocation": "%1$s ran out of air",
   "block.hollowcrust.fractured_limestone": "Fractured Limestone",
   "block.hollowcrust.cobbled_fractured_limestone": "Cobbled Fractured Limestone",
   "block.hollowcrust.cobbled_fractured_limestone_stairs": "Cobbled Fractured Limestone Stairs",

@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust.dev;
 
+import com.itmecasey.hollowcrust.Air;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
 import com.itmecasey.hollowcrust.TopCamp;
@@ -15,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
@@ -169,6 +171,17 @@ public final class ShotTour {
         }
     }
 
+    private static ServerPlayer serverPlayer() {
+        return server().getPlayerList().getPlayers().get(0);
+    }
+
+    private static void airReport(String when) {
+        server().execute(() -> {
+            Air.Supply supply = Air.supply(serverPlayer());
+            LOGGER.info("HOLLOWCRUST-SHOTS air {}: {} stage {} filter {}", when, supply.air, supply.stage(), supply.filter);
+        });
+    }
+
     private static void use(BlockPos pos) {
         Minecraft minecraft = Minecraft.getInstance();
         LOGGER.info("HOLLOWCRUST-SHOTS using {} holding {} gives {}", player().level().getBlockState(pos), player().getMainHandItem(),
@@ -221,6 +234,34 @@ public final class ShotTour {
         view("depth_core", crust, new Vec3(8.5, -440, 8.5), new Vec3(-8.5, -456, -8.5), 160);
 
         then(2, () -> command("effect clear @a"));
+        // Thin air: stand in the Basalt Cut in survival, first with nothing, then with the mask and filters.
+        then(2, () -> command("execute in " + crust + " run fill 2 99 2 6 99 6 minecraft:stone",
+                "execute in " + crust + " run fill 2 100 2 6 102 6 minecraft:air",
+                "execute in " + crust + " run tp @a 4.5 100 4.5", "gamemode survival @a", "clear @a",
+                "item replace entity @a weapon.mainhand with hollowcrust:pressure_tank"));
+        then(20, () -> server().execute(() -> Air.supply(serverPlayer()).air = 30));
+        then(2, () -> hud(true));
+        shoot("air_low", 50);
+        then(2, () -> airReport("low air"));
+        then(2, () -> Minecraft.getInstance().gameMode.useItem(player(), InteractionHand.MAIN_HAND));
+        then(10, () -> airReport("after the tank"));
+        then(2, () -> command("item replace entity @a armor.head with hollowcrust:respirator_mask",
+                "give @a hollowcrust:clean_filter 2"));
+        then(100, () -> airReport("with mask and filters"));
+        shoot("air_mask", 2);
+        then(2, () -> server().execute(() -> {
+            var inventory = serverPlayer().getInventory();
+            int clean = 0;
+            int clogged = 0;
+            for (int i = 0; i < inventory.getContainerSize(); i++) {
+                var stack = inventory.getItem(i);
+                clean += stack.getItem() == ModContent.items().get("clean_filter") ? stack.getCount() : 0;
+                clogged += stack.getItem() == ModContent.items().get("clogged_filter") ? stack.getCount() : 0;
+            }
+            LOGGER.info("HOLLOWCRUST-SHOTS filters: {} clean, {} clogged", clean, clogged);
+        }));
+        then(10, () -> command("gamemode creative @a"));
+
         // And back up with an empty hand.
         then(2, () -> {
             command("gamemode creative @a", "clear @a",

@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust.dev;
 
+import com.itmecasey.hollowcrust.Air;
 import com.itmecasey.hollowcrust.Cage;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
@@ -25,6 +26,7 @@ public final class SelfTest {
             dimension(server);
             camp(server);
             sounds();
+            air(server);
         } catch (Exception e) {
             check("no exception", false, e.toString());
             e.printStackTrace();
@@ -66,6 +68,27 @@ public final class SelfTest {
         long recipes = server.getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().identifier().getNamespace().equals(Content.MODID)).count();
         check("recipes loaded", recipes >= 100, recipes + " recipes");
+    }
+
+    private static void air(MinecraftServer server) {
+        Air.Supply bare = new Air.Supply();
+        for (int i = 0; i < Air.BREATH_SECONDS; i++) {
+            bare.second(true, false);
+        }
+        check("unprotected air runs out", bare.air == 0 && bare.stage() == 4, "air " + bare.air);
+        for (int i = 0; i < 10; i++) {
+            bare.second(false, false);
+        }
+        check("good air brings it back", bare.air == Air.FULL && bare.stage() == 0, "air " + bare.air);
+        Air.Supply masked = new Air.Supply();
+        masked.filter = Air.FILTER_SECONDS;
+        for (int i = 0; i < 100; i++) {
+            masked.second(true, true);
+        }
+        check("a filtered mask holds the air", masked.air == Air.FULL && masked.filter == Air.FILTER_SECONDS - 100,
+                "air " + masked.air + " filter " + masked.filter);
+        var damage = server.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE);
+        check("suffocation damage type", damage.containsKey(ModContent.id("suffocation")), "");
     }
 
     private static void sounds() {
