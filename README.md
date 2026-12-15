@@ -13,7 +13,7 @@ For Minecraft 26.3, 26.2, 26.1.2 and 1.21.1 on NeoForge and Forge, and 1.20.1 on
 - Screen gauges for depth, layer, air, heat and pressure, in one window with no background that shows only inside the dimension. Press H to move it by dragging, turn it between vertical and horizontal, or put it back.
 - Anchor ropes, a scaffolding tool, a winch lift, flares, explosive charges and a mining hammer.
 - Datapack ores that grow in every layer's rock.
-- Optional: BEI, JEI and REI ore pages, SMWTI and Jade info (BEI, JEI and REI on every build that has them; SMWTI on every build but 26.1.2, Jade on NeoForge), ModJS and KubeJS scripting.
+- Optional: BEI, JEI and REI ore pages, SMWTI and Jade info (BEI, JEI and REI on every build that has them; SMWTI on every build, Jade on NeoForge), ModJS and KubeJS scripting.
 
 ## Datapack ores
 
