@@ -33,7 +33,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 import net.minecraftforge.registries.RegisterEvent;
 
-/** The Forge and NeoForge 1.20.1 entry point: NeoForge's fork of Forge 47 keeps these packages, so one class serves both. */
+/** The Forge 1.20.1 entry point. */
 @Mod(Content.MODID)
 public final class ForgeHollowCrust {
     static SimpleChannel channel;

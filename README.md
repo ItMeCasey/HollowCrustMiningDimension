@@ -3,7 +3,7 @@
 A deep mining dimension of layered rock. Ride a mine cage down from a headframe into Top Camp, then work your way down through
 fractured limestone, columnar basalt, thermal gneiss, compressed slag and core obsidian.
 
-For Minecraft 26.3, 26.2, 26.1.2, 1.21.1 and 1.20.1 on NeoForge and Forge. Requires Barely Core. MIT licensed.
+For Minecraft 26.3, 26.2, 26.1.2 and 1.21.1 on NeoForge and Forge, and 1.20.1 on Forge. Requires Barely Core. MIT licensed.
 
 ## Features
 

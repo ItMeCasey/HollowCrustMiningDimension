@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTS = {"neoforge-26.3": 8776, "forge-26.3": 8777, "neoforge-26.2": 8606, "forge-26.2": 8607, "neoforge-26.1.2": 8608,
-         "forge-26.1.2": 8609, "neoforge-1.21.1": 8610, "forge-1.21.1": 8611, "neoforge-1.20.1": 8612, "forge-1.20.1": 8613}
+         "forge-26.1.2": 8609, "neoforge-1.21.1": 8610, "forge-1.21.1": 8611, "forge-1.20.1": 8613}
 TIMEOUT = 1500
 BASH = os.environ.get("GIT_BASH", "C:/Program Files/Git/bin/bash.exe")
 # Real load problems: the loader could not load a mod, or an error names this mod. Netty and log4j probe lines about native
