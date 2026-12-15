@@ -424,6 +424,7 @@ def language():
     for tier, tool in enumerate(("Wooden", "Stone", "Iron", "Diamond")):
         lang[f"viewer.{MOD}.tool.{tier}"] = f"{tool} pickaxe"
     lang[f"info.{MOD}.cable"] = "Cable %s m"
+    lang[f"config.jade.plugin_{MOD}.block"] = "Hollow Crust"
     for name in blocks():
         lang[f"block.{MOD}.{name}"] = title(name)
     lang[f"item.{MOD}.anchor_rope"] = "Anchor Rope"

@@ -1,43 +1,44 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-14
-Summary: Assets, blocks and the Hollow Crust dimension are built for NeoForge and Forge 26.3; gameplay waits for Barely Core v2.
+Summary: The NeoForge 26.3 build is feature complete and tested in a client; Forge 26.3, Barely Core and release setup remain.
 Spend: none
 
 ## Foundation
-- [x] NeoForge and Forge 26.3 builds (w:2)
-- [x] Headless self test on both loaders (w:2)
+- [x] NeoForge 26.3 build, unit tests and headless self test (w:2)
+- [~] Forge 26.3 build: built and tested at the asset stage only (w:2)
 
 ## Assets
 - [x] Stone family textures, models, blockstates, loot, recipes, tags (w:4)
-- [x] Traversal blocks, items and worn armor art, seen in a world on NeoForge 26.3 (w:3)
-- [x] Ore mask and HUD textures (w:1)
+- [x] Traversal blocks, items, worn armor, ore mask and HUD art (w:3)
+- [x] Art polish: repainted built blocks and worn armor, machine models and mod logo (w:2)
+- [x] Cage ride and breathing sounds; not yet listened to in-game (w:2)
 
-## Dimension
-- [~] Dimension, strata, caverns and shafts; generation tested headless, not seen in a client (w:4)
+## Dimension (NeoForge 26.3)
+- [x] Dimension, strata, caverns, shafts and the Maw (w:4)
+- [x] Headframe cage ride to Top Camp and back (w:2)
+- [x] Top Camp arrival cavern with clutter and atmosphere (w:3)
 
-## Gameplay (waits for Barely Core v2)
-- [ ] Barely Core dependency and HUD (w:3)
-- [ ] Hazards, gear sets, consumables (w:5)
-- [ ] Anchor rope, scaffolding tool, winch lift (w:5)
-- [ ] Bulkhead portal (w:3)
-- [ ] Datapack ores with tinted masks (w:5)
+## Gameplay (NeoForge 26.3)
+- [x] Lights dim with depth (w:2)
+- [x] Screen gauges: depth, layer, air, heat, pressure and supplies (w:3)
+- [x] Thin air, heat and pressure; the four gear sets, consumables and recipes (w:5)
+- [x] Anchor rope, scaffolding tool, winch lift, flare gun, charge and hammer (w:5)
+- [x] Datapack ores with tinted masks (w:5)
 
-## Compatibility
-- [ ] BEI, JEI, REI, EMI (w:3)
-- [ ] SMWTI or Jade (w:2)
-- [ ] ModJS (w:4)
-- [ ] KubeJS (w:2)
+## Compatibility (NeoForge 26.3)
+- [~] BEI, JEI and REI Ore Layers page: compiled and loaded together; pages not opened in a client (w:3)
+- [x] EMI: no 26.3 build exists (w:1)
+- [~] SMWTI and Jade lines: loaded in a client; the lines not looked at (w:2)
+- [x] ModJS global, run from a test script (w:4)
+- [x] KubeJS helper and datapack JSON; no KubeJS build for 26.3 to try it on (w:2)
+
+## Other loaders
+- [ ] Hook the gameplay into Forge 26.3 and check it (w:4)
 
 ## Release
-- [x] Headframe cage ride to Top Camp and back, NeoForge 26.3 (w:2)
-- [x] Top Camp arrival cavern with clutter and atmosphere, NeoForge 26.3 (w:3)
-- [ ] Cage ride and Top Camp checked on Forge 26.3 (w:1)
-- [x] Art polish: repainted built blocks and worn armor, new machine models and mod logo (w:2)
-- [x] Cage ride sounds, NeoForge 26.3; not yet listened to in-game (w:2)
-- [x] Oxygen system on NeoForge 26.3: thin air below y 256, mask and filters, pressure tank, gauge, breathing (w:3)
-- [ ] Oxygen system hooked up on Forge 26.3 (w:1)
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)
+- [ ] Barely Core dependency, once Core 2 is published (w:2)
 - [ ] CI build and release workflows (w:2)
 - [ ] Branding and CurseForge page (w:2)
 - [ ] Wiki (w:3)

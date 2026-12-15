@@ -115,10 +115,12 @@ public final class SelfTest {
         check("a winch with no cable stays put", level.getBlockState(winch.below()).isAir(), "");
         level.setBlock(winch, block.defaultBlockState().setValue(com.itmecasey.hollowcrust.WinchBlock.SPOOLS, 1), 3);
         block.toggle(level, winch);
-        check("winch hangs its platform and starts", level.getBlockState(winch.below()).is(ModContent.blocks().get("elevator_platform"))
+        check("winch hangs its platform and starts", level.getBlockState(winch.below(3)).is(ModContent.blocks().get("elevator_platform"))
                 && level.getBlockState(winch).getValue(com.itmecasey.hollowcrust.WinchBlock.MOTION) == 1, "");
         level.removeBlock(winch, false);
-        level.removeBlock(winch.below(), false);
+        for (int i = 1; i <= 3; i++) {
+            level.removeBlock(winch.below(i), false);
+        }
     }
 
     private static void ores(MinecraftServer server) {

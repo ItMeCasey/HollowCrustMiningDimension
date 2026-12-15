@@ -83,7 +83,8 @@ public final class Survival {
             if (state.ticks % 20 == 0) {
                 second(state, below);
             }
-            if (state.ticks % 40 == 0) {
+            // As often as drowning, so regeneration does not simply heal it away.
+            if (state.ticks % 20 == 0) {
                 hurt(state, level);
                 if (!player.isAlive()) {
                     forget(state);
@@ -241,8 +242,11 @@ public final class Survival {
 
     private static void sync(State state, boolean safe) {
         Vitals v = state.vitals;
+        // A supply is only listed while the gear that uses it is worn.
+        Vitals.Gear gear = gear(state.player);
         HudPayload now = safe ? new HudPayload(100, 0, 0, 0, 0, 0)
-                : new HudPayload((int) Math.ceil(v.air), (int) v.heat, (int) v.pressure, v.filter, v.coolant, v.cell);
+                : new HudPayload((int) Math.ceil(v.air), (int) v.heat, (int) v.pressure, gear.filterHelmet() ? v.filter : 0,
+                        gear.thermalSuit() ? v.coolant : 0, gear.abyssalSuit() ? v.cell : 0);
         if (!now.equals(state.sent)) {
             state.sent = now;
             state.player.connection.send(new ClientboundCustomPayloadPacket(now));

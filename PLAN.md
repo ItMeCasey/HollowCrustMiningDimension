@@ -14,24 +14,16 @@ Mod id `hollowcrust`. Source design: `hollow_crust_mining_dimension_handoff/AGEN
 `python scripts/make_textures.py`, then `python scripts/make_data.py` (needs a built `neoforge-26.3` or a 26.3 jar as argument).
 
 ## Checks
-`python scripts/server_check.py all` (ports 8776, 8777).
+- Unit tests: `gradlew test` in `neoforge-26.3`.
+- Headless self test: `python scripts/server_check.py neoforge-26.3` (port 8776). Delete `neoforge-26.3/run/world` first.
+  With every optional mod: set `HOLLOWCRUST_GRADLE_ARGS=-Pviewers=smwti,jade,jei,rei,architectury,cloth,bei`, and put the
+  ModJS jar in `run/mods` for the scripting check.
+- In a client, through `launch-isolated.ps1`, `runClient -PdevTools`: `HOLLOWCRUST_PLAY=1` plays every feature and logs
+  `HOLLOWCRUST-CHECK PASS/FAIL`; `HOLLOWCRUST_SHOTS=1` rides the cage and photographs Top Camp.
 
-## Finishing NeoForge 26.3 (Casey, 2026-12-14, overnight: "complete this one loader and version completely with full tests")
-Gameplay is wired now. Barely Core v2 is not published, so there is no Core dependency yet; the HUD is drawn with NeoForge.
-Commit after each phase. Do not push, release or build other loaders without Casey.
-
-1. Light dims with depth: mixin on the block light engine, block tag `hollowcrust:dims_with_depth`.
-2. Screen HUD (art in `textures/gui/hud`): depth, layer badge, air, filter, heat, pressure, warnings; synced payload; replaces
-   the air boss bar.
-3. Hazards and gear: heat (gneiss; thermal suit and coolant packs), crushing pressure (below -256; abyssal suit and pressure
-   cells), surveyor headlamp and fall protection, armor stats, recipes for every item and gear piece.
-4. Tools: anchor rope (climbable, reels back), scaffolding tool, winch lift with cable and platform, flare gun and flares,
-   mining hammer, explosive charge.
-5. Datapack ores (`data/<ns>/hollow_crust/ores/*.json`): tinted mask per stratum, tool tier, hardness, yield, worldgen,
-   silently skipped when the drop is absent.
-6. Compatibility: recipe viewers (BEI, then JEI, REI, EMI where 26.3 has them), in-world info (SMWTI, Jade), ModJS first, then
-   KubeJS.
-7. Tests: unit tests, headless self test, client tour; wiki-free docs (README), PROJECT_STATUS.
+## State (2026-12-14)
+NeoForge 26.3 is feature complete. Forge 26.3 is not hooked up: its sources are shared but the loader class only registers
+content, and it has not been built since the asset stage. Barely Core 2 is not published, so there is no dependency on it yet.
 
 Stratum ranges: limestone 256 to 512, basalt 0 to 256, gneiss -256 to 0, slag and core obsidian -512 to -256 (mixed, obsidian
 dominant below -400).

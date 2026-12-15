@@ -26,6 +26,7 @@
   "viewer.hollowcrust.tool.2": "Iron pickaxe",
   "viewer.hollowcrust.tool.3": "Diamond pickaxe",
   "info.hollowcrust.cable": "Cable %s m",
+  "config.jade.plugin_hollowcrust.block": "Hollow Crust",
   "block.hollowcrust.fractured_limestone_ore": "Fractured Limestone Ore",
   "block.hollowcrust.columnar_basalt_ore": "Columnar Basalt Ore",
   "block.hollowcrust.thermal_gneiss_ore": "Thermal Gneiss Ore",

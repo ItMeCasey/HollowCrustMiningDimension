@@ -32,6 +32,8 @@ public final class WinchBlock extends Block {
     public static final IntegerProperty SPOOLS = IntegerProperty.create("spools", 0, 4);
     public static final IntegerProperty MOTION = IntegerProperty.create("motion", 0, 2);
     public static final int PER_SPOOL = 16;
+    /** How far under the winch the raised platform hangs, so a rider fits between them. */
+    public static final int HANG = 3;
     private static final int STILL = 0;
     private static final int DOWN = 1;
     private static final int UP = 2;
@@ -94,13 +96,18 @@ public final class WinchBlock extends Block {
         }
         BlockPos at = platformBelow(level, winch);
         if (at == null) {
-            if (!level.getBlockState(winch.below()).isAir()) {
-                return;
+            for (int i = 1; i <= HANG; i++) {
+                if (!level.getBlockState(winch.below(i)).isAir()) {
+                    return;
+                }
             }
-            level.setBlock(winch.below(), platform().defaultBlockState(), Block.UPDATE_ALL);
-            at = winch.below();
+            for (int i = 1; i < HANG; i++) {
+                level.setBlock(winch.below(i), cable().defaultBlockState(), Block.UPDATE_ALL);
+            }
+            at = winch.below(HANG);
+            level.setBlock(at, platform().defaultBlockState(), Block.UPDATE_ALL);
         }
-        int motion = at.equals(winch.below()) ? DOWN : UP;
+        int motion = at.getY() >= winch.getY() - HANG ? DOWN : UP;
         level.setBlock(winch, state.setValue(MOTION, motion), Block.UPDATE_ALL);
         level.playSound(null, winch, ModContent.sound("cage.winch"), SoundSource.BLOCKS, 0.8F, 1.0F);
         level.scheduleTick(winch, this, STEP_TICKS);
@@ -108,7 +115,7 @@ public final class WinchBlock extends Block {
 
     /** The platform hanging from this winch, at the end of its cable. */
     public static BlockPos platformBelow(Level level, BlockPos winch) {
-        for (int i = 1; i <= 4 * PER_SPOOL + 1; i++) {
+        for (int i = 1; i <= 4 * PER_SPOOL + HANG; i++) {
             BlockState state = level.getBlockState(winch.below(i));
             if (state.is(platform())) {
                 return winch.below(i);
@@ -140,7 +147,7 @@ public final class WinchBlock extends Block {
         if (motion == DOWN && (winch.getY() - to.getY() > length || !level.getBlockState(to).isAir() || level.isOutsideBuildHeight(to))) {
             return false;
         }
-        if (motion == UP && !level.getBlockState(to).is(cable())) {
+        if (motion == UP && (to.getY() > winch.getY() - HANG || !level.getBlockState(to).is(cable()))) {
             return false;
         }
         List<Entity> riders = level.getEntities((Entity) null, new AABB(at.getX(), at.getY(), at.getZ(), at.getX() + 1,
