@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust;
 
+import com.itmecasey.hollowcrust.script.ScriptEvents;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -155,6 +156,7 @@ public final class Cage {
         player.fallDistance = 0;
         player.removeEffect(MobEffects.BLINDNESS);
         sound(to, feet, ModContent.sound("cage.arrive"), 1.0F);
+        ScriptEvents.post(down ? "arrive" : "return", Map.of("player", player));
     }
 
     private static void sound(ServerLevel level, BlockPos pos, SoundEvent sound, float pitch) {

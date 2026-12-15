@@ -419,6 +419,11 @@ def language():
     lang[f"death.attack.{MOD}.crushed"] = "%1$s was crushed by the depths"
     for layer in ("fractured_limestone", "columnar_basalt", "thermal_gneiss", "compressed_slag", "core_obsidian"):
         lang[f"layer.{MOD}.{layer}"] = title(layer)
+    lang[f"viewer.{MOD}.ore_layers"] = "Ore Layers"
+    lang[f"viewer.{MOD}.depth"] = "%s: Y %s to %s"
+    for tier, tool in enumerate(("Wooden", "Stone", "Iron", "Diamond")):
+        lang[f"viewer.{MOD}.tool.{tier}"] = f"{tool} pickaxe"
+    lang[f"info.{MOD}.cable"] = "Cable %s m"
     for name in blocks():
         lang[f"block.{MOD}.{name}"] = title(name)
     lang[f"item.{MOD}.anchor_rope"] = "Anchor Rope"

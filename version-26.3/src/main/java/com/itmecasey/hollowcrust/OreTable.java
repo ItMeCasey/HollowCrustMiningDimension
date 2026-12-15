@@ -6,10 +6,14 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.Set;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.tags.TagKey;
@@ -25,7 +29,7 @@ public final class OreTable {
     public static final int SLOTS = 32;
 
     /** What both sides need to know about a slot. */
-    public record Row(int slot, String id, String name, int tint, int tier, float hardness) {
+    public record Row(int slot, String id, String name, int tint, int tier, float hardness, String drop, List<OreDef.Spawn> spawns) {
     }
 
     /** What the server also knows: the definition and the item it drops. */
@@ -67,11 +71,54 @@ public final class OreTable {
         loaded = List.copyOf(defs);
     }
 
+    private static final Map<String, OreDef> SCRIPTED = new LinkedHashMap<>();
+    private static final Set<String> REMOVED = new HashSet<>();
+    private static MinecraftServer running;
+
+    /** A script's ore; it replaces a datapack ore with the same id. */
+    public static synchronized void add(OreDef def) {
+        SCRIPTED.put(def.oreId(), def);
+        REMOVED.remove(def.oreId());
+        refresh();
+    }
+
+    public static synchronized void remove(String oreId) {
+        SCRIPTED.remove(oreId);
+        REMOVED.add(oreId);
+        refresh();
+    }
+
+    /** At a script reload: what the old scripts added or removed is forgotten. */
+    public static synchronized void clearScripted() {
+        SCRIPTED.clear();
+        REMOVED.clear();
+    }
+
+    private static void refresh() {
+        if (running != null && running.isSameThread()) {
+            resolve(running);
+            var packet = new ClientboundCustomPayloadPacket(OreTablePayload.current());
+            running.getPlayerList().getPlayers().forEach(player -> player.connection.send(packet));
+        }
+    }
+
+    /** At server stop. */
+    public static void stopped() {
+        running = null;
+    }
+
     /** Once tags are bound: matches definitions to items and slots. */
     public static void resolve(MinecraftServer server) {
+        running = server;
         Slots slots = server.overworld().getDataStorage().computeIfAbsent(Slots.TYPE);
         Map<Integer, Entry> found = new HashMap<>();
-        List<OreDef> sorted = new ArrayList<>(loaded);
+        Map<String, OreDef> all = new LinkedHashMap<>();
+        loaded.forEach(def -> all.put(def.oreId(), def));
+        synchronized (OreTable.class) {
+            all.putAll(SCRIPTED);
+            all.keySet().removeAll(REMOVED);
+        }
+        List<OreDef> sorted = new ArrayList<>(all.values());
         sorted.sort(Comparator.comparing(OreDef::oreId));
         for (OreDef def : sorted) {
             Item drop = drop(def);
@@ -83,7 +130,8 @@ public final class OreTable {
                 ModContent.LOGGER.warn("No room for ore {}: the world already knows {} ores", def.oreId(), SLOTS);
                 continue;
             }
-            Row row = new Row(slot, def.oreId(), def.displayName(), def.tint(), def.toolTier(), (float) def.hardnessBonus());
+            Row row = new Row(slot, def.oreId(), def.displayName(), def.tint(), def.toolTier(), (float) def.hardnessBonus(),
+                    BuiltInRegistries.ITEM.getKey(drop).toString(), def.spawns());
             found.put(slot, new Entry(row, def, drop));
         }
         entries = Map.copyOf(found);

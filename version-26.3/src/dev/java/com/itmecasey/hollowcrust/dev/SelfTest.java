@@ -28,6 +28,7 @@ public final class SelfTest {
             camp(server);
             sounds();
             ores(server);
+            scripting();
             traversal(server.overworld());
             hazards(server);
         } catch (Exception e) {
@@ -152,6 +153,22 @@ public final class SelfTest {
                 && stone.get(0).getItem() == net.minecraft.world.item.Items.RAW_IRON, wood + " " + stone);
         var item = OreBlock.stack(ore, iron.row().slot(), 0);
         check("ore items are named after their ore", item.getHoverName().getString().equals("Iron Ore"), item.getHoverName().getString());
+    }
+
+    private static void scripting() {
+        var api = com.itmecasey.hollowcrust.script.Bridges.API;
+        check("script reads", api.layer(-100).equals("thermal_gneiss") && api.lightAt(14, -400) == 7 && api.ores().contains("minecraft:iron"), "");
+        boolean added = api.addOre("{\"ore_id\":\"test:flint\",\"target_drop\":\"minecraft:flint\",\"spawns\":[{\"stratum\":\"columnar_basalt\"}]}");
+        check("a script adds an ore", added && api.ores().contains("test:flint"), api.ores().toString());
+        api.removeOre("test:flint");
+        check("a script removes an ore", !api.ores().contains("test:flint"), "");
+        check("a broken script ore is refused", !api.addOre("{}"), "");
+        var rows = new java.util.ArrayList<>(OreTable.rows());
+        var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        com.itmecasey.hollowcrust.OreTablePayload.CODEC.encode(buf, new com.itmecasey.hollowcrust.OreTablePayload(rows));
+        var back = com.itmecasey.hollowcrust.OreTablePayload.CODEC.decode(buf).rows();
+        check("ore table survives the wire", back.equals(rows), back.size() + " of " + rows.size());
+        check("viewer pages", com.itmecasey.hollowcrust.compat.OreLayers.pages().size() == rows.size(), "");
     }
 
     private static void sounds() {

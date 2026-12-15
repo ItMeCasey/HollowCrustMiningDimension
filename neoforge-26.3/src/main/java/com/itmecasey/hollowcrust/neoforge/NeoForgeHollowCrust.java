@@ -4,6 +4,9 @@ import com.itmecasey.hollowcrust.OreFeature;
 import com.itmecasey.hollowcrust.OreReload;
 import com.itmecasey.hollowcrust.OreTable;
 import com.itmecasey.hollowcrust.OreTablePayload;
+import com.itmecasey.hollowcrust.script.Bridges;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import com.itmecasey.hollowcrust.client.OreTint;
 import java.util.List;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
@@ -61,6 +64,8 @@ public final class NeoForgeHollowCrust {
             modBus.addListener((RegisterColorHandlersEvent.BlockTintSources event) -> event.register(List.of(new OreTint()),
                     Content.STRATA.stream().map(s -> ModContent.blocks().get(s + "_ore")).toArray(Block[]::new)));
         }
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> OreTable.stopped());
+        Bridges.install(FMLPaths.GAMEDIR.get());
         startDevTools();
     }
 

@@ -1,6 +1,7 @@
 package com.itmecasey.hollowcrust;
 
 import com.itmecasey.hollowcrust.rules.Depth;
+import com.itmecasey.hollowcrust.script.ScriptEvents;
 import com.itmecasey.hollowcrust.rules.Vitals;
 import java.util.HashMap;
 import java.util.List;
@@ -166,14 +167,17 @@ public final class Survival {
         boolean crushing = below && Depth.crushing(y);
         Vitals.Gear gear = gear(player);
         if (v.wantsFilter(thin, gear) && take(player, "clean_filter")) {
+            ScriptEvents.post("filter", Map.of("player", player));
             v.filter = Vitals.FILTER_SECONDS;
             give(player, "clogged_filter");
             send(player, "breathing.refill");
         }
         if (v.wantsCoolant(hot, gear) && take(player, "coolant_pack")) {
+            ScriptEvents.post("coolant", Map.of("player", player));
             v.coolant = Vitals.COOLANT_SECONDS;
         }
         if (v.wantsCell(crushing, gear) && take(player, "pressure_cell")) {
+            ScriptEvents.post("cell", Map.of("player", player));
             v.cell = Vitals.CELL_SECONDS;
         }
         v.second(thin, hot, crushing, gear);
@@ -193,6 +197,7 @@ public final class Survival {
         ResourceKey<DamageType> cause = v.air <= 0 ? SUFFOCATION : Vitals.strain(v.pressure) == 3 ? CRUSHED
                 : Vitals.strain(v.heat) == 3 ? HEATSTROKE : null;
         if (cause != null) {
+            ScriptEvents.post("hazard", Map.of("player", state.player, "cause", cause.identifier().getPath()));
             state.player.hurtServer(level, level.damageSources().source(cause), 2.0F);
         }
     }
