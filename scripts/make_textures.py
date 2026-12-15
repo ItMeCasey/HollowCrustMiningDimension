@@ -326,11 +326,11 @@ def hud_textures():
     h, w = a.shape[:2]
     scale = w / 2212  # boxes below were read from the sheet shown 2212 wide
     boxes = {
-        "depth_scale": (105, 135, 305, 1525), "hazard_dust": (370, 135, 640, 545), "hazard_heat": (370, 630, 615, 1040),
-        "hazard_pressure": (370, 1115, 615, 1525), "badge_fractured_limestone": (780, 135, 1175, 560),
+        "depth_scale": (105, 135, 305, 1525),
+        "badge_fractured_limestone": (780, 135, 1175, 560),
         "badge_columnar_basalt": (1245, 135, 1640, 565), "badge_thermal_gneiss": (780, 630, 1175, 1045),
         "badge_compressed_slag": (1245, 630, 1640, 1045), "badge_core_obsidian": (780, 1110, 1175, 1540),
-        "arrow_up": (1795, 135, 2075, 405), "arrow_down": (1795, 440, 2075, 710), "warning": (1835, 840, 2035, 1025),
+        "arrow_up": (1795, 135, 2075, 405), "arrow_down": (1795, 440, 2075, 710),
         "flare_glow": (1825, 1080, 2040, 1285), "pressure_dial": (1835, 1325, 2035, 1525),
     }
     for name, (x0, y0, x1, y1) in boxes.items():
@@ -354,7 +354,7 @@ def hud_textures():
         sub, m = cell[ys.min():ys.max() + 1, xs.min():xs.max() + 1], mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
         rgba = np.dstack([sub, m * 255]).astype(np.uint8)
         img = Image.fromarray(rgba, "RGBA")
-        longest = 128 if name == "depth_scale" else 48 if name.startswith(("hazard", "badge")) else 24
+        longest = 128 if name == "depth_scale" else 48 if name.startswith("badge") else 24
         f = longest / max(img.size)
         save(img.resize((max(1, round(img.width * f)), max(1, round(img.height * f))), Image.NEAREST), "gui", "hud", name)
 

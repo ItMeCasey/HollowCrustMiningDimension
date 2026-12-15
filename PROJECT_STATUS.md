@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-14
-Summary: The NeoForge 26.3 build is feature complete and tested in a client; Forge 26.3, Barely Core and release setup remain.
+Updated: 2026-12-15
+Summary: The NeoForge 26.3 build is feature complete, tested in a client and built on Barely Core 2026.12.3; Forge 26.3 and release setup remain.
 Spend: none
 
 ## Foundation
@@ -38,7 +38,7 @@ Spend: none
 
 ## Release
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)
-- [ ] Barely Core dependency, once Core 2 is published (w:2)
+- [x] Barely Core 2026.12.3 dependency and glyph HUD, NeoForge 26.3 (w:2)
 - [ ] CI build and release workflows (w:2)
 - [ ] Branding and CurseForge page (w:2)
 - [ ] Wiki (w:3)

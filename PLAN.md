@@ -23,7 +23,8 @@ Mod id `hollowcrust`. Source design: `hollow_crust_mining_dimension_handoff/AGEN
 
 ## State (2026-12-14)
 NeoForge 26.3 is feature complete. Forge 26.3 is not hooked up: its sources are shared but the loader class only registers
-content, and it has not been built since the asset stage. Barely Core 2 is not published, so there is no dependency on it yet.
+content, and it has not been built since the asset stage. The NeoForge build requires Barely Core 2026.12.3 (from the private Maven,
+needs `IMC_MAVEN_USER` and `IMC_MAVEN_PASSWORD`) and draws its HUD icons from Core's glyph atlas.
 
 Stratum ranges: limestone 256 to 512, basalt 0 to 256, gneiss -256 to 0, slag and core obsidian -512 to -256 (mixed, obsidian
 dominant below -400).

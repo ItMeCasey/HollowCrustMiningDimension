@@ -1,5 +1,7 @@
 package com.itmecasey.hollowcrust.client;
 
+import com.itmecasey.barelycore.api.client.Canvas;
+import com.itmecasey.barelycore.api.gui.Glyph;
 import com.itmecasey.hollowcrust.Cage;
 import com.itmecasey.hollowcrust.HudPayload;
 import com.itmecasey.hollowcrust.ModContent;
@@ -47,6 +49,7 @@ public final class HudRender {
 
         if (below) {
             g.fill(left, top - 2, left + 22, top + SCALE_HEIGHT + 2, PANEL);
+            Canvas.of(g).glyph(Glyph.named("depth"), left + 7, top - 12, TEXT);
             blit(g, "depth_scale", left + 3, top, 16, SCALE_HEIGHT);
             double down = Math.max(0, Math.min(1, (Depth.TOP - y) / (Depth.TOP - Depth.BOTTOM)));
             int at = top + (int) Math.round(down * SCALE_HEIGHT);
@@ -65,34 +68,44 @@ public final class HudRender {
 
         int row = top + 30;
         if (v.air() < 100 || below && Depth.thinAir(y)) {
-            row = bar(g, font, x, row, "hazard_dust", "Air", v.air(), v.air() < 35, 0xFF9FD8FF, "Filter", v.filter());
+            row = bar(g, font, x, row, Glyph.named("air"), "Air", v.air(), v.air() < 35, 0xFF9FD8FF, "Filter", v.filter());
         }
         if (v.heat() > 0 || below && Depth.hot(y)) {
-            row = bar(g, font, x, row, "hazard_heat", "Heat", v.heat(), v.heat() > 80, 0xFFFF8A3C, "Coolant", v.coolant());
+            row = bar(g, font, x, row, Glyph.named("heat"), "Heat", v.heat(), v.heat() > 80, 0xFFFF8A3C, "Coolant", v.coolant());
         }
         if (v.pressure() > 0 || below && Depth.crushing(y)) {
-            bar(g, font, x, row, "hazard_pressure", "Pressure", v.pressure(), v.pressure() > 80, 0xFFC08CFF, "Cell", v.cell());
+            bar(g, font, x, row, Glyph.named("pressure"), "Pressure", v.pressure(), v.pressure() > 80, 0xFFC08CFF, "Cell", v.cell());
         }
     }
 
-    private static int bar(GuiGraphicsExtractor g, Font font, int x, int y, String icon, String name, int value, boolean danger,
+    private static int bar(GuiGraphicsExtractor g, Font font, int x, int y, Glyph icon, String name, int value, boolean danger,
             int color, String supply, int seconds) {
         String label = name + " " + value + "%";
         String extra = seconds > 0 ? String.format("%s %d:%02d", supply, seconds / 60, seconds % 60) : "";
-        int width = Math.max(90, font.width(label) + (extra.isEmpty() ? 0 : font.width(extra) + 10));
+        int width = Math.max(90, font.width(label) + (extra.isEmpty() ? 0 : font.width(extra) + 20));
         g.fill(x, y, x + 24 + width, y + 22, PANEL);
-        blit(g, icon, x + 2, y + 2, 18, 18);
+        glyph(g, icon, x + 3, y + 3, color);
         g.text(font, label, x + 22, y + 3, danger ? 0xFFFF6A5A : TEXT, true);
         if (!extra.isEmpty()) {
+            Canvas.of(g).glyph(Glyph.named("supply"), x + 22 + width - font.width(extra) - 10, y + 3, 0xFFB8B0A0);
             g.text(font, extra, x + 22 + width - font.width(extra), y + 3, 0xFFB8B0A0, true);
         }
         g.fill(x + 22, y + 14, x + 22 + width, y + 18, 0xFF2A2430);
         g.fill(x + 22, y + 14, x + 22 + (int) (width * Math.max(0, Math.min(Vitals.FULL, value)) / Vitals.FULL), y + 18,
                 danger ? 0xFFE04838 : color);
         if (danger && System.currentTimeMillis() / 400 % 2 == 0) {
-            blit(g, "warning", x + 26 + width, y + 3, 18, 16);
+            glyph(g, Glyph.WARNING, x + 26 + width, y + 3, 0xFFFF6A5A);
         }
         return y + 26;
+    }
+
+    /** A Barely Core glyph drawn at twice its size, so it fills the 16 pixel icon slot. */
+    private static void glyph(GuiGraphicsExtractor g, Glyph glyph, int x, int y, int color) {
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(2.0F, 2.0F);
+        Canvas.of(g).glyph(glyph, 0, 0, color);
+        g.pose().popMatrix();
     }
 
     private static void blit(GuiGraphicsExtractor g, String name, int x, int y, int width, int height) {

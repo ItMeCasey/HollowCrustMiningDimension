@@ -29,6 +29,13 @@ config="hollowcrust.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="barelycore"
+    type="required"
+    versionRange="[2026.12.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="modjs"
     type="optional"
     versionRange="[0,)"
