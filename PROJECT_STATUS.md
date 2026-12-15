@@ -36,8 +36,8 @@ Spend: none
 ## Other versions
 - [x] 26.2 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:3)
 - [x] 26.1.2 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:3)
-- [ ] 1.21.1 NeoForge and Forge (w:4)
-- [ ] 1.20.1 NeoForge and Forge (w:4)
+- [ ] 1.21.1 NeoForge and Forge: about 100 compile errors on a first try (resource locations, item and block use results, armor and tool materials, saved data, tint, GUI names), so a real port (w:5)
+- [ ] 1.20.1 NeoForge and Forge, after 1.21.1 (w:5)
 
 ## Other loaders
 - [x] Hook the gameplay into Forge 26.3 and check it: 40-check server self test and 25-check client play test pass (w:4)
