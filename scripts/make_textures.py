@@ -383,6 +383,40 @@ def machine_textures():
     save(cable, "block", "winch_cable")
 
 
+def camp_textures():
+    lamp = Image.new("RGBA", (16, 16), (255, 206, 104, 255))
+    d = ImageDraw.Draw(lamp)
+    d.rectangle((4, 4, 11, 11), fill=(255, 236, 170, 255))
+    d.rectangle((6, 6, 9, 9), fill=(255, 252, 226, 255))
+    for x in (0, 5, 10, 15):
+        d.line((x, 0, x, 15), fill=(70, 62, 56, 255))
+    save(lamp, "block", "work_lamp")
+
+    side = Image.new("RGBA", (16, 16), (104, 108, 116, 255))
+    d = ImageDraw.Draw(side)
+    d.rectangle((4, 0, 11, 15), fill=(70, 74, 82, 255))
+    for x in (0, 12):
+        d.line((x, 0, x, 15), fill=(156, 160, 168, 255))
+        d.line((x + 3, 0, x + 3, 15), fill=(44, 46, 52, 255))
+        for y in (2, 7, 12):
+            rivet(d, x + 1, y, (40, 42, 46, 255), (190, 194, 200, 255))
+    save(side, "block", "steel_beam")
+    top = Image.new("RGBA", (16, 16), (44, 46, 52, 255))
+    d = ImageDraw.Draw(top)
+    for rect in ((1, 1, 14, 4), (6, 4, 9, 11), (1, 11, 14, 14)):
+        d.rectangle(rect, fill=(128, 132, 140, 255))
+    save(top, "block", "steel_beam_top")
+
+    # The sign plate shows columns 2..13 and rows 0..11 of this texture.
+    sign = Image.new("RGBA", (16, 16), (38, 34, 30, 255))
+    d = ImageDraw.Draw(sign)
+    d.rectangle((2, 0, 13, 11), fill=(232, 176, 40, 255))
+    d.rectangle((3, 1, 12, 10), outline=(38, 34, 30, 255))
+    d.rectangle((7, 3, 8, 6), fill=(38, 34, 30, 255))
+    d.rectangle((7, 8, 8, 9), fill=(38, 34, 30, 255))
+    save(sign, "block", "warning_sign")
+
+
 # ---- worn armor -----------------------------------------------------------------------------------------------------
 
 def faces(u, v, w, h, depth):
@@ -579,6 +613,7 @@ if __name__ == "__main__":
     ore_masks()
     item_textures()
     machine_textures()
+    camp_textures()
     for s in ARMOR_SETS:
         worn(s)
     hud_textures()

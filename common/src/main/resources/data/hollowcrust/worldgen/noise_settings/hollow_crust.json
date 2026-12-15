@@ -134,54 +134,126 @@
           "left": {
             "type": "minecraft:min",
             "left": {
-              "type": "minecraft:mul",
-              "left": 1.0,
-              "right": {
-                "type": "minecraft:add",
-                "left": 0.38,
-                "right": {
-                  "type": "minecraft:mul",
-                  "left": -1.0,
-                  "right": {
-                    "type": "minecraft:noise",
-                    "noise": "hollowcrust:caves",
-                    "xz_scale": 1.0,
-                    "y_scale": 1.6
-                  }
-                }
-              }
-            },
-            "right": {
               "type": "minecraft:min",
               "left": {
-                "type": "minecraft:add",
-                "left": {
-                  "type": "minecraft:abs",
-                  "input": {
-                    "type": "minecraft:noise",
-                    "noise": "hollowcrust:tunnels",
-                    "xz_scale": 1.0,
-                    "y_scale": 1.0
-                  }
-                },
-                "right": -0.04
-              },
-              "right": {
                 "type": "minecraft:mul",
                 "left": 1.0,
                 "right": {
                   "type": "minecraft:add",
-                  "left": 0.55,
+                  "left": 0.38,
                   "right": {
                     "type": "minecraft:mul",
                     "left": -1.0,
                     "right": {
                       "type": "minecraft:noise",
-                      "noise": "hollowcrust:shafts",
-                      "xz_scale": 1.6,
-                      "y_scale": 0.04
+                      "noise": "hollowcrust:caves",
+                      "xz_scale": 1.0,
+                      "y_scale": 1.6
                     }
                   }
+                }
+              },
+              "right": {
+                "type": "minecraft:min",
+                "left": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:abs",
+                    "input": {
+                      "type": "minecraft:noise",
+                      "noise": "hollowcrust:tunnels",
+                      "xz_scale": 1.0,
+                      "y_scale": 1.0
+                    }
+                  },
+                  "right": -0.04
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": 1.0,
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": 0.55,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": -1.0,
+                      "right": {
+                        "type": "minecraft:noise",
+                        "noise": "hollowcrust:shafts",
+                        "xz_scale": 1.6,
+                        "y_scale": 0.04
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": 0.5,
+              "right": {
+                "type": "minecraft:max",
+                "left": {
+                  "type": "minecraft:max",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:abs",
+                      "input": {
+                        "type": "minecraft:gradient",
+                        "axis": "x",
+                        "from_coordinate": -512,
+                        "from_value": -512.0,
+                        "to_coordinate": 512,
+                        "to_value": 512.0
+                      }
+                    },
+                    "right": -12.5
+                  },
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:abs",
+                      "input": {
+                        "type": "minecraft:gradient",
+                        "axis": "z",
+                        "from_coordinate": -512,
+                        "from_value": -512.0,
+                        "to_coordinate": 512,
+                        "to_value": 512.0
+                      }
+                    },
+                    "right": -12.5
+                  }
+                },
+                "right": {
+                  "type": "minecraft:add",
+                  "left": {
+                    "type": "minecraft:add",
+                    "left": {
+                      "type": "minecraft:abs",
+                      "input": {
+                        "type": "minecraft:gradient",
+                        "axis": "x",
+                        "from_coordinate": -512,
+                        "from_value": -512.0,
+                        "to_coordinate": 512,
+                        "to_value": 512.0
+                      }
+                    },
+                    "right": {
+                      "type": "minecraft:abs",
+                      "input": {
+                        "type": "minecraft:gradient",
+                        "axis": "z",
+                        "from_coordinate": -512,
+                        "from_value": -512.0,
+                        "to_coordinate": 512,
+                        "to_value": 512.0
+                      }
+                    }
+                  },
+                  "right": -17.5
                 }
               }
             }

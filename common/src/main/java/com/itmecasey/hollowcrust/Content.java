@@ -28,6 +28,12 @@ public final class Content {
             "clean_filter", "clogged_filter", "coolant_pack", "pressure_tank", "mining_hammer", "bulkhead_key", "depth_gauge",
             "explosive_charge");
 
+    /** Top Camp: feet height, the half width of the central shaft (the Maw) and of the cavern, and where the cage stands. */
+    public static final int CAMP_Y = 440;
+    public static final int MAW = 12;
+    public static final int CAMP = 30;
+    public static final int CAGE_Z = 22;
+
     private Content() {
     }
 

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowcrust:block/rope_coil"
+      },
+      {
+        "model": "hollowcrust:block/rope_coil",
+        "y": 90
+      },
+      {
+        "model": "hollowcrust:block/rope_coil",
+        "y": 180
+      },
+      {
+        "model": "hollowcrust:block/rope_coil",
+        "y": 270
+      }
+    ]
+  }
+}

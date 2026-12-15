@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowcrust:block/ore_crate"
+      },
+      {
+        "model": "hollowcrust:block/ore_crate",
+        "y": 90
+      },
+      {
+        "model": "hollowcrust:block/ore_crate",
+        "y": 180
+      },
+      {
+        "model": "hollowcrust:block/ore_crate",
+        "y": 270
+      }
+    ]
+  }
+}

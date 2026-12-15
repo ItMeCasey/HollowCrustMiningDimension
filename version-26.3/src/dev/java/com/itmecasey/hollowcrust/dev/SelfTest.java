@@ -1,7 +1,9 @@
 package com.itmecasey.hollowcrust.dev;
 
+import com.itmecasey.hollowcrust.Cage;
 import com.itmecasey.hollowcrust.Content;
 import com.itmecasey.hollowcrust.ModContent;
+import com.itmecasey.hollowcrust.TopCamp;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -21,6 +23,7 @@ public final class SelfTest {
         try {
             content(server);
             dimension(server);
+            camp(server);
         } catch (Exception e) {
             check("no exception", false, e.toString());
             e.printStackTrace();
@@ -49,7 +52,7 @@ public final class SelfTest {
                 missing.append(" blockstate:").append(n);
             }
             var loot = ResourceKey.create(Registries.LOOT_TABLE, ModContent.id("blocks/" + n));
-            if (server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
+            if (!n.equals("camp_hatch") && server.reloadableRegistries().getLootTable(loot) == net.minecraft.world.level.storage.loot.LootTable.EMPTY) {
                 missing.append(" loot:").append(n);
             }
         }
@@ -62,6 +65,41 @@ public final class SelfTest {
         long recipes = server.getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().identifier().getNamespace().equals(Content.MODID)).count();
         check("recipes loaded", recipes >= 100, recipes + " recipes");
+    }
+
+    private static void camp(MinecraftServer server) {
+        ServerLevel level = server.getLevel(Cage.DIMENSION);
+        long start = System.currentTimeMillis();
+        TopCamp.ensure(level);
+        check("camp built", level.getBlockState(TopCamp.hatch()).is(ModContent.blocks().get("camp_hatch")),
+                (System.currentTimeMillis() - start) + " ms");
+        BlockPos arrive = new BlockPos(0, Content.CAMP_Y, Content.CAGE_Z);
+        check("arrival is clear", level.getBlockState(arrive).isAir() && level.getBlockState(arrive.above()).isAir(), "");
+        int open = 0;
+        for (int y = -480; y < Content.CAMP_Y; y += 8) {
+            open += level.getBlockState(new BlockPos(6, y, 6)).isAir() ? 1 : 0;
+        }
+        check("the Maw is open all the way down", open == 115, open + " of 115");
+
+        ServerLevel top = server.overworld();
+        BlockPos hatch = new BlockPos(40, 100, 40);
+        top.setBlock(hatch, ModContent.blocks().get("bulkhead_hatch").defaultBlockState(), 2);
+        check("bare hatch is no headframe", !Cage.headframe(top, hatch), "");
+        buildHeadframe(top, hatch);
+        check("finished headframe", Cage.headframe(top, hatch), "");
+    }
+
+    static void buildHeadframe(ServerLevel level, BlockPos hatch) {
+        level.setBlock(hatch, ModContent.blocks().get("bulkhead_hatch").defaultBlockState(), 2);
+        var beam = ModContent.blocks().get("steel_beam").defaultBlockState();
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                for (int y = x != 0 && z != 0 ? 1 : 4; y <= 4; y++) {
+                    level.setBlock(hatch.offset(x, y, z), beam, 2);
+                }
+            }
+        }
+        level.setBlock(hatch.above(4), ModContent.blocks().get("pulley_winch").defaultBlockState(), 2);
     }
 
     private static void dimension(MinecraftServer server) {

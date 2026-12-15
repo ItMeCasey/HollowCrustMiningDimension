@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Every block and item the mod adds, built once and handed to the loader's registry event. Gameplay (gear effects, hazards,
@@ -93,6 +94,13 @@ public final class ModContent {
         return stone(name, MapColor.METAL, 3.0F).sound(SoundType.METAL);
     }
 
+    /** Camp litter: small props that can be walked through, and crates and drums that cannot. */
+    private static void clutter(String name, VoxelShape shape, SoundType sound, boolean solid) {
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id(name)))
+                .mapColor(MapColor.WOOD).strength(solid ? 1.5F : 0.2F).sound(sound).noOcclusion();
+        cube(name, new ShapeBlock(shape, solid ? props : props.noCollision()));
+    }
+
     private static void traversal() {
         Block rope = new ShapeBlock(Block.box(6, 0, 6, 10, 16, 10), BlockBehaviour.Properties.of()
                 .setId(ResourceKey.create(Registries.BLOCK, id("anchor_rope"))).mapColor(MapColor.WOOD).strength(0.4F)
@@ -103,7 +111,20 @@ public final class ModContent {
         cube("scaffold_grate", new ShapeBlock(Block.box(0, 0, 0, 16, 16, 16), metal("scaffold_grate").noOcclusion()));
         cube("pulley_winch", new ShapeBlock(Block.box(1, 0, 2, 15, 13, 14), metal("pulley_winch").noOcclusion()));
         cube("elevator_platform", new ShapeBlock(Block.box(0, 0, 0, 16, 4, 16), metal("elevator_platform").noOcclusion()));
-        cube("bulkhead_hatch", new Block(metal("bulkhead_hatch")));
+        cube("bulkhead_hatch", new HatchBlock(metal("bulkhead_hatch")));
+        // The hatch of Top Camp's cage. It cannot be broken: it is the way home, and it marks the camp as built.
+        BLOCKS.put("camp_hatch", new HatchBlock(metal("camp_hatch").strength(-1.0F, 3600000.0F).noLootTable()));
+        cube("work_lamp", new ShapeBlock(Block.box(4, 0, 4, 12, 14, 12), metal("work_lamp").noOcclusion().lightLevel(s -> 15)));
+        cube("steel_beam", new RotatedPillarBlock(metal("steel_beam")));
+        clutter("loose_rubble", Block.box(1, 0, 1, 15, 7, 15), SoundType.STONE, false);
+        clutter("pebbles", Block.box(1, 0, 1, 15, 3, 15), SoundType.GRAVEL, false);
+        clutter("broken_planks", Block.box(0, 0, 0, 16, 3, 16), SoundType.WOOD, false);
+        clutter("loose_tools", Block.box(1, 0, 1, 15, 3, 15), SoundType.METAL, false);
+        clutter("rope_coil", Block.box(2, 0, 2, 14, 5, 14), SoundType.WOOL, false);
+        clutter("supply_crate", Block.box(2, 0, 2, 14, 11, 14), SoundType.WOOD, true);
+        clutter("cable_drum", Block.box(1, 0, 1, 15, 13, 15), SoundType.WOOD, true);
+        clutter("ore_crate", Block.box(1, 0, 2, 15, 12, 14), SoundType.WOOD, true);
+        cube("warning_sign", new ShapeBlock(Block.box(2, 0, 7, 14, 16, 9), metal("warning_sign").noOcclusion()));
     }
 
     private static void armor() {

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowcrust:block/cable_drum"
+      },
+      {
+        "model": "hollowcrust:block/cable_drum",
+        "y": 90
+      },
+      {
+        "model": "hollowcrust:block/cable_drum",
+        "y": 180
+      },
+      {
+        "model": "hollowcrust:block/cable_drum",
+        "y": 270
+      }
+    ]
+  }
+}

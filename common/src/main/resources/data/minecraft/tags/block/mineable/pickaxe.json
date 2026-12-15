@@ -109,6 +109,18 @@
     "hollowcrust:scaffold_grate",
     "hollowcrust:pulley_winch",
     "hollowcrust:elevator_platform",
-    "hollowcrust:bulkhead_hatch"
+    "hollowcrust:bulkhead_hatch",
+    "hollowcrust:work_lamp",
+    "hollowcrust:steel_beam",
+    "hollowcrust:warning_sign",
+    "hollowcrust:camp_hatch",
+    "hollowcrust:loose_rubble",
+    "hollowcrust:pebbles",
+    "hollowcrust:broken_planks",
+    "hollowcrust:loose_tools",
+    "hollowcrust:rope_coil",
+    "hollowcrust:supply_crate",
+    "hollowcrust:cable_drum",
+    "hollowcrust:ore_crate"
   ]
 }

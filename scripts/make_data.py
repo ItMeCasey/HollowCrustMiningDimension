@@ -32,7 +32,9 @@ ARMOR = {"surveyor": ["helmet", "harness", "trousers", "boots"], "respirator": [
 ARMOR_NAMES = {"surveyor": "Surveyor's", "respirator": "Basalt Respirator", "thermal": "Thermal Insulated", "abyssal": "Abyssal Exoskeleton"}
 TOOLS = ["flare_gun", "flare_shell", "cable_spool", "scaffolding_tool", "clean_filter", "clogged_filter", "coolant_pack",
          "pressure_tank", "mining_hammer", "bulkhead_key", "depth_gauge", "explosive_charge"]
-TRAVERSAL = ["anchor_rope", "winch_cable", "scaffold_grate", "pulley_winch", "elevator_platform", "bulkhead_hatch"]
+TRAVERSAL = ["anchor_rope", "winch_cable", "scaffold_grate", "pulley_winch", "elevator_platform", "bulkhead_hatch",
+             "work_lamp", "steel_beam", "warning_sign", "camp_hatch",
+             "loose_rubble", "pebbles", "broken_planks", "loose_tools", "rope_coil", "supply_crate", "cable_drum", "ore_crate"]
 
 
 def write(path, data):
@@ -180,6 +182,80 @@ def traversal_models():
     item("bulkhead_hatch", ref("bulkhead_hatch"))
 
 
+def camp_models():
+    custom("work_lamp", {"glass": tex("work_lamp"), "iron": tex("winch_iron")},
+           [box(4, 0, 4, 12, 2, 12, "iron"), box(5, 2, 5, 11, 10, 11, "glass"), box(4, 10, 4, 12, 12, 12, "iron"),
+            box(7, 12, 7, 9, 14, 9, "iron")], tex("work_lamp"))
+    state("work_lamp", {"variants": {"": {"model": ref("work_lamp")}}})
+    item("work_lamp", ref("work_lamp"))
+    pillar("steel_beam")
+    custom("warning_sign", {"sign": tex("warning_sign"), "iron": tex("winch_iron")},
+           [box(7, 0, 7, 9, 5, 9, "iron"), box(2, 4, 7, 14, 16, 9, "iron", {"north": "sign", "south": "sign"})],
+           tex("warning_sign"))
+    state("warning_sign", {"variants": {"": {"model": ref("warning_sign")}}})
+    item("warning_sign", ref("warning_sign"))
+    state("camp_hatch", {"variants": {"": {"model": ref("bulkhead_hatch")}}})
+
+
+def turned(name, *models):
+    """A blockstate that picks one of the models at one of four turns per position, so no two patches look alike."""
+    out = []
+    for m in models:
+        for y in (0, 90, 180, 270):
+            out.append({"model": ref(m)} if y == 0 else {"model": ref(m), "y": y})
+    state(name, {"variants": {"": out}})
+    item(name, ref(models[0]))
+
+
+def tilted(element, angle):
+    element["rotation"] = {"origin": [8, 0, 8], "axis": "y", "angle": angle}
+    return element
+
+
+def clutter_models():
+    wood = "minecraft:block/spruce_planks"
+    log = "minecraft:block/stripped_spruce_log"
+    rock = {"a": tex("cobbled_fractured_limestone"), "b": tex("fractured_limestone")}
+    custom("loose_rubble", rock, [box(2, 0, 3, 7, 4, 8, "a"), tilted(box(8, 0, 6, 14, 6, 11, "b"), 22.5),
+                                  box(5, 0, 10, 8, 3, 13, "a"), tilted(box(9, 0, 1, 12, 2, 4, "b"), -22.5),
+                                  box(1, 0, 11, 3, 2, 13, "a")], rock["a"])
+    custom("loose_rubble_2", rock, [tilted(box(4, 0, 4, 11, 5, 10, "a"), 45), box(10, 0, 10, 15, 3, 14, "b"),
+                                    box(1, 0, 2, 4, 2, 5, "b"), tilted(box(11, 0, 2, 13, 2, 5, "a"), 22.5)], rock["a"])
+    turned("loose_rubble", "loose_rubble", "loose_rubble_2")
+    custom("pebbles", rock, [box(2, 0, 3, 4, 1, 5, "a"), box(9, 0, 2, 12, 2, 4, "b"), tilted(box(6, 0, 8, 8, 1, 10, "a"), 45),
+                             box(12, 0, 11, 14, 1, 13, "a"), box(3, 0, 12, 6, 1, 14, "b"), box(13, 0, 6, 14, 1, 7, "b")], rock["a"])
+    turned("pebbles", "pebbles")
+    custom("broken_planks", {"w": wood}, [tilted(box(0, 0, 3, 14, 1, 6, "w"), 22.5), tilted(box(3, 1, 8, 16, 2, 11, "w"), -22.5),
+                                          box(2, 0, 12, 9, 1, 14, "w")], wood)
+    turned("broken_planks", "broken_planks")
+    custom("loose_tools", {"w": log, "i": tex("winch_iron")},
+           [tilted(box(2, 0, 7, 13, 1, 8, "w"), 22.5), tilted(box(12, 0, 4, 14, 1, 11, "i"), 22.5),
+            tilted(box(3, 0, 11, 11, 1, 12, "w"), -22.5), tilted(box(1, 0, 10, 4, 1, 14, "i"), -22.5)], tex("winch_iron"))
+    turned("loose_tools", "loose_tools")
+    rope = tex("anchor_rope")
+    custom("rope_coil", {"r": "minecraft:block/hay_block_side", "e": "minecraft:block/hay_block_top"},
+           [box(3, 0, 3, 13, 2, 6, "r"), box(3, 0, 10, 13, 2, 13, "r"), box(3, 0, 6, 6, 2, 10, "r"), box(10, 0, 6, 13, 2, 10, "r"),
+            box(4, 2, 4, 12, 4, 6, "r"), box(4, 2, 10, 12, 4, 12, "r"), box(4, 2, 6, 6, 4, 10, "r"), box(10, 2, 6, 12, 4, 10, "r"),
+            tilted(box(9, 4, 7, 15, 5, 9, "e"), 22.5)], "minecraft:block/hay_block_side")
+    turned("rope_coil", "rope_coil")
+    custom("supply_crate", {"w": wood, "f": log},
+           [box(3, 0, 3, 13, 10, 13, "w"), box(2, 0, 2, 4, 11, 4, "f"), box(12, 0, 2, 14, 11, 4, "f"),
+            box(2, 0, 12, 4, 11, 14, "f"), box(12, 0, 12, 14, 11, 14, "f"), box(4, 10, 2, 12, 11, 4, "f"),
+            box(4, 10, 12, 12, 11, 14, "f"), box(2, 10, 4, 4, 11, 12, "f"), box(12, 10, 4, 14, 11, 12, "f")], wood)
+    turned("supply_crate", "supply_crate")
+    custom("cable_drum", {"w": wood, "c": tex("winch_cable"), "i": tex("winch_iron")},
+           [box(1, 0, 1, 15, 2, 15, "w"), box(4, 2, 4, 12, 11, 12, "c"), box(1, 11, 1, 15, 13, 15, "w"),
+            box(7, 13, 7, 9, 14, 9, "i")], wood)
+    turned("cable_drum", "cable_drum")
+    custom("ore_crate", {"w": wood, "a": "minecraft:block/raw_iron_block", "b": "minecraft:block/raw_copper_block",
+                         "r": tex("cobbled_fractured_limestone")},
+           [box(1, 0, 2, 15, 1, 14, "w"), box(1, 1, 2, 15, 8, 3, "w"), box(1, 1, 13, 15, 8, 14, "w"),
+            box(1, 1, 3, 2, 8, 13, "w"), box(14, 1, 3, 15, 8, 13, "w"), box(2, 1, 3, 14, 7, 13, "r"),
+            tilted(box(3, 7, 4, 7, 10, 8, "a"), 22.5), box(8, 7, 7, 12, 11, 11, "b"), box(4, 7, 9, 7, 9, 12, "r"),
+            tilted(box(10, 7, 3, 13, 9, 6, "a"), -22.5)], wood)
+    turned("ore_crate", "ore_crate")
+
+
 def item_models():
     names = [f"{s}_{p}" for s, parts in ARMOR.items() for p in parts] + TOOLS + ["anchor_rope"]
     for name in names:
@@ -205,6 +281,8 @@ def models():
         cube(name)
     pillar(CORE_PILLAR)
     traversal_models()
+    camp_models()
+    clutter_models()
     item_models()
 
 
@@ -240,6 +318,8 @@ def language():
 def loot():
     cobbled = {s: f"{MOD}:cobbled_{s}" for s in STRATA}
     for name in blocks():
+        if name == "camp_hatch":
+            continue
         entry = {"type": "minecraft:item", "name": f"{MOD}:{name}"}
         if name == "winch_cable":
             entry["name"] = f"{MOD}:cable_spool"
@@ -302,6 +382,18 @@ def recipes():
     for name, stratum in SIGNATURE.items():
         cut(name, STRATA[stratum])
     cut(CORE_PILLAR, STRATA[4])
+
+    def craft(name, pattern, key, count=1):
+        write(out / f"{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": pattern,
+                                     "key": {k: f"minecraft:{v}" for k, v in key.items()},
+                                     "result": {"count": count, "id": f"{MOD}:{name}"}})
+
+    craft("steel_beam", ["I", "I", "I"], {"I": "iron_ingot"}, 8)
+    craft("bulkhead_hatch", ["III", "ITI", "III"], {"I": "iron_ingot", "T": "iron_trapdoor"})
+    craft("pulley_winch", ["I I", "ICI", "I I"], {"I": "iron_ingot", "C": "copper_ingot"})
+    craft("bulkhead_key", ["GG", "GI", " I"], {"G": "gold_ingot", "I": "iron_ingot"})
+    craft("work_lamp", [" I ", "ITI", " I "], {"I": "iron_nugget", "T": "torch"}, 2)
+    craft("warning_sign", ["IY", " I"], {"I": "iron_ingot", "Y": "yellow_dye"})
 
 
 def tags():
@@ -377,7 +469,13 @@ def dimension():
                       "biome_source": {"type": "minecraft:fixed", "biome": f"{MOD}:hollow_crust"}},
     })
     write(DATA / "worldgen" / "biome" / "hollow_crust.json", {
-        "attributes": {}, "carvers": [], "downfall": 0.0, "effects": {"water_color": "#3f76e4"},
+        "attributes": {
+            # Dust hanging in the air, and the far off knocks and groans of the rock.
+            "minecraft:visual/ambient_particles": [{"particle": {"type": "minecraft:white_ash"}, "probability": 0.004}],
+            "minecraft:audio/ambient_sounds": {"mood": {"block_search_extent": 8, "offset": 2.0,
+                                                        "sound": "minecraft:ambient.cave", "tick_delay": 4000}},
+        },
+        "carvers": [], "downfall": 0.0, "effects": {"water_color": "#3f76e4"},
         "features": [[] for _ in range(11)], "has_precipitation": False, "temperature": 0.5,
     })
     for name, octave, count in (("caves", -6, 3), ("tunnels", -5, 2), ("shafts", -5, 2), ("strata", -5, 2)):
@@ -389,6 +487,16 @@ def dimension():
     # Hardly any change with height, so the openings run straight down: the sheer shafts.
     shafts = opening(0.55, noise("shafts", 1.6, 0.04), 1.0)
     solid = {"type": "minecraft:min", "left": caverns, "right": {"type": "minecraft:min", "left": tunnels, "right": shafts}}
+    # The Maw: an eight sided shaft through every layer under Top Camp.
+    def axis(a):
+        return {"type": "minecraft:abs", "input": {"type": "minecraft:gradient", "axis": a, "from_coordinate": -512,
+                                                   "from_value": -512.0, "to_coordinate": 512, "to_value": 512.0}}
+
+    def larger(left, right):
+        return {"type": "minecraft:max", "left": left, "right": right}
+
+    octagon = larger(larger(add(axis("x"), -12.5), add(axis("z"), -12.5)), add(add(axis("x"), axis("z")), -17.5))
+    solid = {"type": "minecraft:min", "left": solid, "right": {"type": "minecraft:mul", "left": 0.5, "right": octagon}}
     # Rock all the way across the floor and the roof, so the bedrock layers have something to replace.
     for low, high, low_value, high_value in ((-512, -488, 1.5, -1.5), (488, 511, -1.5, 1.5)):
         solid = {"type": "minecraft:max", "left": solid, "right": {

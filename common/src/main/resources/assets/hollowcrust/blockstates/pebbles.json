@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowcrust:block/pebbles"
+      },
+      {
+        "model": "hollowcrust:block/pebbles",
+        "y": 90
+      },
+      {
+        "model": "hollowcrust:block/pebbles",
+        "y": 180
+      },
+      {
+        "model": "hollowcrust:block/pebbles",
+        "y": 270
+      }
+    ]
+  }
+}

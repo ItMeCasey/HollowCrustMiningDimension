@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowcrust:block/broken_planks"
+      },
+      {
+        "model": "hollowcrust:block/broken_planks",
+        "y": 90
+      },
+      {
+        "model": "hollowcrust:block/broken_planks",
+        "y": 180
+      },
+      {
+        "model": "hollowcrust:block/broken_planks",
+        "y": 270
+      }
+    ]
+  }
+}

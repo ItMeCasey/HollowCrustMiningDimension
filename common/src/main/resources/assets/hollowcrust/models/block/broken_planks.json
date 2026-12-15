@@ -1,0 +1,231 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "w": "minecraft:block/spruce_planks",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        3
+      ],
+      "to": [
+        14,
+        1,
+        6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            15,
+            16,
+            16
+          ],
+          "texture": "#w"
+        },
+        "south": {
+          "uv": [
+            0,
+            15,
+            14,
+            16
+          ],
+          "texture": "#w"
+        },
+        "west": {
+          "uv": [
+            3,
+            15,
+            6,
+            16
+          ],
+          "texture": "#w"
+        },
+        "east": {
+          "uv": [
+            10,
+            15,
+            13,
+            16
+          ],
+          "texture": "#w"
+        },
+        "up": {
+          "uv": [
+            0,
+            3,
+            14,
+            6
+          ],
+          "texture": "#w"
+        },
+        "down": {
+          "uv": [
+            0,
+            10,
+            14,
+            13
+          ],
+          "texture": "#w"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        3,
+        1,
+        8
+      ],
+      "to": [
+        16,
+        2,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            13,
+            15
+          ],
+          "texture": "#w"
+        },
+        "south": {
+          "uv": [
+            3,
+            14,
+            16,
+            15
+          ],
+          "texture": "#w"
+        },
+        "west": {
+          "uv": [
+            8,
+            14,
+            11,
+            15
+          ],
+          "texture": "#w"
+        },
+        "east": {
+          "uv": [
+            5,
+            14,
+            8,
+            15
+          ],
+          "texture": "#w"
+        },
+        "up": {
+          "uv": [
+            3,
+            8,
+            16,
+            11
+          ],
+          "texture": "#w"
+        },
+        "down": {
+          "uv": [
+            3,
+            5,
+            16,
+            8
+          ],
+          "texture": "#w"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          0,
+          8
+        ],
+        "axis": "y",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        12
+      ],
+      "to": [
+        9,
+        1,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            15,
+            14,
+            16
+          ],
+          "texture": "#w"
+        },
+        "south": {
+          "uv": [
+            2,
+            15,
+            9,
+            16
+          ],
+          "texture": "#w"
+        },
+        "west": {
+          "uv": [
+            12,
+            15,
+            14,
+            16
+          ],
+          "texture": "#w"
+        },
+        "east": {
+          "uv": [
+            2,
+            15,
+            4,
+            16
+          ],
+          "texture": "#w"
+        },
+        "up": {
+          "uv": [
+            2,
+            12,
+            9,
+            14
+          ],
+          "texture": "#w"
+        },
+        "down": {
+          "uv": [
+            2,
+            2,
+            9,
+            4
+          ],
+          "texture": "#w"
+        }
+      }
+    }
+  ]
+}

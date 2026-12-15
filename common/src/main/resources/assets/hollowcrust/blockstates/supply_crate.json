@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "hollowcrust:block/supply_crate"
+      },
+      {
+        "model": "hollowcrust:block/supply_crate",
+        "y": 90
+      },
+      {
+        "model": "hollowcrust:block/supply_crate",
+        "y": 180
+      },
+      {
+        "model": "hollowcrust:block/supply_crate",
+        "y": 270
+      }
+    ]
+  }
+}
