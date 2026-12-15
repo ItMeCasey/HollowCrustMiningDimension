@@ -18,7 +18,7 @@ RES = ROOT / "common" / "src" / "main" / "resources"
 ASSETS = RES / "assets" / MOD
 DATA = RES / "data" / MOD
 
-CLASSIC = ["26.2", "26.1.2", "1.21.1"]  # versions whose worldgen data is in the older format
+CLASSIC = ["26.2", "26.1.2", "1.21.1", "1.20.1"]  # versions whose worldgen data is in the older format
 STRATA = ["fractured_limestone", "columnar_basalt", "thermal_gneiss", "compressed_slag", "core_obsidian"]
 SIGNATURE = {  # block -> (stratum it is cut from, name)
     "carved_fossil": 0, "limestone_shingles": 0, "mortar_trim": 0,
@@ -818,6 +818,7 @@ def legacy_assets(mc):
             return {"tag": value[1:]} if value.startswith("#") else {"item": value}
         return value
 
+    plural = mc.startswith("1.20")
     for path in sorted((DATA / "recipe").glob("*.json")):
         recipe = json.loads(path.read_text(encoding="utf-8"))
         if "key" in recipe:
@@ -826,7 +827,34 @@ def legacy_assets(mc):
             recipe["ingredients"] = [ingredient(v) for v in recipe["ingredients"]]
         if "ingredient" in recipe:
             recipe["ingredient"] = ingredient(recipe["ingredient"])
-        write(base / "data" / MOD / "recipe" / path.name, recipe)
+        if plural:  # 1.20.1: results name an item, and a stonecutter or furnace result sits next to the recipe
+            result = recipe["result"]
+            kind = recipe["type"]
+            if kind in ("minecraft:crafting_shaped", "minecraft:crafting_shapeless"):
+                recipe["result"] = {"item": result["id"], "count": result.get("count", 1)}
+            elif kind == "minecraft:stonecutting":
+                recipe["result"] = result["id"]
+                recipe["count"] = result.get("count", 1)
+            else:
+                recipe["result"] = result["id"]
+            recipe.pop("category", None) if kind == "minecraft:stonecutting" else None
+        write(base / "data" / MOD / ("recipes" if plural else "recipe") / path.name, recipe)
+    if plural:  # 1.20.1 names these folders in the plural
+        for kind, plural_name in (("loot_table", "loot_tables"),):
+            src = DATA / kind
+            for path in src.rglob("*.json"):
+                write(base / "data" / MOD / plural_name / path.relative_to(src), json.loads(path.read_text(encoding="utf-8")))
+        for folder in ("tags",):
+            for path in (DATA / folder).rglob("*.json"):
+                rel = path.relative_to(DATA / folder)
+                parts = list(rel.parts)
+                parts[0] = {"block": "blocks", "item": "items"}.get(parts[0], parts[0])
+                write(base / "data" / MOD / folder / Path(*parts), json.loads(path.read_text(encoding="utf-8")))
+        for path in (RES / "data" / "minecraft" / "tags").rglob("*.json"):
+            rel = path.relative_to(RES / "data" / "minecraft" / "tags")
+            parts = list(rel.parts)
+            parts[0] = {"block": "blocks", "item": "items"}.get(parts[0], parts[0])
+            write(base / "data" / "minecraft" / "tags" / Path(*parts), json.loads(path.read_text(encoding="utf-8")))
     for path in sorted((ASSETS / "items").glob("*.json")):
         name = path.stem
         if (ASSETS / "models" / "item" / f"{name}.json").exists():

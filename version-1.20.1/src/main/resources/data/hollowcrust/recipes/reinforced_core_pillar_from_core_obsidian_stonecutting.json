@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:core_obsidian"
+  },
+  "result": "hollowcrust:reinforced_core_pillar",
+  "count": 1
+}

@@ -249,7 +249,7 @@ public final class PlayTour {
             int y = depth[0];
             floor(y);
             then(10, () -> in("setblock " + X + " " + y + " " + Z + " minecraft:torch"));
-            then(y == 400 ? 300 : 160, () -> {
+            then(y == 400 ? 600 : 160, () -> {
                 int light = Minecraft.getInstance().level.getBrightness(LightLayer.BLOCK, new BlockPos(X, y, Z));
                 check("torch light at y " + y, light == depth[1], light + " of " + depth[1]);
                 shoot("depth_" + y);

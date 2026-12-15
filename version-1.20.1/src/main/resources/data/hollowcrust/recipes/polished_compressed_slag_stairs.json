@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:polished_compressed_slag"
+    }
+  },
+  "result": {
+    "item": "hollowcrust:polished_compressed_slag_stairs",
+    "count": 4
+  }
+}

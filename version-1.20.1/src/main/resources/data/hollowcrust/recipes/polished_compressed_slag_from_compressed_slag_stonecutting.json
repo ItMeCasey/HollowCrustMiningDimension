@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:compressed_slag"
+  },
+  "result": "hollowcrust:polished_compressed_slag",
+  "count": 1
+}

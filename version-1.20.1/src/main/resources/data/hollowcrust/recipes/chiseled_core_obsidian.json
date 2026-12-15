@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:core_obsidian_brick_slab"
+    }
+  },
+  "result": {
+    "item": "hollowcrust:chiseled_core_obsidian",
+    "count": 1
+  }
+}

@@ -3,7 +3,7 @@
 A deep mining dimension of layered rock. Ride a mine cage down from a headframe into Top Camp, then work your way down through
 fractured limestone, columnar basalt, thermal gneiss, compressed slag and core obsidian.
 
-For Minecraft 26.3 on NeoForge. MIT licensed.
+For Minecraft 26.3, 26.2, 26.1.2, 1.21.1 and 1.20.1 on NeoForge and Forge. Requires Barely Core. MIT licensed.
 
 ## Features
 
@@ -13,7 +13,7 @@ For Minecraft 26.3 on NeoForge. MIT licensed.
 - Screen gauges for depth, layer, air, heat and pressure, in one window with no background that shows only inside the dimension. Press H to move it by dragging, turn it between vertical and horizontal, or put it back.
 - Anchor ropes, a scaffolding tool, a winch lift, flares, explosive charges and a mining hammer.
 - Datapack ores that grow in every layer's rock.
-- Optional: BEI, JEI and REI ore pages, SMWTI and Jade info, ModJS and KubeJS scripting.
+- Optional: BEI, JEI and REI ore pages, SMWTI and Jade info (NeoForge 26.3 so far), ModJS and KubeJS scripting.
 
 ## Datapack ores
 

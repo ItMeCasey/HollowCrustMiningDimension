@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:thermal_gneiss"
+    }
+  },
+  "result": {
+    "item": "hollowcrust:polished_thermal_gneiss",
+    "count": 4
+  }
+}

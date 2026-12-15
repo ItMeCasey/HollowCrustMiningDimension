@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:polished_core_obsidian"
+    }
+  },
+  "result": {
+    "item": "hollowcrust:polished_core_obsidian_wall",
+    "count": 6
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:compressed_slag_brick_slab"
+    }
+  },
+  "result": {
+    "item": "hollowcrust:chiseled_compressed_slag",
+    "count": 1
+  }
+}

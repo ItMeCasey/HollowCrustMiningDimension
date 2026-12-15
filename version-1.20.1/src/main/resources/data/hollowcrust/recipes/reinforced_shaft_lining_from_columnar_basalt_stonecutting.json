@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:columnar_basalt"
+  },
+  "result": "hollowcrust:reinforced_shaft_lining",
+  "count": 1
+}

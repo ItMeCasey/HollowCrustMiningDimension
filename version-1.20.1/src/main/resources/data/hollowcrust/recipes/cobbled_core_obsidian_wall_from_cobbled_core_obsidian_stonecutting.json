@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:cobbled_core_obsidian"
+  },
+  "result": "hollowcrust:cobbled_core_obsidian_wall",
+  "count": 1
+}

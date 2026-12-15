@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hollowcrust:cobbled_columnar_basalt"
+    }
+  },
+  "result": {
+    "item": "hollowcrust:cobbled_columnar_basalt_wall",
+    "count": 6
+  }
+}

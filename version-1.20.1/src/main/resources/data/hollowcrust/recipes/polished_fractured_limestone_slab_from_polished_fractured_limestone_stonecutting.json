@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:polished_fractured_limestone"
+  },
+  "result": "hollowcrust:polished_fractured_limestone_slab",
+  "count": 2
+}

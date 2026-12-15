@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:columnar_basalt"
+  },
+  "result": "hollowcrust:basalt_grating",
+  "count": 1
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:polished_core_obsidian"
+  },
+  "result": "hollowcrust:polished_core_obsidian_slab",
+  "count": 2
+}

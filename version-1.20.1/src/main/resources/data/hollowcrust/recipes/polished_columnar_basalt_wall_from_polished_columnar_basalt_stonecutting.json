@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:polished_columnar_basalt"
+  },
+  "result": "hollowcrust:polished_columnar_basalt_wall",
+  "count": 1
+}

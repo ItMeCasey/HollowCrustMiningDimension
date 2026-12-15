@@ -1,0 +1,19 @@
+{
+  "values": [
+    "hollowcrust:cobbled_fractured_limestone_wall",
+    "hollowcrust:polished_fractured_limestone_wall",
+    "hollowcrust:fractured_limestone_brick_wall",
+    "hollowcrust:cobbled_columnar_basalt_wall",
+    "hollowcrust:polished_columnar_basalt_wall",
+    "hollowcrust:columnar_basalt_brick_wall",
+    "hollowcrust:cobbled_thermal_gneiss_wall",
+    "hollowcrust:polished_thermal_gneiss_wall",
+    "hollowcrust:thermal_gneiss_brick_wall",
+    "hollowcrust:cobbled_compressed_slag_wall",
+    "hollowcrust:polished_compressed_slag_wall",
+    "hollowcrust:compressed_slag_brick_wall",
+    "hollowcrust:cobbled_core_obsidian_wall",
+    "hollowcrust:polished_core_obsidian_wall",
+    "hollowcrust:core_obsidian_brick_wall"
+  ]
+}

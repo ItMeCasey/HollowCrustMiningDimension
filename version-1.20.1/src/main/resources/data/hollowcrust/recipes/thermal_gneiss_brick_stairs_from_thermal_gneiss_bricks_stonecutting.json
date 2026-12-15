@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:thermal_gneiss_bricks"
+  },
+  "result": "hollowcrust:thermal_gneiss_brick_stairs",
+  "count": 1
+}

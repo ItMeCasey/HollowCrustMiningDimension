@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:compressed_slag_bricks"
+  },
+  "result": "hollowcrust:compressed_slag_brick_stairs",
+  "count": 1
+}

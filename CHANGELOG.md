@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Builds for Minecraft 26.3, 26.2 and 26.1.2 on NeoForge and Forge.
+Builds for Minecraft 26.3, 26.2, 26.1.2, 1.21.1 and 1.20.1 on NeoForge and Forge.
 
 Requires Barely Core 2026.12.3. The screen gauges are one window with no background that shows only inside the dimension; H (rebindable) lets you drag it, turn it between vertical and horizontal, and reset it. They use Core's glyphs and a crisp depth scale and layer block icon.
 

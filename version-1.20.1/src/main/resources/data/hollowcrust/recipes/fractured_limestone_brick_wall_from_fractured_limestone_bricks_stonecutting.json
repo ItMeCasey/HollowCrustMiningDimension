@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:fractured_limestone_bricks"
+  },
+  "result": "hollowcrust:fractured_limestone_brick_wall",
+  "count": 1
+}

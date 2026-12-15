@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: The NeoForge 26.3 build is feature complete, tested in a client and built on Barely Core 2026.12.3; Forge 26.3 and release setup remain.
+Summary: All ten builds (26.3, 26.2, 26.1.2, 1.21.1, 1.20.1 on NeoForge and Forge) are tested on a server and in a client and require Barely Core 2026.12.3; viewer, SMWTI and Jade plugins exist only on NeoForge 26.3, and release setup remains.
 Spend: none
 
 ## Foundation
@@ -37,7 +37,7 @@ Spend: none
 - [x] 26.2 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:3)
 - [x] 26.1.2 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:3)
 - [x] 1.21.1 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both (w:5)
-- [ ] 1.20.1 NeoForge and Forge, after 1.21.1 (w:5)
+- [x] 1.20.1 NeoForge and Forge: 40-check server self test and 25-check client play test pass on both; the NeoForge jar is built with ForgeGradle like SMWTI's, because the NeoForge 1.20.1 toolchain fails to patch on this PC (w:5)
 
 ## Other loaders
 - [x] Hook the gameplay into Forge 26.3 and check it: 40-check server self test and 25-check client play test pass (w:4)

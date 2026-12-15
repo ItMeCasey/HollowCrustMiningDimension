@@ -1,0 +1,19 @@
+{
+  "values": [
+    "hollowcrust:cobbled_fractured_limestone_stairs",
+    "hollowcrust:polished_fractured_limestone_stairs",
+    "hollowcrust:fractured_limestone_brick_stairs",
+    "hollowcrust:cobbled_columnar_basalt_stairs",
+    "hollowcrust:polished_columnar_basalt_stairs",
+    "hollowcrust:columnar_basalt_brick_stairs",
+    "hollowcrust:cobbled_thermal_gneiss_stairs",
+    "hollowcrust:polished_thermal_gneiss_stairs",
+    "hollowcrust:thermal_gneiss_brick_stairs",
+    "hollowcrust:cobbled_compressed_slag_stairs",
+    "hollowcrust:polished_compressed_slag_stairs",
+    "hollowcrust:compressed_slag_brick_stairs",
+    "hollowcrust:cobbled_core_obsidian_stairs",
+    "hollowcrust:polished_core_obsidian_stairs",
+    "hollowcrust:core_obsidian_brick_stairs"
+  ]
+}

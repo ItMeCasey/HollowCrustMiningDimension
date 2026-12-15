@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "hollowcrust:compressed_slag"
+  },
+  "result": "hollowcrust:riveted_plating",
+  "count": 1
+}
