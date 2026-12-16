@@ -47,7 +47,7 @@ Spend: none
 ## Release
 - [x] Public GitHub repository, ItMeCasey/HollowCrustMiningDimension (w:1)
 - [x] Barely Core 2026.12.3 dependency and glyph HUD, NeoForge 26.3 (w:2)
-- [~] CI build and release workflows: written, not run yet; need the repository secrets (w:2)
+- [x] CI build and release workflows; all nine builds pass on GitHub; no release run yet (w:2)
 - [x] Registration, creative tab, networking and key mapping on Barely Core; check_core_usage.py passes on all nine builds and runs in CI (w:5)
-- [ ] Branding and CurseForge page (w:2)
+- [~] Branding and CurseForge page: icon, banners, description and listing made; the CurseForge project does not exist yet (w:2)
 - [ ] Wiki (w:3)
