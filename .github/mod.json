@@ -1,0 +1,24 @@
+{
+  "id": "hollowcrust",
+  "name": "Hollow Crust Mining Dimension",
+  "curseforge": {
+    "project_id": 1878800,
+    "requires": [
+      "barely-core"
+    ],
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
+  },
+  "selftest": {
+    "task": "runServer",
+    "args": [
+      "-PdevTools"
+    ],
+    "env": {
+      "HOLLOWCRUST_SELFTEST": "1"
+    }
+  }
+}

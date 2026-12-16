@@ -1,93 +1,11 @@
 name: build
-
-# Code changes only: documents, status, branding and workflow edits build nothing. Only the builds whose code changed run.
 on:
   push:
     branches: [main]
-    paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**']
   pull_request:
-    paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**']
-  workflow_dispatch:
-    inputs:
-      only:
-        description: Build only these modules (comma separated); empty builds all
-        default: ''
-
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      any: ${{ steps.plan.outputs.any }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Barely Core is used for what it provides
-        run: python3 scripts/check_core_usage.py --strict
-      - id: plan
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python3 .github/scripts/plan_matrix.py release --tag all --only "${{ inputs.only }}"
-          else
-            python3 .github/scripts/plan_matrix.py build --before "${{ github.event.before }}" --sha "${{ github.sha }}"
-          fi
-
-  build:
-    needs: plan
-    if: needs.plan.outputs.any == 'true'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
-    env:
-      IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
-      IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
-    defaults:
-      run:
-        working-directory: ${{ matrix.module }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          # Java 8 is for Forge's server launcher; the last version listed runs Gradle.
-          java-version: |
-            8
-            ${{ matrix.java }}
-      - name: Dependencies come from our Maven, never Maven Central
-        working-directory: .
-        run: |
-          mkdir -p ~/.gradle/init.d
-          cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
-          echo "127.0.0.1 repo.maven.apache.org repo1.maven.org central.maven.org" | sudo tee -a /etc/hosts > /dev/null
-      - name: Let Gradle find Java 8
-        working-directory: .
-        run: |
-          mkdir -p ~/.gradle
-          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
-      - run: chmod +x gradlew
-      - name: Build and unit tests
-        run: ./gradlew build --no-daemon
-      - uses: actions/upload-artifact@v5
-        with:
-          name: jar-${{ matrix.module }}
-          path: ${{ matrix.module }}/build/libs/hollowcrust-*.jar
-          if-no-files-found: error
-      - name: Headless self test
-        # after the upload: -PdevTools rebuilds the jar with the dev tools in it
-        run: |
-          mkdir -p run; echo "eula=true" > run/eula.txt
-          printf 'online-mode=false\nlevel-type=minecraft\\:flat\nmax-tick-time=-1\n' > run/server.properties
-          HOLLOWCRUST_SELFTEST=1 setsid ./gradlew runServer -PdevTools --no-daemon > selftest.log 2>&1 &
-          pid=$!
-          for i in $(seq 120); do
-            grep -q "SELFTEST DONE" selftest.log && break
-            kill -0 "$pid" 2>/dev/null || break
-            sleep 5
-          done
-          kill -TERM -- "-$pid" 2>/dev/null || true
-          grep -E "SELFTEST" selftest.log || tail -n 120 selftest.log
-          grep -q "SELFTEST DONE failures=0" selftest.log
-          ! grep -q "SELFTEST FAIL" selftest.log
-          test "$(grep -c "SELFTEST PASS" selftest.log)" -ge 40
+  ci:
+    uses: ItMeCasey/mod-ci/.github/workflows/build.yml@v2026.12.6
+    with:
+      ci_ref: v2026.12.6
+    secrets: inherit
