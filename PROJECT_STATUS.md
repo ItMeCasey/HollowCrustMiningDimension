@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: Nine builds (26.3, 26.2, 26.1.2 and 1.21.1 on NeoForge and Forge, 1.20.1 on Forge) are tested on a server and in a client and require Barely Core 2026.12.3; the Ore Layers viewer plugins (BEI and JEI on every build, REI on NeoForge) load without errors, SMWTI plugins (every build) and Jade plugins (the four NeoForge builds) are in too, and release setup remains.
+Summary: All nine builds pass in CI on Barely Core; the CurseForge project and wiki exist, and the first release waits for the go-ahead.
 Spend: none
 
 ## Foundation
@@ -49,5 +49,5 @@ Spend: none
 - [x] Barely Core 2026.12.3 dependency and glyph HUD, NeoForge 26.3 (w:2)
 - [x] CI build and release workflows; all nine builds pass on GitHub; no release run yet (w:2)
 - [x] Registration, creative tab, networking and key mapping on Barely Core; check_core_usage.py passes on all nine builds and runs in CI (w:5)
-- [~] Branding and CurseForge page: icon, banners, description and listing made; the CurseForge project does not exist yet (w:2)
-- [ ] Wiki (w:3)
+- [x] Branding and CurseForge project 1878800: logo, description, links, PayPal and 15 gallery pictures (w:2)
+- [x] Wiki live at itmecasey.com/wiki/hollowcrust/ (w:3)
