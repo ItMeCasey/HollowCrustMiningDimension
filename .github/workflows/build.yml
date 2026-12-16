@@ -8,6 +8,10 @@ on:
   pull_request:
     paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**']
   workflow_dispatch:
+    inputs:
+      only:
+        description: Build only these modules (comma separated); empty builds all
+        default: ''
 
 jobs:
   plan:
@@ -24,7 +28,7 @@ jobs:
       - id: plan
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python3 .github/scripts/plan_matrix.py release --tag all
+            python3 .github/scripts/plan_matrix.py release --tag all --only "${{ inputs.only }}"
           else
             python3 .github/scripts/plan_matrix.py build --before "${{ github.event.before }}" --sha "${{ github.sha }}"
           fi
@@ -47,7 +51,15 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          # Java 8 is for Forge's server launcher; the last version listed runs Gradle.
+          java-version: |
+            8
+            ${{ matrix.java }}
+      - name: Let Gradle find Java 8
+        working-directory: .
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
       - run: chmod +x gradlew
       - name: Build and unit tests
         run: ./gradlew build --no-daemon

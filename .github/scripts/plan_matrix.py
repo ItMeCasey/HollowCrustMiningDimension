@@ -58,6 +58,7 @@ def main():
     ap.add_argument("--before")
     ap.add_argument("--sha", default="HEAD")
     ap.add_argument("--tag")
+    ap.add_argument("--only", default="", help="comma separated modules: keep only these")
     args = ap.parse_args()
 
     existing = [m for m in ALL if os.path.isdir(m[0])]
@@ -73,6 +74,10 @@ def main():
             picked = existing
         else:
             picked = [m for m in existing if any(f.startswith(m[0] + "/") or f.startswith(m[1] + "/") or f.startswith("common/") for f in files)]
+
+    if args.only:
+        only = {m.strip() for m in args.only.split(",")}
+        picked = [m for m in picked if m[0] in only]
 
     matrix = {"include": [{"module": m, "java": j, "loader": l,
                            "selftest": selftest_task(m, l)} for m, _, j, l in picked]}

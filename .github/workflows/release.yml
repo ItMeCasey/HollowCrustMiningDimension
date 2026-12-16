@@ -52,7 +52,15 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.java }}
+          # Java 8 is for Forge's server launcher; the last version listed runs Gradle.
+          java-version: |
+            8
+            ${{ matrix.java }}
+      - name: Let Gradle find Java 8
+        working-directory: .
+        run: |
+          mkdir -p ~/.gradle
+          echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
       - name: Check the version
         run: |
           version=$(sed -n 's/^mod_version=//p' ${{ matrix.module }}/gradle.properties)
