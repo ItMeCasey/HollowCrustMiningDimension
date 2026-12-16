@@ -1,0 +1,108 @@
+{
+  "curseforgeProject": "1878800",
+  "mediaPage": "https://authors.curseforge.com/#/projects/1878800/media",
+  "images": [
+    {
+      "file": "armor.png",
+      "title": "Gear for the deep",
+      "description": "Four gear sets against thin air, heat and crushing pressure. The gauges show the layer, the height, air, heat, pressure and how long each supply lasts.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "tools.png",
+      "title": "Mining tools",
+      "description": "The Mining Hammer, the Flare Gun for lighting up a cavern and the Scaffolding Tool for getting up and down it.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "biomes.png",
+      "title": "Five layers of the Hollow Crust",
+      "description": "Fractured Limestone, Columnar Basalt, Thermal Gneiss, Compressed Slag and Core Obsidian.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "items.png",
+      "title": "Items",
+      "description": "The key, filters, coolant, pressure gear, depth gauge, charges and flare shells from the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "fractured_limestone_1.png",
+      "title": "Fractured Limestone (1 of 2)",
+      "description": "Stone, building blocks and ore from Fractured Limestone, the top layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "fractured_limestone_2.png",
+      "title": "Fractured Limestone (2 of 2)",
+      "description": "Stone, building blocks and ore from Fractured Limestone, the top layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "columnar_basalt_1.png",
+      "title": "Columnar Basalt (1 of 2)",
+      "description": "Stone, building blocks and ore from Columnar Basalt, the second layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "columnar_basalt_2.png",
+      "title": "Columnar Basalt (2 of 2)",
+      "description": "Stone, building blocks and ore from Columnar Basalt, the second layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "thermal_gneiss_1.png",
+      "title": "Thermal Gneiss (1 of 2)",
+      "description": "Stone, building blocks and ore from Thermal Gneiss, the third layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "thermal_gneiss_2.png",
+      "title": "Thermal Gneiss (2 of 2)",
+      "description": "Stone, building blocks and ore from Thermal Gneiss, the third layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "compressed_slag_1.png",
+      "title": "Compressed Slag (1 of 2)",
+      "description": "Stone, building blocks and ore from Compressed Slag, the fourth layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "compressed_slag_2.png",
+      "title": "Compressed Slag (2 of 2)",
+      "description": "Stone, building blocks and ore from Compressed Slag, the fourth layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "core_obsidian_1.png",
+      "title": "Core Obsidian (1 of 2)",
+      "description": "Stone, building blocks and ore from Core Obsidian, the deepest layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "core_obsidian_2.png",
+      "title": "Core Obsidian (2 of 2)",
+      "description": "Stone, building blocks and ore from Core Obsidian, the deepest layer of the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "camp_1.png",
+      "title": "Camp and mine blocks (1 of 3)",
+      "description": "Hoists, hatches, decking, decoration and camp clutter from the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "camp_2.png",
+      "title": "Camp and mine blocks (2 of 3)",
+      "description": "Hoists, hatches, decking, decoration and camp clutter from the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    },
+    {
+      "file": "camp_3.png",
+      "title": "Camp and mine blocks (3 of 3)",
+      "description": "Hoists, hatches, decking, decoration and camp clutter from the Hollow Crust.",
+      "uploaded": "2026-12-16"
+    }
+  ]
+}
