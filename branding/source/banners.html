@@ -177,8 +177,8 @@ const small = "font-size:11px;padding:3px 9px";
 
 const ASSETS = {
   banner: [800, 150, (r) => {
-    r.style.cssText += "display:flex;align-items:center;gap:24px;padding:0 28px";
-    r.append(iconImg(112));
+    r.style.cssText += "display:flex;align-items:center;gap:16px;padding:0 14px 0 20px";
+    r.append(iconImg(104));
     r.append(el("div", {style: "display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex:1"},
       half(pixelText("Hollow Crust", 10)),
       half(pixelText("Mining Dimension", 5, WHITE)),
@@ -186,8 +186,8 @@ const ASSETS = {
       el("div", {class: "meta", style: "gap:6px"},
         el("span", {class: "pill on", style: small}, "NeoForge"), el("span", {class: "pill on", style: small}, "Forge"),
         el("span", {class: "pill", style: small}, "1.20.1 to 26.3"))));
-    r.append(el("div", {style: "display:grid;grid-template-columns:1fr 1fr;gap:6px"},
-      tex("surveyor_helmet", 58), tex("respirator_mask", 58), tex("thermal_hood", 58), tex("abyssal_helm", 58)));
+    r.append(el("img", {src: "../shots/gear_models.png",
+      style: "width:292px;height:auto;image-rendering:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"}));
   }],
   social: [1280, 640, (r) => {
     r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center";
