@@ -28,7 +28,7 @@ public class HollowCrustJadePlugin implements IWailaPlugin {
                 if (state.getBlock() instanceof OreBlock) {
                     OreTable.Row row = OreTable.row(state.getValue(OreBlock.SLOT));
                     if (row != null) {
-                        tooltip.add(Component.literal(row.name()));
+                        tooltip.add(OreBlock.name(state.getValue(OreBlock.SLOT), state.getValue(OreBlock.DENSITY)));
                         tooltip.add(OreLayers.tool(row.tier()));
                     }
                 } else if (state.getBlock() instanceof WinchBlock) {

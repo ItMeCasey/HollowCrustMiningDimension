@@ -394,15 +394,19 @@ def ores():
     masks = ["nuggets", "metallic_streaks", "crystalline_shards", "central_cluster", "dusty_flecks", "rich_seam"]
     for stratum in STRATA:
         name = f"{stratum}_ore"
+        variants = {}
         for i, mask in enumerate(masks):
             cube_from = {"from": [0, 0, 0], "to": [16, 16, 16]}
             sides = ["north", "south", "east", "west", "up", "down"]
-            model(f"{name}_{i}", {"parent": "minecraft:block/block",
-                                  "textures": {"rock": tex(stratum), "vein": tex(f"ore_mask/{mask}"), "particle": tex(stratum)},
-                                  "elements": [dict(cube_from, faces={f: {"texture": "#rock", "cullface": f} for f in sides}),
-                                               dict(cube_from, faces={f: {"texture": "#vein", "cullface": f, "tintindex": 0}
-                                                                      for f in sides})]})
-        state(name, {"variants": {f"mask={i}": {"model": ref(f"{name}_{i}")} for i in range(len(masks))}})
+            for density in range(4):
+                suffix = f"_d{density}" if density else ""
+                model(f"{name}_{i}{suffix}", {"parent": "minecraft:block/block",
+                                      "textures": {"rock": tex(stratum), "vein": tex(f"ore_mask/{mask}{suffix}"), "particle": tex(stratum)},
+                                      "elements": [dict(cube_from, faces={f: {"texture": "#rock", "cullface": f} for f in sides}),
+                                                   dict(cube_from, faces={f: {"texture": "#vein", "cullface": f, "tintindex": 0}
+                                                                          for f in sides})]})
+                variants[f"density={density},mask={i}"] = {"model": ref(f"{name}_{i}{suffix}")}
+        state(name, {"variants": variants})
         item(name, ref(f"{name}_0"))
     write(DATA / "worldgen" / "feature" / "ores.json", {"type": f"{MOD}:datapack_ores", "config": {}})
     write(DATA / "worldgen" / "placed_feature" / "ores.json", {"feature": f"{MOD}:ores", "placement": []})
@@ -427,6 +431,8 @@ def language():
     lang[f"gui.{MOD}.hud.turn"] = "Turn"
     lang[f"gui.{MOD}.hud.reset"] = "Reset"
     lang[f"gui.{MOD}.hud.done"] = "Done"
+    for density, word in enumerate(("Rich", "Dense", "Packed"), start=1):
+        lang[f"ore.{MOD}.density.{density}"] = f"{word} %s"
     lang[f"viewer.{MOD}.ore_layers"] = "Ore Layers"
     lang[f"viewer.{MOD}.depth"] = "%s: Y %s to %s"
     for tier, tool in enumerate(("Wooden", "Stone", "Iron", "Diamond")):

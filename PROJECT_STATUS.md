@@ -53,3 +53,7 @@ Spend: none
 - [x] Wiki live at itmecasey.com/wiki/hollowcrust/ (w:3)
 - [x] 2026.12.1 built and uploaded: nine jars on GitHub and on CurseForge as beta (w:2)
 - [ ] 2026.12.1 live: CurseForge approves the project and files (w:1)
+
+## Next
+- [x] Dense ore veins: Rich, Dense and Packed, more common with depth, on all nine builds (w:2)
+- [~] 22 passive mobs: designs approved, entity support in Barely Core in progress (w:5)

@@ -1,22 +1,76 @@
 {
   "variants": {
-    "mask=0": {
+    "density=0,mask=0": {
       "model": "hollowcrust:block/thermal_gneiss_ore_0"
     },
-    "mask=1": {
+    "density=1,mask=0": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_0_d1"
+    },
+    "density=2,mask=0": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_0_d2"
+    },
+    "density=3,mask=0": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_0_d3"
+    },
+    "density=0,mask=1": {
       "model": "hollowcrust:block/thermal_gneiss_ore_1"
     },
-    "mask=2": {
+    "density=1,mask=1": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_1_d1"
+    },
+    "density=2,mask=1": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_1_d2"
+    },
+    "density=3,mask=1": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_1_d3"
+    },
+    "density=0,mask=2": {
       "model": "hollowcrust:block/thermal_gneiss_ore_2"
     },
-    "mask=3": {
+    "density=1,mask=2": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_2_d1"
+    },
+    "density=2,mask=2": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_2_d2"
+    },
+    "density=3,mask=2": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_2_d3"
+    },
+    "density=0,mask=3": {
       "model": "hollowcrust:block/thermal_gneiss_ore_3"
     },
-    "mask=4": {
+    "density=1,mask=3": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_3_d1"
+    },
+    "density=2,mask=3": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_3_d2"
+    },
+    "density=3,mask=3": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_3_d3"
+    },
+    "density=0,mask=4": {
       "model": "hollowcrust:block/thermal_gneiss_ore_4"
     },
-    "mask=5": {
+    "density=1,mask=4": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_4_d1"
+    },
+    "density=2,mask=4": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_4_d2"
+    },
+    "density=3,mask=4": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_4_d3"
+    },
+    "density=0,mask=5": {
       "model": "hollowcrust:block/thermal_gneiss_ore_5"
+    },
+    "density=1,mask=5": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_5_d1"
+    },
+    "density=2,mask=5": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_5_d2"
+    },
+    "density=3,mask=5": {
+      "model": "hollowcrust:block/thermal_gneiss_ore_5_d3"
     }
   }
 }

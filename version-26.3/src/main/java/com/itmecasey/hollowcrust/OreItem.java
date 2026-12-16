@@ -17,6 +17,7 @@ public final class OreItem extends BlockItem {
     public Component getName(ItemStack stack) {
         BlockItemStateProperties state = stack.get(DataComponents.BLOCK_STATE);
         Integer slot = state == null ? null : state.get(OreBlock.SLOT);
-        return slot == null ? super.getName(stack) : OreBlock.name(slot);
+        Integer density = state == null ? null : state.get(OreBlock.DENSITY);
+        return slot == null ? super.getName(stack) : OreBlock.name(slot, density == null ? 0 : density);
     }
 }

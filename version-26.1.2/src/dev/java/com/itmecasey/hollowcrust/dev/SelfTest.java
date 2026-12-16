@@ -154,6 +154,28 @@ public final class SelfTest {
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE_PICKAXE));
         check("ore needs its tool tier", wood.isEmpty() && !stone.isEmpty()
                 && stone.get(0).getItem() == net.minecraft.world.item.Items.RAW_IRON, wood + " " + stone);
+        var packed = net.minecraft.world.level.block.Block.getDrops(state.setValue(OreBlock.DENSITY, 3), level, at, null, null,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STONE_PICKAXE));
+        int packedCount = packed.stream().mapToInt(s -> s.getCount()).sum();
+        check("a packed vein drops four times as much", packedCount >= 4, packed.toString());
+        int shallowDense = 0;
+        int deepDense = 0;
+        for (int x = 160; x < 192; x++) {
+            for (int z = 160; z < 192; z++) {
+                for (int y = -511; y < 500; y++) {
+                    var vein = level.getBlockState(pos.set(x, y, z));
+                    if (vein.getBlock() instanceof OreBlock && vein.getValue(OreBlock.DENSITY) > 0) {
+                        // a vein wanders a little from the height it rolled at
+                        if (y > 40) {
+                            shallowDense++;
+                        } else if (y < 0) {
+                            deepDense++;
+                        }
+                    }
+                }
+            }
+        }
+        check("dense veins grow only deep down", shallowDense == 0 && deepDense > 0, shallowDense + " shallow, " + deepDense + " deep");
         var item = OreBlock.stack(ore, iron.row().slot(), 0);
         check("ore items are named after their ore", item.getHoverName().getString().equals("Iron Ore"), item.getHoverName().getString());
     }

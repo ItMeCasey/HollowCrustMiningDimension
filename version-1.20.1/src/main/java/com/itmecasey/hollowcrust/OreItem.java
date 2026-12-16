@@ -18,7 +18,8 @@ public final class OreItem extends BlockItem {
             return super.getName(stack);
         }
         try {
-            return OreBlock.name(Integer.parseInt(state.getString("slot")));
+            return OreBlock.name(Integer.parseInt(state.getString("slot")),
+                    state.contains("density") ? Integer.parseInt(state.getString("density")) : 0);
         } catch (NumberFormatException e) {
             return super.getName(stack);
         }

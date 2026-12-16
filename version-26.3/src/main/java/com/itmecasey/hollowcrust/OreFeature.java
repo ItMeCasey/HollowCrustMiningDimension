@@ -1,5 +1,6 @@
 package com.itmecasey.hollowcrust;
 
+import com.itmecasey.hollowcrust.rules.Density;
 import com.itmecasey.hollowcrust.rules.OreDef;
 import com.mojang.serialization.MapCodec;
 import java.util.TreeMap;
@@ -35,7 +36,8 @@ public record OreFeature() implements Feature {
                     int x = random.nextInt(16);
                     int y = spawn.minY() + random.nextInt(spawn.maxY() - spawn.minY());
                     int z = random.nextInt(16);
-                    any |= grow(level, random, rock, state, baseX, baseZ, x, y, z, spawn.veinSize());
+                    BlockState veined = state.setValue(OreBlock.DENSITY, Density.roll(y, random.nextDouble()));
+                    any |= grow(level, random, rock, veined, baseX, baseZ, x, y, z, spawn.veinSize());
                 }
             }
         }

@@ -158,6 +158,22 @@ def ore_masks():
 
 # ---- item icons -----------------------------------------------------------------------------------------------------
 
+def dense_masks():
+    """Fuller copies of each vein mask for rich, dense and packed ore: the mask laid over itself, shifted."""
+    folder = Path(__file__).resolve().parent.parent / "common/src/main/resources/assets/hollowcrust/textures/block/ore_mask"
+    shifts = [(5, 9), (10, 3), (13, 12)]
+    for name in ("nuggets", "metallic_streaks", "crystalline_shards", "central_cluster", "dusty_flecks", "rich_seam"):
+        base = Image.open(folder / f"{name}.png").convert("RGBA")
+        out = base.copy()
+        for density, (dx, dy) in enumerate(shifts, start=1):
+            moved = Image.new("RGBA", base.size)
+            for x in range(base.width):
+                for y in range(base.height):
+                    moved.putpixel(((x + dx) % base.width, (y + dy) % base.height), base.getpixel((x, y)))
+            out = Image.alpha_composite(moved, out)
+            out.save(folder / f"{name}_d{density}.png", optimize=True)
+
+
 def fit(a, mask, size):
     """Crops to the masked pixels, pads to a square and shrinks to size."""
     ys, xs = np.nonzero(mask)
@@ -358,6 +374,7 @@ def hud_textures():
 if __name__ == "__main__":
     stone_textures()
     ore_masks()
+    dense_masks()
     item_textures()
     machine_textures()
     paint_textures.blocks(TEX, save)
