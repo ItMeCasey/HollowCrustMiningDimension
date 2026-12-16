@@ -337,6 +337,7 @@ public final class PlayTour {
         then(100, () -> {
             float health = onServer(() -> serverPlayer().getHealth());
             check("running out of air hurts", health < 20, health);
+            check("no regeneration with no air", !onServer(() -> serverPlayer().isHurt()), health);
             check("no filter is listed with no mask", HudPayload.latest().filter() == 0, HudPayload.latest());
             shoot("suffocating");
         });

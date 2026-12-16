@@ -120,6 +120,12 @@ public final class Survival {
         return true;
     }
 
+    /** True while the player has no air left: natural regeneration waits until they can breathe. */
+    public static boolean suffocating(ServerPlayer player) {
+        State state = STATES.get(player.getUUID());
+        return state != null && state.vitals.air <= 0 && !player.isCreative() && !player.isSpectator();
+    }
+
     private static State state(ServerPlayer player) {
         State state = STATES.get(player.getUUID());
         // A new player object means a relog, a respawn or a new world.
