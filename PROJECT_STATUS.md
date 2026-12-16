@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-15
-Summary: All nine builds pass in CI on Barely Core; the CurseForge project and wiki exist, and the first release waits for the go-ahead.
+Updated: 2026-12-16
+Summary: 2026.12.1 is released as a GitHub prerelease and uploaded to CurseForge as beta; the CurseForge project is waiting for approval.
 Spend: none
 
 ## Foundation
@@ -51,3 +51,5 @@ Spend: none
 - [x] Registration, creative tab, networking and key mapping on Barely Core; check_core_usage.py passes on all nine builds and runs in CI (w:5)
 - [x] Branding and CurseForge project 1878800: logo, description, links, PayPal and 15 gallery pictures (w:2)
 - [x] Wiki live at itmecasey.com/wiki/hollowcrust/ (w:3)
+- [x] 2026.12.1 built and uploaded: nine jars on GitHub and on CurseForge as beta (w:2)
+- [ ] 2026.12.1 live: CurseForge approves the project and files (w:1)
