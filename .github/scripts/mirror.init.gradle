@@ -1,0 +1,37 @@
+// CI only: everything comes from our Maven (https://itmecasey.com/maven) first, and Maven Central is taken out of every
+// repository list. Minecraft, Forge and NeoForge artifacts still come from their own servers.
+def user = System.getenv('IMC_MAVEN_USER')
+def pass = System.getenv('IMC_MAVEN_PASSWORD')
+if (!user || !pass) {
+    throw new GradleException('IMC_MAVEN_USER and IMC_MAVEN_PASSWORD are not set')
+}
+def ours = { repositories ->
+    repositories.maven {
+        name = 'ItMeCaseyFirst'
+        url = 'https://itmecasey.com/maven'
+        credentials {
+            username = user
+            password = pass
+        }
+    }
+}
+def noCentral = { repositories ->
+    repositories.removeIf {
+        it instanceof MavenArtifactRepository && it.url != null && it.url.host in ['repo.maven.apache.org', 'repo1.maven.org', 'central.maven.org']
+    }
+}
+beforeSettings { settings ->
+    ours(settings.pluginManagement.repositories)
+    settings.pluginManagement.repositories.gradlePluginPortal()
+}
+settingsEvaluated { settings ->
+    noCentral(settings.pluginManagement.repositories)
+}
+allprojects { project ->
+    ours(project.buildscript.repositories)
+    ours(project.repositories)
+    project.afterEvaluate {
+        noCentral(project.buildscript.repositories)
+        noCentral(project.repositories)
+    }
+}

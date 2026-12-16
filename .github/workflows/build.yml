@@ -55,6 +55,12 @@ jobs:
           java-version: |
             8
             ${{ matrix.java }}
+      - name: Dependencies come from our Maven, never Maven Central
+        working-directory: .
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
+          echo "127.0.0.1 repo.maven.apache.org repo1.maven.org central.maven.org" | sudo tee -a /etc/hosts > /dev/null
       - name: Let Gradle find Java 8
         working-directory: .
         run: |
