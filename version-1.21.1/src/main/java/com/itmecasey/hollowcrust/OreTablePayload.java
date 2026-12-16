@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;  // core-bypass: Core's payload API takes vanilla payload records
 
 /** The server's ore rows, sent at join and after a reload. */
-public record OreTablePayload(List<OreTable.Row> rows) implements CustomPacketPayload {
+public record OreTablePayload(List<OreTable.Row> rows) implements CustomPacketPayload {  // core-bypass: Core's payload API takes vanilla payload records
     public static final Type<OreTablePayload> TYPE = new Type<>(Ids.id("ores"));
     public static final StreamCodec<FriendlyByteBuf, OreTablePayload> CODEC = StreamCodec.of((buf, p) -> {
         buf.writeVarInt(p.rows.size());

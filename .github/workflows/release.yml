@@ -32,6 +32,8 @@ jobs:
       any: ${{ steps.plan.outputs.any }}
     steps:
       - uses: actions/checkout@v5
+      - name: Barely Core is used for what it provides
+        run: python3 scripts/check_core_usage.py --strict
       - id: plan
         run: python3 .github/scripts/plan_matrix.py release --tag "${GITHUB_REF_NAME}"
 

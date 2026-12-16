@@ -3,10 +3,21 @@ package com.itmecasey.hollowcrust;
 import com.itmecasey.hollowcrust.rules.OreDef;
 import java.util.ArrayList;
 import java.util.List;
+import com.itmecasey.barelycore.api.network.BarelyCorePayload;
+import com.itmecasey.barelycore.api.network.PayloadCodec;
+import com.itmecasey.barelycore.api.network.PayloadType;
 import net.minecraft.network.FriendlyByteBuf;
 
 /** The server's ore rows, sent at join and after a reload. */
-public record OreTablePayload(List<OreTable.Row> rows)  {
+public record OreTablePayload(List<OreTable.Row> rows) implements BarelyCorePayload {
+    public static final PayloadType<OreTablePayload> TYPE = new PayloadType<>(Ids.id("ores"));
+    public static final PayloadCodec<OreTablePayload> CODEC = PayloadCodec.of((buf, p) -> p.write(buf), OreTablePayload::read);
+
+    @Override
+    public PayloadType<OreTablePayload> type() {
+        return TYPE;
+    }
+
     public void write(FriendlyByteBuf buf) {
         buf.writeVarInt(rows.size());
         for (OreTable.Row row : rows) {

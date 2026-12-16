@@ -2,7 +2,6 @@ package com.itmecasey.hollowcrust;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.function.BiConsumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -24,7 +23,6 @@ import java.util.List;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -217,21 +215,4 @@ public final class ModContent {
         return SOUNDS.get(name);
     }
 
-    public static void registerSounds(BiConsumer<String, SoundEvent> out) {
-        SOUNDS.forEach(out);
-    }
-
-    public static void registerBlocks(BiConsumer<String, Block> out) {
-        BLOCKS.forEach(out);
-    }
-
-    public static void registerItems(BiConsumer<String, Item> out) {
-        ITEMS.forEach(out);
-    }
-
-    public static CreativeModeTab creativeTab() {
-        return CreativeModeTab.builder().title(Component.translatable("itemGroup." + Content.MODID))
-                .icon(() -> new ItemStack(ITEMS.get("surveyor_helmet")))
-                .displayItems((params, output) -> ITEMS.values().stream().filter(i -> !(i instanceof OreItem)).forEach(output::accept)).build();
-    }
 }

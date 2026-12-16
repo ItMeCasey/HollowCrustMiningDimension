@@ -326,6 +326,8 @@ public final class PlayTour {
         });
         then(40, () -> {
             check("the client knows the ores", OreTable.rows().size() >= 10, OreTable.rows().size());
+            check("the gauge key is registered", java.util.Arrays.stream(net.minecraft.client.Minecraft.getInstance().options.keyMappings).anyMatch(k -> k.getName().equals("key.hollowcrust.hud")), "");
+            check("the creative tab is registered", net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.containsKey(com.itmecasey.hollowcrust.Ids.id("main")), "");
             shoot("ores");
         });
         then(2, () -> command("effect clear @a"));

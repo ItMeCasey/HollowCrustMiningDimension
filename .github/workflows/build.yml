@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - name: Barely Core is used for what it provides
+        run: python3 scripts/check_core_usage.py --strict
       - id: plan
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then

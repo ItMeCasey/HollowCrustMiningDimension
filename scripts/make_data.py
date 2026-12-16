@@ -893,6 +893,13 @@ def main():
             classic_dimension(mc, mc.startswith("1."))
             if mc.startswith("1."):
                 legacy_assets(mc)
+    # The ids CoreSetup registers, read from the assets written above.
+    assets = ROOT / "common/src/main/resources/assets" / MOD
+    lists = ROOT / "common/src/main/resources/hollowcrust-registry"
+    lists.mkdir(exist_ok=True)
+    for kind, folder in (("blocks", "blockstates"), ("items", "items")):
+        names = sorted(f.stem for f in (assets / folder).glob("*.json"))
+        (lists / f"{kind}.txt").write_text("\n".join(names) + "\n", encoding="utf-8", newline="\n")
     print("blocks:", len(blocks()))
 
 
