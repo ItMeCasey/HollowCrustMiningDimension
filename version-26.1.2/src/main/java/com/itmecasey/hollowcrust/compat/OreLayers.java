@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** The "Ore Layers" pages of the recipe viewers: each ore, what it drops, where it grows and which pickaxe it needs. */
 public final class OreLayers {
-    public static final int WIDTH = 150;
+    public static final int WIDTH = 194;
     public static final int HEIGHT = 66;
 
     /** One page. */

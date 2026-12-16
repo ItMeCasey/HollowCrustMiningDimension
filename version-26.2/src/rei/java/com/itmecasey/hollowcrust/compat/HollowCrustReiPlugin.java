@@ -71,6 +71,11 @@ public class HollowCrustReiPlugin implements REIClientPlugin {
         }
 
         @Override
+        public int getDisplayWidth(PageDisplay display) {
+            return OreLayers.WIDTH + 8;
+        }
+
+        @Override
         public int getDisplayHeight() {
             return OreLayers.HEIGHT + 8;
         }

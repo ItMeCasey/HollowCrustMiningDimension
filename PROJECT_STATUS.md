@@ -27,9 +27,9 @@ Spend: none
 - [x] Datapack ores with tinted masks (w:5)
 
 ## Compatibility (NeoForge 26.3)
-- [~] BEI, JEI and REI Ore Layers page: compiled and loaded together; pages not opened in a client (w:3)
+- [x] BEI, JEI and REI Ore Layers page, opened and checked in a NeoForge 26.3 client (w:3)
 - [x] EMI: no 26.3 build exists (w:1)
-- [~] SMWTI and Jade lines: loaded in a client; the lines not looked at (w:2)
+- [~] SMWTI and Jade lines: SMWTI ore and winch lines seen in a NeoForge 26.3 client; the Jade lines not looked at (w:2)
 - [x] ModJS global, run from a test script (w:4)
 - [x] KubeJS helper and datapack JSON; no KubeJS build for 26.3 to try it on (w:2)
 

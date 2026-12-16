@@ -3,7 +3,7 @@ package com.itmecasey.hollowcrust.compat;
 import com.itmecasey.hollowcrust.OreBlock;
 import com.itmecasey.hollowcrust.OreTable;
 import com.itmecasey.hollowcrust.WinchBlock;
-import com.itmecasey.smwti.api.CommonRegistration;
+import com.itmecasey.smwti.api.ClientRegistration;
 import com.itmecasey.smwti.api.ISmwtiPlugin;
 import com.itmecasey.smwti.api.SmwtiPlugin;
 import net.minecraft.network.chat.Component;
@@ -12,9 +12,9 @@ import net.minecraft.network.chat.Component;
 @SmwtiPlugin
 public class HollowCrustSmwtiPlugin implements ISmwtiPlugin {
     @Override
-    public void register(CommonRegistration registration) {
-        registration.serverBlock((tooltip, level, pos, entity, detailed) -> {
-            var state = level.getBlockState(pos);
+    public void registerClient(ClientRegistration registration) {
+        registration.block((tooltip, view) -> {
+            var state = view.state();
             if (state.getBlock() instanceof OreBlock) {
                 OreTable.Row row = OreTable.row(state.getValue(OreBlock.SLOT));
                 if (row != null) {
