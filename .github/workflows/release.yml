@@ -118,7 +118,8 @@ jobs:
           done
       - name: Write the release notes
         run: |
-          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
+          current="v$(sed -n 's/^mod_version=//p' neoforge-26.3/gradle.properties)"
+          previous=$(git describe --tags --abbrev=0 --match 'v*' --exclude "$current" "${GITHUB_SHA}^" 2>/dev/null || true)
           {
             echo "A deep mining dimension of layered rock. Needs Barely Core."
             echo
