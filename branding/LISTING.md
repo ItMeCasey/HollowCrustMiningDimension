@@ -26,7 +26,7 @@
 
 ## Checklist
 
-- [ ] Create the project and send the project id (it goes in `.github/scripts/publish_curseforge.py`)
-- [ ] Upload the logo
-- [ ] Paste the description
-- [ ] Add the gallery images
+- [x] Project created: 1878800, slug `hollow-crust-mining-dimension`
+- [x] Upload the logo
+- [x] Paste the description
+- [x] Add the gallery images

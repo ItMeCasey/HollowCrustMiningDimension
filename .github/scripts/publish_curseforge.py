@@ -11,7 +11,7 @@ import uuid
 from pathlib import Path
 
 # The CurseForge project id.
-PROJECT_ID = 0
+PROJECT_ID = 1878800
 API = "https://minecraft.curseforge.com/api"
 LOADER_NAMES = {"neoforge": "NeoForge", "forge": "Forge", "fabric": "Fabric"}
 
