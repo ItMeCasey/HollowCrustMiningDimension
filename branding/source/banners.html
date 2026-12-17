@@ -182,12 +182,9 @@ const ASSETS = {
     r.append(el("div", {style: "display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex:1"},
       half(pixelText("Hollow Crust", 10)),
       half(pixelText("Mining Dimension", 5, WHITE)),
-      el("div", {class: "tag", style: "font-size:16px"}, "Ride the cage down. ", el("b", {}, "Mine five layers deep.")),
-      el("div", {class: "meta", style: "gap:6px"},
-        el("span", {class: "pill on", style: small}, "NeoForge"), el("span", {class: "pill on", style: small}, "Forge"),
-        el("span", {class: "pill", style: small}, "1.20.1 to 26.3"))));
+      el("div", {class: "tag", style: "font-size:21px"}, "Ride the cage down.", el("br"), el("b", {}, "Mine five layers deep."))));
     r.append(el("img", {src: "../shots/gear_models.png",
-      style: "width:292px;height:auto;image-rendering:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"}));
+      style: "width:340px;height:auto;image-rendering:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"}));
   }],
   social: [1280, 640, (r) => {
     r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center";
@@ -195,7 +192,7 @@ const ASSETS = {
     r.append(pixelText("Hollow Crust", 12));
     r.append(pixelText("Mining Dimension", 6, WHITE));
     r.append(el("div", {class: "tag"}, "A deep mining dimension of layered rock."));
-    r.append(pills([["NeoForge", 1], ["Forge", 1], ["Five layers"], ["Four gear sets"], ["Datapack ores"]]));
+    r.append(pills([["Five layers"], ["Four gear sets"], ["Datapack ores"]]));
   }],
   features: [1920, 1080, (r) => {
     r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 60px;gap:44px";
@@ -206,7 +203,7 @@ const ASSETS = {
       card(tex("mining_hammer", 120), "Mine", "Ropes, a winch lift, scaffolding, charges and a 3 x 3 hammer.", 320), arrow(),
       card(tex("flare_gun", 120), "See", "Torches burn weaker with depth. Bring flares and a headlamp.", 320), arrow(),
       card(tex("pressure_tank", 120), "Survive", "Thin air, heat and crushing pressure. Gear up for each.", 320)));
-    r.append(pills([["NeoForge", 1], ["Forge", 1], ["Barely Core"], ["Datapack ores"], ["MIT license"]]));
+    r.append(pills([["Barely Core"], ["Datapack ores"]]));
   }],
   gear: [1920, 1080, (r) => {
     r.style.cssText += "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px";
