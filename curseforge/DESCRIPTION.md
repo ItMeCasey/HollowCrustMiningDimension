@@ -1,5 +1,7 @@
 ![Hollow Crust Mining Dimension](https://raw.githubusercontent.com/ItMeCasey/HollowCrustMiningDimension/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/kN5xyUfFwe)
+
 **A deep mining dimension of layered rock. Ride a mine cage down from your own headframe, then work your way to the core.**
 
 Hollow Crust is a world for mining: 1,024 blocks of caverns, sheer shafts and ore, in five layers of stone. You arrive at Top Camp, an old mining camp around one great shaft. The deeper you go, the weaker your torches burn and the harder it is to stay alive.
