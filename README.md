@@ -1,5 +1,7 @@
 # Hollow Crust Mining Dimension
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/kN5xyUfFwe)
+
 A deep mining dimension of layered rock. Ride a mine cage down from a headframe into Top Camp, then work your way down through
 fractured limestone, columnar basalt, thermal gneiss, compressed slag and core obsidian.
 
