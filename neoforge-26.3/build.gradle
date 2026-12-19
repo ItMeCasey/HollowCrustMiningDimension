@@ -132,7 +132,7 @@ def viewerFiles = [smwti: 'smwti-1781438:9450736', jade: 'jade-324717:9042207', 
                    rei: 'roughly-enough-items-310111:9090699', bei: 'bei-1783910:9451197',
                    architectury: 'architectury-api-419699:9111315', cloth: 'cloth-config-348521:8952995']
 dependencies {
-    compileOnly files('libs/bei-neoforge-26.3-2026.11.20-api.jar')
+    compileOnly 'com.itmecasey:bei-api:26.3-neoforge-2026.11.20'
     ['smwti', 'jade', 'jei', 'rei', 'architectury', 'cloth'].each { compileOnly "curse.maven:${viewerFiles[it]}" }
 }
 if (project.hasProperty('viewers')) {
